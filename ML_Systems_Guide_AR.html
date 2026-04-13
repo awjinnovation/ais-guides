@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل حلول الذكاء الاصطناعي — التعلم الآلي ML</title>
+
+  <!-- Cairo (Zawi LT29 substitute) — all weights for typographic hierarchy -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Helvetica Neue — English body text -->
+  <link href="https://fonts.cdnfonts.com/css/helvetica-neue-5" rel="stylesheet">
+
+  <style>
+    @page {
+      size: A4;
+      margin: 2cm 2.5cm;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Cairo', 'Zawi LT29', sans-serif;
+      font-weight: 500;
+      font-size: 12pt;
+      line-height: 2;
+      color: #1a1a2e;
+      background: #fff;
+      direction: rtl;
+      text-align: justify;
+      padding: 2cm 2.5cm;
+    }
+
+    /* ═══════════════════════════════════
+       BRAND TOKENS
+       Color Roles:
+       Navy    → Structure (headers, tables, badges)
+       Purple  → Technical (tech stacks, code, diagrams)
+       Teal    → Actionable (insights, key points, tags)
+       Gray    → Metadata (footers, refs, secondary)
+       LtGray  → Surface (backgrounds, dividers)
+       ═══════════════════════════════════ */
+    :root {
+      --navy:        #003880;
+      --navy-dark:   #002a60;
+      --purple:      #9A52FF;
+      --purple-soft: #c49dff;
+      --purple-bg:   #f7f5ff;
+      --teal:        #00EFB4;
+      --teal-dark:   #00886a;
+      --teal-bg:     #eefbf5;
+      --gray:        #5B6771;
+      --light-gray:  #CED1D2;
+      --surface:     #f8f9ff;
+    }
+
+    /* ═══ COVER ═══ */
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 92vh;
+      text-align: center;
+      page-break-after: always;
+    }
+
+    .cover-logo { margin-bottom: 30px; }
+    .cover-logo img { height: 48px; }
+
+    .cover-series {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--navy), var(--purple));
+      color: #e0d6f5;
+      padding: 6px 28px;
+      border-radius: 20px;
+      font-size: 10pt;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+    }
+
+    .cover h1 {
+      font-size: 28pt;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 8px;
+      line-height: 1.4;
+      border: none;
+      padding: 0;
+    }
+
+    .cover h2 {
+      font-size: 14pt;
+      color: var(--gray);
+      font-weight: 500;
+      margin-bottom: 35px;
+      max-width: 480px;
+      line-height: 1.9;
+    }
+
+    .cover-line {
+      width: 120px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--navy), var(--purple));
+      border: none;
+      margin: 18px auto;
+      border-radius: 2px;
+    }
+
+    .cover-sections {
+      text-align: right;
+      background: var(--surface);
+      padding: 20px 28px;
+      border-radius: 10px;
+      border: 1px solid var(--light-gray);
+      border-right: 4px solid var(--teal);
+      max-width: 460px;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .cover-sections h3 {
+      font-size: 11pt;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .cover-sections ol {
+      font-size: 10.5pt;
+      padding-right: 18px;
+      line-height: 2.1;
+      color: #333;
+    }
+
+    .cover-meta {
+      margin-top: 40px;
+      font-size: 10pt;
+      color: var(--gray);
+    }
+
+    /* ═══ HEADINGS — STRUCTURE (Navy) ═══ */
+    h1 {
+      font-size: 20pt;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 30px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2.5px solid transparent;
+      border-image: linear-gradient(to left, var(--navy), var(--purple)) 1;
+    }
+
+    h2 {
+      font-size: 14pt;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin: 22px 0 10px;
+      padding-right: 12px;
+      border-right: 4px solid transparent;
+      border-image: linear-gradient(to bottom, var(--purple), var(--teal)) 1;
+    }
+
+    h3 {
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: var(--purple);
+      margin: 16px 0 6px;
+    }
+
+    /* ═══ SECTION HEADER — STRUCTURE (Navy gradient) ═══ */
+    .section-header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+      color: #fff;
+      padding: 18px 24px;
+      border-radius: 10px;
+      margin: 0 0 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-header::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(to left, var(--teal), var(--purple));
+    }
+
+    .section-header .section-label {
+      font-size: 10pt;
+      font-weight: 600;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+
+    .section-header h1 {
+      color: #fff;
+      border: none;
+      font-size: 18pt;
+      margin: 0;
+      padding-bottom: 0;
+    }
+
+    /* ═══ SECTION NUMBER BADGE ═══ */
+    .sec-num {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--navy), var(--purple));
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
+      text-align: center;
+      border-radius: 50%;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 11pt;
+      margin-left: 8px;
+      font-weight: 700;
+    }
+
+    /* ═══ TEXT ═══ */
+    p { margin-bottom: 10px; }
+    ul, ol { margin: 6px 20px 12px 0; padding-right: 18px; }
+    li { margin-bottom: 4px; }
+    strong { color: var(--navy-dark); font-weight: 700; }
+    .en { direction: ltr; text-align: left; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+
+    /* ═══ INTRO BLOCK ═══ */
+    .intro-block {
+      background: linear-gradient(135deg, var(--surface), var(--purple-bg));
+      border: 1px solid var(--light-gray);
+      border-right: 4px solid transparent;
+      border-image: linear-gradient(to bottom, var(--navy), var(--purple)) 1;
+      border-radius: 0;
+      padding: 20px 24px;
+      margin: 18px 0;
+      font-size: 11.5pt;
+      line-height: 2.1;
+    }
+
+    /* ═══ ACTIONABLE BOXES — TEAL ═══ */
+    .key-point {
+      background: var(--teal-bg);
+      border-right: 4px solid var(--teal-dark);
+      padding: 12px 18px;
+      margin: 14px 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 11pt;
+      line-height: 1.9;
+    }
+    .key-point strong { color: var(--teal-dark); }
+
+    /* ═══ TECHNICAL BOXES — PURPLE ═══ */
+    .tech-note {
+      background: var(--purple-bg);
+      border-right: 4px solid var(--purple);
+      padding: 12px 18px;
+      margin: 14px 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 11pt;
+      line-height: 1.9;
+    }
+    .tech-note strong { color: var(--purple); }
+
+    /* ═══ INFO BLOCK — Navy ═══ */
+    .info-block {
+      background: #edf5fc;
+      border-right: 4px solid var(--navy);
+      padding: 12px 18px;
+      margin: 14px 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 11pt;
+      line-height: 1.9;
+    }
+    .info-block strong { color: var(--navy); }
+
+    /* ═══ WARNING BLOCK ═══ */
+    .warn-block {
+      background: #fef5f5;
+      border-right: 4px solid #c0392b;
+      padding: 12px 18px;
+      margin: 14px 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 11pt;
+      line-height: 1.9;
+    }
+
+    /* ═══ TECH STACK BOX — PURPLE ═══ */
+    .tech-box {
+      background: var(--purple-bg);
+      border: 1px solid #e0d6f5;
+      border-right-width: 4px;
+      border-right-color: transparent;
+      border-image: linear-gradient(to bottom, var(--purple), var(--purple-soft)) 1;
+      padding: 14px 20px;
+      margin: 12px 0;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 10.5pt;
+      direction: ltr;
+      text-align: left;
+      line-height: 1.85;
+    }
+
+    .tech-box .label {
+      font-family: 'Cairo', 'Zawi LT29', sans-serif;
+      font-weight: 700;
+      color: var(--purple);
+      margin-bottom: 4px;
+      font-size: 10pt;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #e0d6f5;
+      display: block;
+    }
+
+    /* ═══ FLOW BOX — PURPLE ═══ */
+    .flow-box {
+      background: var(--surface);
+      border: 1px solid #e0e4f0;
+      border-left: 4px solid transparent;
+      border-image: linear-gradient(to bottom, var(--purple), var(--teal)) 1;
+      padding: 14px 20px;
+      margin: 14px 0;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 10.5pt;
+      direction: ltr;
+      text-align: left;
+      line-height: 1.8;
+      white-space: pre;
+    }
+
+    /* ═══ REFERENCES BOX — Gray ═══ */
+    .ref-box {
+      background: #fafafa;
+      border: 1px solid var(--light-gray);
+      border-right: 3px solid var(--gray);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 20px;
+      margin: 20px 0 0;
+    }
+    .ref-box h3 { font-size: 11pt; font-weight: 600; color: var(--gray); margin-bottom: 6px; }
+    .ref-box ul { list-style: none; padding: 0; margin: 0; font-size: 10pt; color: var(--gray); line-height: 2; }
+    .ref-box ul li::before { content: "📎 "; }
+
+    /* ═══ TABLES ═══ */
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 10.5pt; }
+    th { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); color: #fff; font-weight: 600; padding: 10px 14px; text-align: right; }
+    td { padding: 9px 14px; border-bottom: 1px solid var(--light-gray); }
+    td.en-cell { direction: ltr; text-align: left; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    tr:nth-child(even) td { background: var(--surface); }
+
+    /* ═══ COMPARISON BOXES ═══ */
+    .compare-row { display: flex; gap: 14px; margin: 14px 0; }
+    .compare-col { flex: 1; padding: 14px; border-radius: 8px; font-size: 10.5pt; line-height: 1.85; }
+    .compare-old { background: var(--purple-bg); border: 1px solid #e0d6f5; border-top: 3px solid var(--purple); }
+    .compare-new { background: var(--teal-bg); border: 1px solid #b8e6c8; border-top: 3px solid var(--teal-dark); }
+    .compare-col .label { font-weight: 700; margin-bottom: 6px; font-size: 11pt; }
+    .compare-old .label { color: var(--purple); }
+    .compare-new .label { color: var(--teal-dark); }
+
+    /* ═══ CONCLUSION ═══ */
+    .conclusion-box {
+      background: linear-gradient(135deg, var(--surface), var(--teal-bg), var(--purple-bg));
+      border: 2px solid transparent;
+      border-image: linear-gradient(to left, var(--teal), var(--navy), var(--purple)) 1;
+      padding: 22px 26px;
+      margin: 20px 0;
+      line-height: 2.1;
+    }
+
+    /* ═══ TAGS ═══ */
+    .tag { display: inline-block; color: #fff; padding: 2px 14px; font-size: 9pt; font-weight: 700; border-radius: 12px; margin-left: 8px; }
+    .tag-teal   { background: linear-gradient(135deg, var(--teal-dark), #00a87e); }
+    .tag-navy   { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); }
+    .tag-purple { background: linear-gradient(135deg, var(--purple), #7b3adb); }
+
+    .page-break { page-break-before: always; }
+
+    .footer-note {
+      margin-top: 40px;
+      padding-top: 14px;
+      border-top: 2px solid transparent;
+      border-image: linear-gradient(to left, var(--teal), var(--navy), var(--purple)) 1;
+      font-size: 9.5pt;
+      color: var(--gray);
+      text-align: center;
+    }
+
+    @media print {
+      body { padding: 0; }
+      .cover { min-height: 100vh; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ COVER ══════════════════════════════ -->
+<div class="cover">
+  <div class="cover-logo">
+    <img src="Branding/MCTIT AIS AWJ logos groupe.png" alt="MCTIT - AI Studio - AWJ">
+  </div>
+  <div class="cover-series">دليل حلول الذكاء الاصطناعي</div>
+  <h1>التعلم الآلي<br>Machine Learning</h1>
+  <hr class="cover-line">
+  <h2>
+    توثيق أمثلة عملية لأنظمة التعلم الآلي مع مراجع أكاديمية وتقنية مرتبطة بتطوير البرمجيات، لاستخدامها كمرجع في بناء مقترحات وتصاميم مشاريع ذكاء اصطناعي.
+  </h2>
+
+  <div class="cover-sections">
+    <h3>الأقسام التسعة:</h3>
+    <ol>
+      <li>ما هو التعلم الآلي؟ — التعريف والمفاهيم الأساسية</li>
+      <li>أنواع التعلم الآلي — Supervised, Unsupervised, Reinforcement</li>
+      <li>أمثلة على مشاريع ML في تطوير البرمجيات</li>
+      <li>المراجع والمقالات التقنية</li>
+      <li>كيفية ربط ML بمشاريع تطوير البرمجيات</li>
+      <li>أنماط الدمج التقني — MLOps Pipeline</li>
+      <li>مقاييس تقييم جودة نماذج ML</li>
+      <li>خارطة طريق تعلّم ML للمطوّرين</li>
+      <li>ملاحظات للمشاريع الحكومية والمؤسسية</li>
+    </ol>
+  </div>
+
+  <div class="cover-meta">استوديو الذكاء الاصطناعي &bull; 2026</div>
+</div>
+
+<!-- ══════════════════════════════ SECTION 01 ══════════════════════════════ -->
+<div class="section-header">
+  <div class="section-label">القسم الأول</div>
+  <h1>ما هو التعلم الآلي؟</h1>
+</div>
+
+<div class="intro-block">
+  <strong>التعلم الآلي (Machine Learning)</strong> هو فرع من الذكاء الاصطناعي يُمكّن الأنظمة من التعلم من البيانات وتحسين أدائها تلقائياً دون برمجتها بشكل صريح. بدلاً من كتابة قواعد يدوية، يتعلم النموذج الأنماط من البيانات ليتخذ قرارات أو يقدّم تنبؤات.
+</div>
+
+<div class="key-point">
+  <strong>المشكلة التي يحلها:</strong> كثير من المشكلات البرمجية معقدة جداً لكتابة قواعد صريحة لها (مثل التعرف على الصور، توقع سلوك المستخدم، كشف الاحتيال). التعلم الآلي يكتشف هذه الأنماط تلقائياً من البيانات التاريخية.
+</div>
+
+<h2><span class="sec-num">1</span> دورة حياة مشروع التعلم الآلي</h2>
+
+<div class="flow-box">[تحديد المشكلة والهدف]
+        ↓
+[جمع البيانات وتنظيفها]
+        ↓
+[استكشاف البيانات (EDA)]
+        ↓
+[هندسة الميزات (Feature Engineering)]
+        ↓
+[اختيار وتدريب النموذج]
+        ↓
+[تقييم النموذج والتحسين]
+        ↓
+[نشر النموذج (Deployment)]
+        ↓
+[المراقبة والصيانة المستمرة]</div>
+
+<h2><span class="sec-num">2</span> المكوّنات الرئيسية</h2>
+
+<table>
+  <tr><th>المكوّن</th><th>الوصف</th><th>أمثلة على الأدوات</th></tr>
+  <tr><td class="en-cell">Data Collection</td><td>جمع وتخزين البيانات الخام</td><td class="en-cell">Pandas, Apache Spark, SQL</td></tr>
+  <tr><td class="en-cell">Data Preprocessing</td><td>تنظيف وتحويل البيانات</td><td class="en-cell">Pandas, NumPy, Scikit-learn</td></tr>
+  <tr><td class="en-cell">Feature Engineering</td><td>استخلاص وتحويل الميزات</td><td class="en-cell">Featuretools, tsfresh</td></tr>
+  <tr><td class="en-cell">Model Training</td><td>تدريب النموذج على البيانات</td><td class="en-cell">Scikit-learn, XGBoost, PyTorch</td></tr>
+  <tr><td class="en-cell">Model Evaluation</td><td>قياس أداء النموذج</td><td class="en-cell">Scikit-learn Metrics, MLflow</td></tr>
+  <tr><td class="en-cell">Model Serving</td><td>نشر النموذج كخدمة</td><td class="en-cell">FastAPI, TensorFlow Serving, BentoML</td></tr>
+  <tr><td class="en-cell">Monitoring</td><td>مراقبة الأداء في الإنتاج</td><td class="en-cell">Evidently AI, Whylogs, Grafana</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 02 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الثاني</div>
+  <h1>أنواع التعلم الآلي</h1>
+</div>
+
+<h2><span class="sec-num">1</span> التعلم المُوجَّه (Supervised Learning)</h2>
+<p>يتعلم النموذج من بيانات مُعلَّمة (Labeled Data)، حيث يُعطى المدخلات والمخرجات المتوقعة.</p>
+<ul>
+  <li><strong>التصنيف (Classification):</strong> تصنيف البريد كـ spam أو not spam</li>
+  <li><strong>الانحدار (Regression):</strong> توقع سعر عقار بناءً على مساحته وموقعه</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> عندما تمتلك بيانات تاريخية مُعلَّمة بالنتائج الصحيحة.</p>
+
+<h2><span class="sec-num">2</span> التعلم غير المُوجَّه (Unsupervised Learning)</h2>
+<p>يكتشف النموذج أنماطاً مخفية في بيانات غير مُعلَّمة.</p>
+<ul>
+  <li><strong>التجميع (Clustering):</strong> تقسيم العملاء إلى شرائح سلوكية</li>
+  <li><strong>تقليل الأبعاد (Dimensionality Reduction):</strong> ضغط البيانات مع الحفاظ على المعلومات الأساسية</li>
+  <li><strong>كشف الشذوذ (Anomaly Detection):</strong> اكتشاف المعاملات المالية المشبوهة</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> عندما لا تمتلك تصنيفات مسبقة وتريد استكشاف البيانات.</p>
+
+<h2><span class="sec-num">3</span> التعلم المعزز (Reinforcement Learning)</h2>
+<p>يتعلم الوكيل (Agent) من خلال التجربة والخطأ، يتلقى مكافآت أو عقوبات بناءً على أفعاله.</p>
+<ul>
+  <li>الروبوتات المستقلة</li>
+  <li>أنظمة التوصيات الديناميكية</li>
+  <li>تحسين استراتيجيات التسعير</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> القرارات المتسلسلة التي تتطلب تحسيناً مستمراً.</p>
+
+<h2><span class="sec-num">4</span> التعلم العميق (Deep Learning)</h2>
+<p>استخدام شبكات عصبية عميقة متعددة الطبقات لحل مشكلات معقدة.</p>
+<ul>
+  <li><strong>CNNs:</strong> معالجة الصور والفيديو</li>
+  <li><strong>RNNs / LSTMs:</strong> تحليل السلاسل الزمنية والنصوص</li>
+  <li><strong>Transformers:</strong> نماذج اللغة الكبيرة (GPT, BERT)</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> البيانات الضخمة غير المهيكلة (صور، صوت، نصوص).</p>
+
+<div class="tech-note">
+  <strong>التحول الجوهري:</strong> التعلم العميق لا يحتاج لهندسة ميزات يدوية — الشبكة العصبية تتعلم الميزات تلقائياً من البيانات الخام، لكنه يتطلب كميات بيانات أكبر وموارد حوسبة أعلى.
+</div>
+
+<!-- ══════════════════════════════ SECTION 03 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الثالث</div>
+  <h1>أمثلة على مشاريع ML في تطوير البرمجيات</h1>
+</div>
+
+<h2><span class="sec-num">1</span> نظام كشف الاحتيال المالي (Fraud Detection)</h2>
+<p>نظام ML يحلل المعاملات المالية في الوقت الحقيقي لكشف الأنشطة المشبوهة.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  Algorithm: XGBoost / LightGBM &bull;
+  Data Pipeline: Apache Kafka + Spark Streaming &bull;
+  Feature Store: Feast &bull;
+  Serving: FastAPI + Redis Cache &bull;
+  Monitoring: Evidently AI
+</div>
+
+<p><strong>حالات الاستخدام:</strong></p>
+<ul>
+  <li>كشف المعاملات المشبوهة في أقل من 100 مللي ثانية</li>
+  <li>تقليل الإنذارات الكاذبة بنسبة 60%</li>
+  <li>تحديث النموذج أسبوعياً بناءً على الأنماط الجديدة</li>
+</ul>
+
+<div class="key-point">
+  <strong>الأثر العملي:</strong> يمنع خسائر تُقدّر بملايين الريالات سنوياً ويحسّن ثقة العملاء في المنصة المالية.
+</div>
+
+<h2><span class="sec-num">2</span> محرك التوصيات الذكي (Recommendation Engine)</h2>
+<p>نظام يقترح منتجات أو محتوى مخصص لكل مستخدم بناءً على سلوكه وتفضيلاته.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  Algorithm: Collaborative Filtering + Content-Based &bull;
+  Framework: TensorFlow Recommenders &bull;
+  Data: User interactions, Product metadata &bull;
+  Serving: TensorFlow Serving + A/B Testing &bull;
+  Storage: Redis (cache) + PostgreSQL
+</div>
+
+<ul>
+  <li>زيادة معدل التحويل (Conversion Rate) بنسبة 25%</li>
+  <li>تخصيص تجربة المستخدم بناءً على سلوكه الفوري</li>
+  <li>توصيات متعددة القنوات (ويب، تطبيق، بريد إلكتروني)</li>
+</ul>
+
+<h2><span class="sec-num">3</span> نظام التنبؤ بالصيانة (Predictive Maintenance)</h2>
+<p>تحليل بيانات أجهزة الاستشعار IoT للتنبؤ بأعطال المعدات قبل حدوثها.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  Algorithm: Random Forest + LSTM &bull;
+  Data Pipeline: Azure IoT Hub + Databricks &bull;
+  Features: Vibration, Temperature, Pressure sensors &bull;
+  Serving: Azure ML Endpoints &bull;
+  Dashboard: Power BI
+</div>
+
+<div class="key-point">
+  <strong>ميزة خاصة:</strong> تقليل وقت التوقف غير المخطط بنسبة 45% وتوفير تكاليف الصيانة الطارئة.
+</div>
+
+<h2><span class="sec-num">4</span> نظام تحليل المشاعر (Sentiment Analysis)</h2>
+<p>تحليل آراء العملاء من وسائل التواصل الاجتماعي والمراجعات لفهم رضا العملاء.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  Model: Fine-tuned BERT (AraBERT for Arabic) &bull;
+  Pipeline: Hugging Face Transformers &bull;
+  Data: Social media APIs, Review platforms &bull;
+  Serving: FastAPI + Docker &bull;
+  Visualization: Streamlit Dashboard
+</div>
+
+<div class="info-block">
+  <strong>مثال:</strong> تحليل 50,000 تغريدة يومياً لقياس رضا العملاء وكشف المشكلات المتكررة قبل تصاعدها.
+</div>
+
+<!-- ══════════════════════════════ SECTION 04 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الرابع</div>
+  <h1>المراجع والمقالات التقنية</h1>
+</div>
+
+<h2><span class="sec-num">1</span> الكتب والأوراق البحثية الأساسية</h2>
+<table>
+  <tr><th>العنوان</th><th>الأهمية</th></tr>
+  <tr><td class="en-cell">Hands-On Machine Learning with Scikit-Learn, Keras & TensorFlow<br><small style="color:var(--gray)">Aurélien Géron — O'Reilly</small></td><td>المرجع العملي الأشمل لـ ML</td></tr>
+  <tr><td class="en-cell">Pattern Recognition and Machine Learning<br><small style="color:var(--gray)">Christopher Bishop</small></td><td>الأساس النظري للتعلم الآلي</td></tr>
+  <tr><td class="en-cell">Designing Machine Learning Systems<br><small style="color:var(--gray)">Chip Huyen — O'Reilly</small></td><td>تصميم أنظمة ML للإنتاج</td></tr>
+  <tr><td class="en-cell">Hidden Technical Debt in ML Systems<br><small style="color:var(--gray)">Google Research — NeurIPS 2015</small></td><td>تحديات ML في الإنتاج</td></tr>
+  <tr><td class="en-cell">MLOps: Continuous Delivery for ML<br><small style="color:var(--gray)">Google Cloud Architecture</small></td><td>أنماط نشر وتشغيل ML</td></tr>
+</table>
+
+<h2><span class="sec-num">2</span> المقالات التقنية في تطوير البرمجيات</h2>
+<table>
+  <tr><th>العنوان</th><th>المصدر</th></tr>
+  <tr><td class="en-cell">Rules of Machine Learning: Best Practices</td><td class="en-cell">Google AI</td></tr>
+  <tr><td class="en-cell">ML Engineering Best Practices</td><td class="en-cell">Made With ML</td></tr>
+  <tr><td class="en-cell">Feature Engineering for ML</td><td class="en-cell">Towards Data Science</td></tr>
+  <tr><td class="en-cell">MLOps Maturity Model</td><td class="en-cell">Microsoft Azure</td></tr>
+  <tr><td class="en-cell">Monitoring ML Models in Production</td><td class="en-cell">Evidently AI Blog</td></tr>
+  <tr><td class="en-cell">A/B Testing for ML Models</td><td class="en-cell">Netflix Tech Blog</td></tr>
+  <tr><td class="en-cell">Data-Centric AI Development</td><td class="en-cell">Andrew Ng — DeepLearning.AI</td></tr>
+</table>
+
+<h2><span class="sec-num">3</span> الوثائق الرسمية للأدوات</h2>
+<table>
+  <tr><th>الأداة</th><th>الرابط</th></tr>
+  <tr><td class="en-cell">Scikit-learn Documentation</td><td class="en-cell">scikit-learn.org/stable/user_guide</td></tr>
+  <tr><td class="en-cell">PyTorch Tutorials</td><td class="en-cell">pytorch.org/tutorials</td></tr>
+  <tr><td class="en-cell">TensorFlow Guide</td><td class="en-cell">tensorflow.org/guide</td></tr>
+  <tr><td class="en-cell">MLflow Documentation</td><td class="en-cell">mlflow.org/docs/latest</td></tr>
+  <tr><td class="en-cell">Hugging Face Docs</td><td class="en-cell">huggingface.co/docs</td></tr>
+  <tr><td class="en-cell">Weights & Biases</td><td class="en-cell">docs.wandb.ai</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 05 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الخامس</div>
+  <h1>كيفية ربط ML بمشاريع تطوير البرمجيات</h1>
+</div>
+
+<h2><span class="sec-num">1</span> إطار القرار: متى تستخدم ML؟</h2>
+
+<div class="flow-box">هل المشكلة تتطلب قواعد معقدة يصعب كتابتها يدوياً؟
+        │
+    نعم ↓               لا → برمجة تقليدية (Rule-based)
+        │
+هل تمتلك بيانات كافية وذات جودة؟
+        │
+    نعم ↓               لا → اجمع بيانات أولاً أو استخدم Heuristics
+        │
+هل النمط يتغير مع الوقت؟
+        │
+    نعم ↓               لا → قواعد ثابتة قد تكفي
+        │
+    ══ استخدم ML ══</div>
+
+<h2><span class="sec-num">2</span> نقاط الدمج مع دورة تطوير البرمجيات (SDLC)</h2>
+<table>
+  <tr><th>مرحلة SDLC</th><th>كيف يدعمها ML</th></tr>
+  <tr><td>التخطيط (Planning)</td><td>تحليل بيانات المستخدمين لتحديد الميزات ذات الأثر الأعلى</td></tr>
+  <tr><td>التصميم (Design)</td><td>تصميم معمارية تدعم ML Pipeline و Feature Store</td></tr>
+  <tr><td>التطوير (Development)</td><td>بناء النماذج، هندسة الميزات، تجربة الخوارزميات</td></tr>
+  <tr><td>الاختبار (Testing)</td><td>اختبار النموذج ضد Data Drift و Bias Detection</td></tr>
+  <tr><td>النشر (Deployment)</td><td>CI/CD for ML، نشر النماذج كـ Microservices</td></tr>
+  <tr><td>الصيانة (Maintenance)</td><td>مراقبة Model Drift، إعادة التدريب التلقائي</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 06 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم السادس</div>
+  <h1>أنماط الدمج التقني — MLOps Pipeline</h1>
+</div>
+
+<h2><span class="sec-num">1</span> ML كـ Microservice (Real-time Inference)</h2>
+<div class="flow-box">[تطبيق موجود] → [ML API Endpoint] → [Model + Feature Store]
+                              ↑
+                     REST API / gRPC</div>
+
+<div class="key-point">
+  <strong>الاستخدام:</strong> تنبؤات فورية مثل كشف الاحتيال أو التوصيات المباشرة.
+</div>
+
+<h2><span class="sec-num">2</span> Batch Prediction Pipeline</h2>
+<div class="flow-box">[Data Warehouse] → [Feature Pipeline]
+                              ↓
+                    [Batch Model Inference]
+                              ↓
+                    [Results → Database / Dashboard]
+                              ↓
+                    [Scheduled: Daily / Weekly]</div>
+
+<div class="key-point">
+  <strong>الاستخدام:</strong> تقارير دورية، تصنيف العملاء، التنبؤ بالطلب.
+</div>
+
+<h2><span class="sec-num">3</span> Continuous Training Pipeline (MLOps)</h2>
+<div class="flow-box">[New Data Arrives] → [Data Validation]
+                              ↓
+                    [Feature Engineering]
+                              ↓
+                    [Model Training + Evaluation]
+                              ↓
+                    [Model Registry (MLflow)]
+                              ↓
+                    [Auto Deploy if Metrics Pass]
+                              ↓
+                    [Monitor in Production]</div>
+
+<div class="key-point">
+  <strong>الاستخدام:</strong> أنظمة الإنتاج التي تتطلب تحديثاً مستمراً للنموذج مع تغيّر البيانات.
+</div>
+
+<!-- ══════════════════════════════ SECTION 07 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم السابع</div>
+  <h1>مقاييس تقييم جودة نماذج ML والتحديات الشائعة</h1>
+</div>
+
+<h2><span class="sec-num">1</span> مقاييس التقييم</h2>
+<table>
+  <tr><th>المقياس</th><th>الوصف</th><th>نوع المشكلة</th></tr>
+  <tr><td class="en-cell">Accuracy</td><td>نسبة التنبؤات الصحيحة من الإجمالي</td><td>Classification</td></tr>
+  <tr><td class="en-cell">Precision / Recall</td><td>الدقة مقابل الاسترجاع — مهم في البيانات غير المتوازنة</td><td>Classification</td></tr>
+  <tr><td class="en-cell">F1-Score</td><td>المتوسط التوافقي بين Precision و Recall</td><td>Classification</td></tr>
+  <tr><td class="en-cell">AUC-ROC</td><td>قدرة النموذج على التمييز بين الفئات</td><td>Classification</td></tr>
+  <tr><td class="en-cell">MAE / RMSE</td><td>متوسط الخطأ المطلق / الجذر التربيعي</td><td>Regression</td></tr>
+  <tr><td class="en-cell">Latency (P99)</td><td>سرعة الاستجابة في الإنتاج</td><td>Production</td></tr>
+</table>
+
+<h2><span class="sec-num">2</span> التحديات الشائعة وكيفية معالجتها</h2>
+<table>
+  <tr><th>التحدي</th><th>السبب</th><th>الحل</th></tr>
+  <tr><td>أداء ضعيف في الإنتاج</td><td>Data Drift — البيانات تتغير مع الوقت</td><td>مراقبة مستمرة + إعادة تدريب تلقائي</td></tr>
+  <tr><td>Overfitting — النموذج يحفظ بدل أن يتعلم</td><td>بيانات تدريب قليلة أو نموذج معقد جداً</td><td>Cross-validation, Regularization, المزيد من البيانات</td></tr>
+  <tr><td>تحيّز النموذج (Bias)</td><td>بيانات تدريب غير متوازنة أو تمثيلية</td><td>Fairness Metrics, Data Augmentation, Bias Auditing</td></tr>
+  <tr><td>بطء التنبؤ</td><td>نموذج ضخم أو Feature Engineering مكلف</td><td>Model Compression, Feature Caching, Quantization</td></tr>
+  <tr><td>صعوبة إعادة الإنتاج</td><td>عدم تتبع التجارب والإصدارات</td><td>MLflow, DVC, Experiment Tracking</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 08 & 09 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الثامن</div>
+  <h1>خارطة طريق تعلّم ML للمطوّرين</h1>
+</div>
+
+<h2><span class="sec-num">1</span> المستوى الأول — الأساسيات (أسبوع 1-4)</h2>
+<ul>
+  <li>فهم الإحصاء الأساسي والجبر الخطي</li>
+  <li>تعلم Python + Pandas + NumPy</li>
+  <li>بناء أول نموذج Classification مع Scikit-learn</li>
+  <li>فهم Train/Test Split و Cross-Validation</li>
+</ul>
+
+<h2><span class="sec-num">2</span> المستوى الثاني — الاحتراف (أسبوع 5-10)</h2>
+<ul>
+  <li>إتقان Feature Engineering و Data Preprocessing</li>
+  <li>تعلم خوارزميات متقدمة: XGBoost, LightGBM, Random Forest</li>
+  <li>فهم Hyperparameter Tuning (Optuna, GridSearch)</li>
+  <li>بناء مشروع كامل من البيانات إلى النشر</li>
+</ul>
+
+<h2><span class="sec-num">3</span> المستوى الثالث — الإنتاج (أسبوع 11-16)</h2>
+<ul>
+  <li>تعلم MLOps: MLflow, DVC, CI/CD for ML</li>
+  <li>نشر النماذج مع FastAPI + Docker + Kubernetes</li>
+  <li>بناء Feature Store و Monitoring Pipeline</li>
+  <li>فهم Deep Learning مع PyTorch أو TensorFlow</li>
+</ul>
+
+<div class="compare-row">
+  <div class="compare-col compare-old">
+    <div class="label">بدون ML</div>
+    قواعد يدوية تحتاج تحديثاً مستمراً، وتفشل أمام الأنماط المعقدة أو المتغيرة.
+  </div>
+  <div class="compare-col compare-new">
+    <div class="label">مع ML</div>
+    النظام يتعلم ويتكيف تلقائياً مع البيانات الجديدة، ويكتشف أنماطاً لا يمكن للبشر رؤيتها.
+  </div>
+</div>
+
+<!-- ═══ SECTION 09 ═══ -->
+<h1 style="margin-top: 30px;">القسم التاسع: ملاحظات للمشاريع الحكومية والمؤسسية</h1>
+
+<div class="warn-block">
+  <p><strong>عند تطبيق ML في بيئات حساسة (حكومة، قانون، صحة):</strong></p>
+  <ul>
+    <li><strong>الشفافية:</strong> استخدام Explainable AI (SHAP, LIME) لتفسير قرارات النموذج</li>
+    <li><strong>الخصوصية:</strong> تطبيق Differential Privacy و Federated Learning عند التعامل مع بيانات حساسة</li>
+    <li><strong>التدقيق:</strong> تسجيل كل تنبؤ ومدخلاته لأغراض المراجعة والمساءلة</li>
+    <li><strong>العدالة:</strong> اختبار النموذج ضد التحيّز (Bias) عبر فئات سكانية مختلفة</li>
+    <li><strong>اللغة العربية:</strong> استخدام نماذج متعددة اللغات مثل AraBERT و CAMeL Tools</li>
+  </ul>
+</div>
+
+<div class="ref-box">
+  <h3>مراجع إضافية</h3>
+  <ul>
+    <li>Scikit-learn User Guide — scikit-learn.org</li>
+    <li>MLflow Documentation — mlflow.org</li>
+    <li>Google ML Crash Course — developers.google.com/machine-learning</li>
+    <li>Made With ML — madewithml.com</li>
+    <li>Evidently AI — evidentlyai.com</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════ CONCLUSION ══════════════════════════════ -->
+<div class="page-break"></div>
+<h1>الخلاصة</h1>
+
+<div class="conclusion-box">
+  <p>
+    يُمثّل <strong>التعلم الآلي</strong> ركيزة أساسية في تحويل البيانات إلى قيمة عملية. من كشف الاحتيال إلى التنبؤ بالصيانة،
+    أصبح ML أداة لا غنى عنها في ترسانة المطوّر الحديث. لكن النجاح لا يتوقف عند بناء نموذج دقيق —
+    بل يمتد إلى نشره وتشغيله ومراقبته في بيئة الإنتاج عبر ممارسات MLOps.
+  </p>
+  <p>
+    المفتاح هو البدء بمشكلة واضحة، بيانات نظيفة، ونموذج بسيط — ثم التحسين التدريجي.
+    الأنظمة الأنجح هي تلك التي تُبنى بعقلية <strong>هندسية</strong> لا أكاديمية:
+    قابلة للنشر، قابلة للمراقبة، وقابلة للتحديث.
+  </p>
+</div>
+
+<table>
+  <tr><th>#</th><th>الجانب</th><th>التوصية</th></tr>
+  <tr><td>1</td><td>البداية</td><td>ابدأ بـ Scikit-learn + مشكلة Classification بسيطة</td></tr>
+  <tr><td>2</td><td>البيانات</td><td>استثمر 80% من الوقت في جودة البيانات وهندسة الميزات</td></tr>
+  <tr><td>3</td><td>التقييم</td><td>لا تعتمد على Accuracy وحدها — استخدم F1, AUC-ROC</td></tr>
+  <tr><td>4</td><td>الإنتاج</td><td>تبنّ MLOps من البداية: MLflow + FastAPI + Docker</td></tr>
+  <tr><td>5</td><td>المراقبة</td><td>راقب Data Drift و Model Performance باستمرار</td></tr>
+</table>
+
+<div class="footer-note">
+  دليل حلول الذكاء الاصطناعي — التعلم الآلي ML &bull; استوديو الذكاء الاصطناعي &bull; 2026
+  <br>للطباعة PDF: افتح هذا الملف في المتصفح &rarr; Ctrl+P &rarr; اختر "Save as PDF" &rarr; حجم A4
+</div>
+
+</body>
+</html>

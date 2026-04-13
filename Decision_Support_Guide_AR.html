@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل حلول الذكاء الاصطناعي — أنظمة دعم القرار</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/helvetica-neue-5" rel="stylesheet">
+
+  <style>
+    @page { size: A4; margin: 2cm 2.5cm; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Cairo', 'Zawi LT29', sans-serif; font-weight: 500; font-size: 12pt; line-height: 2; color: #1a1a2e; background: #fff; direction: rtl; text-align: justify; padding: 2cm 2.5cm; }
+    :root { --navy: #003880; --navy-dark: #002a60; --purple: #9A52FF; --purple-soft: #c49dff; --purple-bg: #f7f5ff; --teal: #00EFB4; --teal-dark: #00886a; --teal-bg: #eefbf5; --gray: #5B6771; --light-gray: #CED1D2; --surface: #f8f9ff; }
+    .cover { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 92vh; text-align: center; page-break-after: always; }
+    .cover-logo { margin-bottom: 30px; } .cover-logo img { height: 48px; }
+    .cover-series { display: inline-block; background: linear-gradient(135deg, var(--navy), var(--purple)); color: #e0d6f5; padding: 6px 28px; border-radius: 20px; font-size: 10pt; font-weight: 600; letter-spacing: 1px; margin-bottom: 24px; }
+    .cover h1 { font-size: 28pt; font-weight: 900; color: var(--navy); margin-bottom: 8px; line-height: 1.4; border: none; padding: 0; }
+    .cover h2 { font-size: 14pt; color: var(--gray); font-weight: 500; margin-bottom: 35px; max-width: 480px; line-height: 1.9; }
+    .cover-line { width: 120px; height: 3px; background: linear-gradient(90deg, var(--teal), var(--navy), var(--purple)); border: none; margin: 18px auto; border-radius: 2px; }
+    .cover-sections { text-align: right; background: var(--surface); padding: 20px 28px; border-radius: 10px; border: 1px solid var(--light-gray); border-right: 4px solid var(--teal); max-width: 460px; width: 100%; margin-top: 10px; }
+    .cover-sections h3 { font-size: 11pt; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .cover-sections ol { font-size: 10.5pt; padding-right: 18px; line-height: 2.1; color: #333; }
+    .cover-meta { margin-top: 40px; font-size: 10pt; color: var(--gray); }
+    h1 { font-size: 20pt; font-weight: 700; color: var(--navy); margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 2.5px solid transparent; border-image: linear-gradient(to left, var(--navy), var(--purple)) 1; }
+    h2 { font-size: 14pt; font-weight: 700; color: var(--navy-dark); margin: 22px 0 10px; padding-right: 12px; border-right: 4px solid transparent; border-image: linear-gradient(to bottom, var(--purple), var(--teal)) 1; }
+    h3 { font-size: 12.5pt; font-weight: 700; color: var(--purple); margin: 16px 0 6px; }
+    .section-header { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); color: #fff; padding: 18px 24px; border-radius: 10px; margin: 0 0 20px; position: relative; overflow: hidden; }
+    .section-header::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(to left, var(--teal), var(--purple)); }
+    .section-header .section-label { font-size: 10pt; font-weight: 600; color: var(--teal); margin-bottom: 4px; }
+    .section-header h1 { color: #fff; border: none; font-size: 18pt; margin: 0; padding-bottom: 0; }
+    .sec-num { display: inline-block; background: linear-gradient(135deg, var(--navy), var(--purple)); color: #fff; width: 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 50%; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 11pt; margin-left: 8px; font-weight: 700; }
+    p { margin-bottom: 10px; } ul, ol { margin: 6px 20px 12px 0; padding-right: 18px; } li { margin-bottom: 4px; }
+    strong { color: var(--navy-dark); font-weight: 700; }
+    .en { direction: ltr; text-align: left; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .intro-block { background: linear-gradient(135deg, var(--surface), var(--purple-bg)); border: 1px solid var(--light-gray); border-right: 4px solid transparent; border-image: linear-gradient(to bottom, var(--navy), var(--purple)) 1; border-radius: 0; padding: 20px 24px; margin: 18px 0; font-size: 11.5pt; line-height: 2.1; }
+    .key-point { background: var(--teal-bg); border-right: 4px solid var(--teal-dark); padding: 12px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 11pt; line-height: 1.9; } .key-point strong { color: var(--teal-dark); }
+    .tech-note { background: var(--purple-bg); border-right: 4px solid var(--purple); padding: 12px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 11pt; line-height: 1.9; } .tech-note strong { color: var(--purple); }
+    .info-block { background: #edf5fc; border-right: 4px solid var(--navy); padding: 12px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 11pt; line-height: 1.9; } .info-block strong { color: var(--navy); }
+    .warn-block { background: #fef5f5; border-right: 4px solid #c0392b; padding: 12px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 11pt; line-height: 1.9; }
+    .tech-box { background: var(--purple-bg); border: 1px solid #e0d6f5; border-right-width: 4px; border-right-color: transparent; border-image: linear-gradient(to bottom, var(--purple), var(--purple-soft)) 1; padding: 14px 20px; margin: 12px 0; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 10.5pt; direction: ltr; text-align: left; line-height: 1.85; }
+    .tech-box .label { font-family: 'Cairo', 'Zawi LT29', sans-serif; font-weight: 700; color: var(--purple); margin-bottom: 4px; font-size: 10pt; text-transform: uppercase; letter-spacing: 1px; padding-bottom: 4px; border-bottom: 1px solid #e0d6f5; display: block; }
+    .flow-box { background: var(--surface); border: 1px solid #e0e4f0; border-left: 4px solid transparent; border-image: linear-gradient(to bottom, var(--purple), var(--teal)) 1; padding: 14px 20px; margin: 14px 0; font-family: 'Consolas', 'Courier New', monospace; font-size: 10.5pt; direction: ltr; text-align: left; line-height: 1.8; white-space: pre; }
+    .ref-box { background: #fafafa; border: 1px solid var(--light-gray); border-right: 3px solid var(--gray); border-radius: 0 8px 8px 0; padding: 14px 20px; margin: 20px 0 0; }
+    .ref-box h3 { font-size: 11pt; font-weight: 600; color: var(--gray); margin-bottom: 6px; } .ref-box ul { list-style: none; padding: 0; margin: 0; font-size: 10pt; color: var(--gray); line-height: 2; } .ref-box ul li::before { content: "📎 "; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 10.5pt; }
+    th { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); color: #fff; font-weight: 600; padding: 10px 14px; text-align: right; }
+    td { padding: 9px 14px; border-bottom: 1px solid var(--light-gray); } td.en-cell { direction: ltr; text-align: left; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; } tr:nth-child(even) td { background: var(--surface); }
+    .compare-row { display: flex; gap: 14px; margin: 14px 0; } .compare-col { flex: 1; padding: 14px; border-radius: 8px; font-size: 10.5pt; line-height: 1.85; }
+    .compare-old { background: var(--purple-bg); border: 1px solid #e0d6f5; border-top: 3px solid var(--purple); } .compare-new { background: var(--teal-bg); border: 1px solid #b8e6c8; border-top: 3px solid var(--teal-dark); }
+    .compare-col .label { font-weight: 700; margin-bottom: 6px; font-size: 11pt; } .compare-old .label { color: var(--purple); } .compare-new .label { color: var(--teal-dark); }
+    .conclusion-box { background: linear-gradient(135deg, var(--surface), var(--teal-bg), var(--purple-bg)); border: 2px solid transparent; border-image: linear-gradient(to left, var(--teal), var(--navy), var(--purple)) 1; padding: 22px 26px; margin: 20px 0; line-height: 2.1; }
+    .tag { display: inline-block; color: #fff; padding: 2px 14px; font-size: 9pt; font-weight: 700; border-radius: 12px; margin-left: 8px; }
+    .tag-teal { background: linear-gradient(135deg, var(--teal-dark), #00a87e); } .tag-navy { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); } .tag-purple { background: linear-gradient(135deg, var(--purple), #7b3adb); }
+    .page-break { page-break-before: always; }
+    .footer-note { margin-top: 40px; padding-top: 14px; border-top: 2px solid transparent; border-image: linear-gradient(to left, var(--teal), var(--navy), var(--purple)) 1; font-size: 9.5pt; color: var(--gray); text-align: center; }
+    @media print { body { padding: 0; } .cover { min-height: 100vh; } }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ COVER ══════════════════════════════ -->
+<div class="cover">
+  <div class="cover-logo">
+    <img src="Branding/MCTIT AIS AWJ logos groupe.png" alt="MCTIT - AI Studio - AWJ">
+  </div>
+  <div class="cover-series">دليل حلول الذكاء الاصطناعي</div>
+  <h1>أنظمة دعم القرار الذكية<br>AI-Powered Decision Support</h1>
+  <hr class="cover-line">
+  <h2>
+    توثيق أمثلة عملية لأنظمة دعم القرار المدعومة بالذكاء الاصطناعي مع مراجع أكاديمية وتقنية، لاستخدامها كمرجع في بناء مقترحات وتصاميم مشاريع ذكاء اصطناعي.
+  </h2>
+
+  <div class="cover-sections">
+    <h3>الأقسام التسعة:</h3>
+    <ol>
+      <li>ما هي أنظمة دعم القرار الذكية؟ — التعريف والتطور</li>
+      <li>أنواع أنظمة دعم القرار — من التقارير إلى التوصيات الآلية</li>
+      <li>أمثلة على مشاريع دعم القرار في تطوير البرمجيات</li>
+      <li>المراجع والمقالات التقنية</li>
+      <li>كيفية ربط أنظمة دعم القرار بمشاريع تطوير البرمجيات</li>
+      <li>أنماط الدمج التقني — Decision Architecture</li>
+      <li>مقاييس تقييم جودة أنظمة دعم القرار</li>
+      <li>خارطة طريق بناء نظام دعم قرار للمطوّرين</li>
+      <li>ملاحظات للمشاريع الحكومية والمؤسسية</li>
+    </ol>
+  </div>
+
+  <div class="cover-meta">استوديو الذكاء الاصطناعي &bull; 2026</div>
+</div>
+
+<!-- ══════════════════════════════ SECTION 01 ══════════════════════════════ -->
+<div class="section-header">
+  <div class="section-label">القسم الأول</div>
+  <h1>ما هي أنظمة دعم القرار الذكية؟</h1>
+</div>
+
+<div class="intro-block">
+  <strong>نظام دعم القرار الذكي (AI-Powered Decision Support System — DSS)</strong> هو نظام برمجي يجمع البيانات من مصادر متعددة، يُحللها بأساليب الذكاء الاصطناعي، ويُقدّم توصيات أو سيناريوهات لصانع القرار البشري. لا يتخذ القرار — بل يُضيء الطريق ويُقلّل عدم اليقين.
+</div>
+
+<div class="key-point">
+  <strong>المشكلة التي يحلها:</strong> صنّاع القرار يغرقون في بيانات متناثرة عبر أنظمة مختلفة. يعتمدون على الحدس أو تقارير متأخرة. DSS الذكي يُحوّل البيانات الخام إلى رؤى قابلة للتنفيذ — في الوقت المناسب وبالسياق الصحيح.
+</div>
+
+<h2><span class="sec-num">1</span> كيف يعمل نظام دعم القرار الذكي</h2>
+
+<div class="flow-box">[مصادر بيانات متعددة (ERP, CRM, IoT, External)]
+        ↓
+[Data Integration & Warehouse]
+        ↓
+[AI/ML Models (تنبؤ، تصنيف، تحسين)]
+        ↓
+[Decision Engine (قواعد + نماذج + سيناريوهات)]
+        ↓
+[Recommendation Layer (توصيات مع تبرير)]
+        ↓
+[Dashboard / Alert / Report → صانع القرار]
+        ↓
+[Feedback Loop → تحسين النماذج]</div>
+
+<h2><span class="sec-num">2</span> المكوّنات الرئيسية</h2>
+
+<table>
+  <tr><th>المكوّن</th><th>الوصف</th><th>أمثلة على الأدوات</th></tr>
+  <tr><td class="en-cell">Data Integration</td><td>جمع البيانات من مصادر متعددة وتوحيدها</td><td class="en-cell">Airbyte, Fivetran, Apache NiFi, dbt</td></tr>
+  <tr><td class="en-cell">Data Warehouse</td><td>تخزين مركزي للبيانات المهيكلة والتاريخية</td><td class="en-cell">BigQuery, Snowflake, Databricks, Redshift</td></tr>
+  <tr><td class="en-cell">Analytics Engine</td><td>تحليلات وصفية وتشخيصية وتنبؤية</td><td class="en-cell">Python, R, Scikit-learn, XGBoost, Prophet</td></tr>
+  <tr><td class="en-cell">Optimization Solver</td><td>إيجاد الحل الأمثل ضمن قيود محددة</td><td class="en-cell">Google OR-Tools, PuLP, Gurobi, CPLEX</td></tr>
+  <tr><td class="en-cell">Simulation Engine</td><td>محاكاة سيناريوهات «ماذا لو» (What-if)</td><td class="en-cell">Monte Carlo, SimPy, Custom Models</td></tr>
+  <tr><td class="en-cell">Explainability Layer</td><td>تفسير التوصيات لصانع القرار</td><td class="en-cell">SHAP, LIME, LLM-generated explanations</td></tr>
+  <tr><td class="en-cell">Presentation Layer</td><td>عرض التوصيات بطريقة مفهومة وقابلة للعمل</td><td class="en-cell">Power BI, Tableau, Streamlit, Custom Web</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 02 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الثاني</div>
+  <h1>أنواع أنظمة دعم القرار</h1>
+</div>
+
+<h2><span class="sec-num">1</span> DSS الوصفي (Descriptive — ماذا حدث؟)</h2>
+<p>لوحات معلومات تعرض الحالة الحالية والتاريخية — تقارير مبيعات، مؤشرات أداء، اتجاهات.</p>
+<ul>
+  <li>Dashboards تفاعلية مع فلترة وتنقيب (Drill-down)</li>
+  <li>KPIs مقارنة بالأهداف والفترات السابقة</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> مراقبة الأداء اليومي، التقارير الدورية للإدارة.</p>
+
+<h2><span class="sec-num">2</span> DSS التشخيصي (Diagnostic — لماذا حدث؟)</h2>
+<p>تحليل الأسباب الجذرية عبر ارتباطات وانحدارات وتحليل متعدد الأبعاد.</p>
+<ul>
+  <li>لماذا انخفضت المبيعات في المنطقة الشرقية هذا الشهر؟</li>
+  <li>ما العوامل المؤثرة في رضا العملاء؟</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> تحقيق في مشكلة، فهم أسباب انحراف المؤشرات.</p>
+
+<h2><span class="sec-num">3</span> DSS التنبؤي (Predictive — ماذا سيحدث؟)</h2>
+<p>نماذج ML تتنبأ بنتائج مستقبلية لدعم التخطيط — توقع الطلب، مخاطر الائتمان، فقدان العملاء.</p>
+<p><span class="tag tag-teal">متى تستخدمه</span> تخطيط الموارد، إدارة المخاطر، التخطيط المالي.</p>
+
+<h2><span class="sec-num">4</span> DSS التوجيهي (Prescriptive — ماذا يجب أن نفعل؟)</h2>
+<p>يتجاوز التنبؤ ليُوصي بأفضل إجراء — التسعير الأمثل، توزيع الموارد، جدولة المهام.</p>
+<ul>
+  <li><strong>Optimization:</strong> إيجاد الحل الأمثل ضمن قيود (ميزانية، وقت، سعة)</li>
+  <li><strong>Simulation:</strong> محاكاة سيناريوهات مختلفة ومقارنة نتائجها</li>
+  <li><strong>Recommendation:</strong> اقتراح إجراءات مع تبرير وتقدير أثر</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> قرارات تشغيلية معقدة، تخصيص ميزانيات، جدولة عمليات.</p>
+
+<h2><span class="sec-num">5</span> DSS المعزز بـ LLM (الجيل الجديد)</h2>
+<p>نظام يتيح لصانع القرار «محادثة بياناته» بلغة طبيعية — يسأل ويحصل على تحليلات وتوصيات فورية.</p>
+<ul>
+  <li>«ما أسباب تأخر المشروع X؟» → يحلل البيانات ويُلخّص</li>
+  <li>«ماذا يحدث لو زدنا الميزانية 20%؟» → يُشغّل محاكاة ويعرض النتائج</li>
+  <li>«اقترح أفضل 3 إجراءات لتقليل Churn» → يولّد توصيات مبررة</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> تمكين غير التقنيين من التحليل المتقدم بلا حاجة لعالم بيانات.</p>
+
+<div class="tech-note">
+  <strong>التحول الجوهري:</strong> DSS التقليدي كان «شاشة قراءة» — لوحة معلومات يقرأها المدير. DSS الحديث هو «مستشار ذكي» يُحلل ويُوصي ويُبرر، ويتعلم من ردود فعل صانع القرار ليتحسن مع الوقت.
+</div>
+
+<!-- ══════════════════════════════ SECTION 03 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الثالث</div>
+  <h1>أمثلة على مشاريع دعم القرار في تطوير البرمجيات</h1>
+</div>
+
+<h2><span class="sec-num">1</span> نظام تحسين سلسلة الإمداد (Supply Chain Optimization)</h2>
+<p>نظام يتنبأ بالطلب، يُحسّن مستويات المخزون، ويُوصي بأوامر الشراء المثلى لكل موقع.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  Forecasting: Prophet + LightGBM (demand per SKU per location) &bull;
+  Optimization: Google OR-Tools (inventory levels, reorder points) &bull;
+  Data: ERP (SAP) + POS + Weather API + Promotions Calendar &bull;
+  Dashboard: Power BI (executives) + Streamlit (operations) &bull;
+  Pipeline: Airflow (daily batch)
+</div>
+
+<p><strong>حالات الاستخدام:</strong></p>
+<ul>
+  <li>توصيات يومية بأوامر شراء لـ 5,000+ منتج عبر 30 موقعاً</li>
+  <li>تقليل المخزون الفائض بنسبة 28% ونفاد المخزون بنسبة 35%</li>
+  <li>محاكاة «ماذا لو»: أثر إضافة مورّد جديد أو تغيير الحد الأدنى</li>
+</ul>
+
+<div class="key-point">
+  <strong>الأثر العملي:</strong> توفير 2.1 مليون ريال سنوياً من تكاليف المخزون مع تحسين مستوى الخدمة من 88% إلى 96%.
+</div>
+
+<h2><span class="sec-num">2</span> نظام ترتيب أولويات المشاريع (Project Prioritization)</h2>
+<p>نظام يساعد الإدارة العليا في ترتيب المشاريع المقترحة حسب الأثر والجدوى والمخاطر.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  Scoring: Multi-criteria weighted scoring (AHP method) &bull;
+  Risk Model: Monte Carlo simulation (project timeline + budget) &bull;
+  Data: Project proposals, Historical project data, Resource capacity &bull;
+  LLM: Claude API (summarize proposals + generate comparison) &bull;
+  Dashboard: Custom React App + D3.js visualizations
+</div>
+
+<ul>
+  <li>تقييم 50+ مشروعاً مقترحاً حسب 12 معياراً آلياً</li>
+  <li>محاكاة مخاطر كل مشروع (احتمال التأخير، تجاوز الميزانية)</li>
+  <li>مقارنة سيناريوهات: «ماذا لو نفّذنا المشاريع A+C بدل B+D؟»</li>
+</ul>
+
+<h2><span class="sec-num">3</span> نظام دعم القرار السريري (Clinical Decision Support)</h2>
+<p>مساعدة الأطباء في التشخيص واختيار العلاج بناءً على بيانات المريض والأدلة الطبية.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  Risk Models: XGBoost (readmission risk, sepsis prediction) &bull;
+  Guidelines: RAG over clinical guidelines (LangChain + Pinecone) &bull;
+  Integration: HL7/FHIR APIs (EHR systems) &bull;
+  Explainability: SHAP + LLM-generated narratives &bull;
+  Compliance: HIPAA-compliant infrastructure
+</div>
+
+<div class="key-point">
+  <strong>ميزة خاصة:</strong> النظام لا يُشخّص — بل يُنبّه الطبيب: «هذا المريض لديه احتمال 78% لإعادة الدخول خلال 30 يوماً بناءً على العوامل التالية...» مع ترك القرار النهائي للطبيب.
+</div>
+
+<h2><span class="sec-num">4</span> نظام التسعير الديناميكي (Dynamic Pricing)</h2>
+<p>تحديد السعر الأمثل لكل منتج/خدمة بناءً على الطلب والمنافسة والمخزون والتوقيت.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  Model: Gradient Boosting (price elasticity) + Optimization (profit max) &bull;
+  Data: Sales history, Competitor prices (scraping), Inventory levels &bull;
+  Constraints: Min/Max price, Margin floor, Regulatory limits &bull;
+  Serving: Real-time API + Override Dashboard for pricing team &bull;
+  Monitoring: A/B Testing + Revenue tracking
+</div>
+
+<div class="info-block">
+  <strong>مثال:</strong> النظام يقترح تخفيض 12% على منتج بطيء الحركة مع زيادة 5% على منتج مرتفع الطلب — مع تقدير أثر كل تغيير على الإيرادات والهامش.
+</div>
+
+<!-- ══════════════════════════════ SECTION 04 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الرابع</div>
+  <h1>المراجع والمقالات التقنية</h1>
+</div>
+
+<h2><span class="sec-num">1</span> الكتب والأوراق البحثية الأساسية</h2>
+<table>
+  <tr><th>العنوان</th><th>الأهمية</th></tr>
+  <tr><td class="en-cell">Decision Support Systems: Concepts and Resources<br><small style="color:var(--gray)">Daniel Power — DSSResources.com</small></td><td>المرجع الأكاديمي الأشمل لـ DSS</td></tr>
+  <tr><td class="en-cell">Thinking, Fast and Slow<br><small style="color:var(--gray)">Daniel Kahneman — Nobel Laureate</small></td><td>فهم التحيّزات البشرية التي يُعالجها DSS</td></tr>
+  <tr><td class="en-cell">Operations Research: Applications and Algorithms<br><small style="color:var(--gray)">Wayne Winston</small></td><td>الأساس الرياضي للتحسين والمحاكاة</td></tr>
+  <tr><td class="en-cell">Interpretable Machine Learning<br><small style="color:var(--gray)">Christoph Molnar — christophm.github.io/interpretable-ml-book</small></td><td>تفسير نماذج ML لصنّاع القرار</td></tr>
+  <tr><td class="en-cell">Human-AI Decision Making: A Survey<br><small style="color:var(--gray)">Lai et al. — ACM Computing Surveys</small></td><td>تصميم تفاعل الإنسان مع توصيات الذكاء الاصطناعي</td></tr>
+</table>
+
+<h2><span class="sec-num">2</span> المقالات التقنية في تطوير البرمجيات</h2>
+<table>
+  <tr><th>العنوان</th><th>المصدر</th></tr>
+  <tr><td class="en-cell">Building Decision Support Systems with ML</td><td class="en-cell">Google Cloud Architecture</td></tr>
+  <tr><td class="en-cell">Supply Chain Optimization with AI</td><td class="en-cell">McKinsey Digital</td></tr>
+  <tr><td class="en-cell">Dynamic Pricing: ML Approaches</td><td class="en-cell">Uber Engineering</td></tr>
+  <tr><td class="en-cell">Explainable AI for Business Decisions</td><td class="en-cell">Harvard Business Review</td></tr>
+  <tr><td class="en-cell">What-if Analysis with Monte Carlo Simulation</td><td class="en-cell">Towards Data Science</td></tr>
+  <tr><td class="en-cell">Clinical Decision Support: Best Practices</td><td class="en-cell">HL7 FHIR Documentation</td></tr>
+  <tr><td class="en-cell">Text-to-SQL: Querying Data with Natural Language</td><td class="en-cell">LangChain Blog</td></tr>
+</table>
+
+<h2><span class="sec-num">3</span> الوثائق الرسمية للأدوات</h2>
+<table>
+  <tr><th>الأداة</th><th>الرابط</th></tr>
+  <tr><td class="en-cell">Google OR-Tools</td><td class="en-cell">developers.google.com/optimization</td></tr>
+  <tr><td class="en-cell">Apache Superset (BI)</td><td class="en-cell">superset.apache.org</td></tr>
+  <tr><td class="en-cell">Streamlit (Data Apps)</td><td class="en-cell">docs.streamlit.io</td></tr>
+  <tr><td class="en-cell">SHAP (Explainability)</td><td class="en-cell">shap.readthedocs.io</td></tr>
+  <tr><td class="en-cell">dbt (Data Transformation)</td><td class="en-cell">docs.getdbt.com</td></tr>
+  <tr><td class="en-cell">Evidence (BI as Code)</td><td class="en-cell">docs.evidence.dev</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 05 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الخامس</div>
+  <h1>كيفية ربط أنظمة دعم القرار بمشاريع تطوير البرمجيات</h1>
+</div>
+
+<h2><span class="sec-num">1</span> إطار القرار: أي مستوى DSS تحتاج؟</h2>
+
+<div class="flow-box">هل صانع القرار يحتاج فقط رؤية الأرقام؟
+        │
+    نعم ↓               لا
+        │                 │
+  DSS وصفي           هل يحتاج فهم الأسباب؟
+  (Dashboard)              │
+                      نعم ↓               لا
+                           │                 │
+                     DSS تشخيصي         هل يحتاج توقعات مستقبلية؟
+                     (Root Cause)              │
+                                          نعم ↓               لا → Dashboard كافٍ
+                                               │
+                                         هل يحتاج توصيات بأفضل إجراء؟
+                                               │
+                                          نعم ↓               لا
+                                               │                 │
+                                         DSS توجيهي       DSS تنبؤي
+                                         (Prescriptive)    (Predictive)</div>
+
+<h2><span class="sec-num">2</span> نقاط الدمج مع دورة تطوير البرمجيات (SDLC)</h2>
+<table>
+  <tr><th>مرحلة SDLC</th><th>كيف يدعمها DSS</th></tr>
+  <tr><td>التخطيط (Planning)</td><td>تحديد القرارات الأكثر تأثيراً وتكراراً، مقابلة صنّاع القرار</td></tr>
+  <tr><td>التصميم (Design)</td><td>تصميم Data Model، اختيار مستوى DSS، تحديد مصادر البيانات</td></tr>
+  <tr><td>التطوير (Development)</td><td>بناء Data Pipeline + ML Models + Optimization + Dashboard</td></tr>
+  <tr><td>الاختبار (Testing)</td><td>Backtesting التوصيات، مقارنة مع قرارات فعلية سابقة</td></tr>
+  <tr><td>النشر (Deployment)</td><td>Soft Launch مع مجموعة صنّاع قرار، جمع ردود الفعل</td></tr>
+  <tr><td>الصيانة (Maintenance)</td><td>مراقبة جودة التوصيات، تحديث النماذج، إضافة مصادر بيانات</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 06 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم السادس</div>
+  <h1>أنماط الدمج التقني — Decision Architecture</h1>
+</div>
+
+<h2><span class="sec-num">1</span> Dashboard + Alerts (الأبسط)</h2>
+<div class="flow-box">[Data Sources] → [ETL / dbt] → [Data Warehouse]
+                                          ↓
+                                [BI Dashboard (Power BI / Tableau)]
+                                          ↓
+                                [Threshold Alerts → Email / Slack]</div>
+
+<div class="key-point">
+  <strong>الاستخدام:</strong> مراقبة KPIs، تنبيهات عند تجاوز حدود — يكفي لـ 60% من حالات DSS.
+</div>
+
+<h2><span class="sec-num">2</span> Predictive + Recommendation Engine</h2>
+<div class="flow-box">[Data Warehouse] → [Feature Pipeline]
+                              ↓
+                    [ML Models (predict + score)]
+                              ↓
+                    [Recommendation Logic (rules + optimization)]
+                              ↓
+                    [Dashboard: Recommendations + Explanations]
+                              ↓
+                    [User Action → Feedback → Model Improvement]</div>
+
+<div class="key-point">
+  <strong>الاستخدام:</strong> توصيات مدعومة بتنبؤات — Churn prevention actions، inventory reorder، pricing suggestions.
+</div>
+
+<h2><span class="sec-num">3</span> Conversational DSS (LLM-powered)</h2>
+<div class="flow-box">[صانع القرار يسأل بلغة طبيعية]
+        ↓
+[LLM: تحليل السؤال → Text-to-SQL / RAG]
+        ↓
+[استعلام Data Warehouse + ML Models]
+        ↓
+[LLM: تلخيص النتائج + توصيات مبررة]
+        ↓
+["ماذا لو؟" → Simulation Engine]
+        ↓
+[إجابة شاملة مع رسوم بيانية + مصادر]</div>
+
+<div class="key-point">
+  <strong>الاستخدام:</strong> تمكين القيادات غير التقنية من التحليل المتقدم بلغة طبيعية — الجيل القادم من DSS.
+</div>
+
+<div class="compare-row">
+  <div class="compare-col compare-old">
+    <div class="label">DSS تقليدي</div>
+    تقارير ثابتة يُعدّها فريق البيانات أسبوعياً. صانع القرار يقرأ ويستنتج بنفسه. لا توصيات ولا محاكاة.
+  </div>
+  <div class="compare-col compare-new">
+    <div class="label">DSS ذكي</div>
+    رؤى استباقية + توصيات مبررة + محاكاة سيناريوهات + محادثة بلغة طبيعية. القرار يبقى بشرياً لكن مدعوماً بذكاء.
+  </div>
+</div>
+
+<!-- ══════════════════════════════ SECTION 07 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم السابع</div>
+  <h1>مقاييس تقييم جودة أنظمة دعم القرار والتحديات الشائعة</h1>
+</div>
+
+<h2><span class="sec-num">1</span> مقاييس التقييم</h2>
+<table>
+  <tr><th>المقياس</th><th>الوصف</th><th>كيفية القياس</th></tr>
+  <tr><td class="en-cell">Decision Quality</td><td>هل القرارات المدعومة بالنظام أفضل من بدونه؟</td><td>A/B Test: مجموعة بـ DSS vs بدونه</td></tr>
+  <tr><td class="en-cell">Recommendation Adoption</td><td>نسبة التوصيات التي يتبناها صانع القرار فعلياً</td><td>> 60% تعني ثقة عالية بالنظام</td></tr>
+  <tr><td class="en-cell">Time to Decision</td><td>الوقت من ظهور المشكلة إلى اتخاذ القرار</td><td>تقليل 50%+ مقارنة بالسابق</td></tr>
+  <tr><td class="en-cell">Prediction Accuracy</td><td>دقة التنبؤات المُقدَّمة لصانع القرار</td><td>MAE, RMSE, AUC-ROC حسب النوع</td></tr>
+  <tr><td class="en-cell">User Satisfaction (NPS)</td><td>رضا صانعي القرار عن النظام وفائدته</td><td>استبيان دوري + مقابلات</td></tr>
+  <tr><td class="en-cell">Business Impact</td><td>الأثر المالي أو التشغيلي للقرارات المحسّنة</td><td>إيرادات إضافية / تكاليف موفّرة</td></tr>
+</table>
+
+<h2><span class="sec-num">2</span> التحديات الشائعة وكيفية معالجتها</h2>
+<table>
+  <tr><th>التحدي</th><th>السبب</th><th>الحل</th></tr>
+  <tr><td>صانع القرار لا يثق بالتوصيات</td><td>النظام «صندوق أسود» — لا يشرح لماذا يُوصي</td><td>Explainability (SHAP + LLM narratives)، إشراك المستخدم في التصميم</td></tr>
+  <tr><td>البيانات متأخرة أو ناقصة</td><td>أنظمة مصدرية غير متكاملة أو بدون APIs</td><td>Data Integration Pipeline، بدء بما هو متاح ثم التوسع تدريجياً</td></tr>
+  <tr><td>توصيات غير عملية</td><td>النموذج لا يفهم قيود الواقع (ميزانية، سياسات)</td><td>إضافة Constraints للـ Optimization، مراجعة بشرية قبل النشر</td></tr>
+  <tr><td>Automation Bias — ثقة مفرطة</td><td>صانع القرار يتبع التوصية بلا تفكير</td><td>عرض مستوى الثقة، إجبار المراجعة في القرارات عالية الأثر</td></tr>
+  <tr><td>النظام لا يُستخدم بعد الإطلاق</td><td>لم يُصمَّم مع المستخدم النهائي من البداية</td><td>User-centered design، تدريب، دمج في Workflow اليومي</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 08 & 09 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الثامن</div>
+  <h1>خارطة طريق بناء نظام دعم قرار للمطوّرين</h1>
+</div>
+
+<h2><span class="sec-num">1</span> المستوى الأول — الأساسيات (أسبوع 1-4)</h2>
+<ul>
+  <li>فهم أنواع التحليلات الأربعة (Descriptive → Prescriptive)</li>
+  <li>تعلم بناء Data Pipeline مع dbt + Data Warehouse</li>
+  <li>بناء أول Dashboard تفاعلي مع Power BI أو Streamlit</li>
+  <li>فهم KPIs وكيفية تصميمها مع فِرَق الأعمال</li>
+</ul>
+
+<h2><span class="sec-num">2</span> المستوى الثاني — الاحتراف (أسبوع 5-10)</h2>
+<ul>
+  <li>إضافة نماذج تنبؤية (XGBoost, Prophet) إلى Dashboard</li>
+  <li>بناء Recommendation Logic (scoring + ranking + constraints)</li>
+  <li>تعلم Explainability: SHAP Values + تحويلها لنصوص مفهومة</li>
+  <li>بناء What-if Simulator (Monte Carlo أو Scenario Comparison)</li>
+</ul>
+
+<h2><span class="sec-num">3</span> المستوى الثالث — الإنتاج (أسبوع 11-16)</h2>
+<ul>
+  <li>بناء Conversational DSS مع LLM + Text-to-SQL + RAG</li>
+  <li>دمج Optimization Engine (Google OR-Tools / PuLP)</li>
+  <li>بناء Feedback Loop: تتبع القرارات ونتائجها لتحسين النماذج</li>
+  <li>قياس Decision Quality و Business Impact بشكل منهجي</li>
+</ul>
+
+<div class="compare-row">
+  <div class="compare-col compare-old">
+    <div class="label">بدون DSS</div>
+    قرارات مبنية على Excel وحدس شخصي. أسابيع لإعداد تقرير. لا محاكاة ولا تنبؤ. الخطأ يُكتشف متأخراً.
+  </div>
+  <div class="compare-col compare-new">
+    <div class="label">مع DSS ذكي</div>
+    رؤية فورية للبيانات + تنبؤات + توصيات مبررة + محاكاة سيناريوهات. القرار أسرع وأدق والخطأ يُكتشف مبكراً.
+  </div>
+</div>
+
+<!-- ═══ SECTION 09 ═══ -->
+<h1 style="margin-top: 30px;">القسم التاسع: ملاحظات للمشاريع الحكومية والمؤسسية</h1>
+
+<div class="warn-block">
+  <p><strong>عند بناء DSS في بيئات حساسة (حكومة، صحة، مالية):</strong></p>
+  <ul>
+    <li><strong>الشفافية:</strong> كل توصية يجب أن تكون مُبرَّرة — لا «صناديق سوداء» في القرارات الحكومية</li>
+    <li><strong>المساءلة:</strong> تسجيل من طلب التوصية، ما كانت البيانات المُدخلة، وما القرار النهائي</li>
+    <li><strong>التحيّز:</strong> اختبار التوصيات ضد التحيّز الجغرافي والديموغرافي — القرارات يجب أن تكون عادلة</li>
+    <li><strong>الإنسان أولاً:</strong> النظام يُوصي فقط — القرار النهائي دائماً بشري، خاصة في القرارات ذات الأثر الكبير</li>
+    <li><strong>السيادة:</strong> البيانات الحكومية تبقى على البنية التحتية الوطنية — لا إرسال لخوادم خارجية</li>
+  </ul>
+</div>
+
+<div class="ref-box">
+  <h3>مراجع إضافية</h3>
+  <ul>
+    <li>Google OR-Tools — developers.google.com/optimization</li>
+    <li>Streamlit Documentation — docs.streamlit.io</li>
+    <li>SHAP Documentation — shap.readthedocs.io</li>
+    <li>Interpretable ML Book — christophm.github.io/interpretable-ml-book</li>
+    <li>dbt Documentation — docs.getdbt.com</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════ CONCLUSION ══════════════════════════════ -->
+<div class="page-break"></div>
+<h1>الخلاصة</h1>
+
+<div class="conclusion-box">
+  <p>
+    تُمثّل <strong>أنظمة دعم القرار الذكية</strong> الجسر بين البيانات المتراكمة والقرارات المدروسة.
+    لم تعد المسألة «هل نحتاج بيانات؟» بل «كيف نحوّل البيانات إلى قرارات أفضل وأسرع؟».
+    من لوحات المعلومات إلى التنبؤات ومحاكاة السيناريوهات والتحسين الرياضي،
+    كل مستوى يُضيف طبقة من الذكاء تُقرّب صانع القرار من القرار الأمثل.
+  </p>
+  <p>
+    المفتاح: <strong>ابدأ بالقرار لا بالبيانات</strong>. حدّد القرارات الأكثر تأثيراً وتكراراً،
+    ثم ابنِ النظام الذي يدعمها. أفضل DSS هو الذي يُستخدم فعلياً في القرار اليومي —
+    لا الذي يفوز بجائزة تقنية ولا يفتحه أحد.
+  </p>
+</div>
+
+<table>
+  <tr><th>#</th><th>الجانب</th><th>التوصية</th></tr>
+  <tr><td>1</td><td>البداية</td><td>ابدأ بـ Dashboard + Alerts لأهم 5 KPIs — أثبت القيمة أولاً</td></tr>
+  <tr><td>2</td><td>التنبؤ</td><td>أضف نموذجاً تنبؤياً واحداً ذا أثر واضح (Churn, Demand)</td></tr>
+  <tr><td>3</td><td>التوصيات</td><td>حوّل التنبؤ إلى توصية: «افعل X لأن النموذج يتوقع Y»</td></tr>
+  <tr><td>4</td><td>التفسير</td><td>كل توصية بدون تبرير هي توصية لن تُتّبع — استثمر في Explainability</td></tr>
+  <tr><td>5</td><td>القياس</td><td>راقب Adoption Rate — إذا لم تُستخدم التوصيات فالنظام فاشل مهما كانت دقته</td></tr>
+</table>
+
+<div class="footer-note">
+  دليل حلول الذكاء الاصطناعي — أنظمة دعم القرار الذكية &bull; استوديو الذكاء الاصطناعي &bull; 2026
+  <br>للطباعة PDF: افتح هذا الملف في المتصفح &rarr; Ctrl+P &rarr; اختر "Save as PDF" &rarr; حجم A4
+</div>
+
+</body>
+</html>

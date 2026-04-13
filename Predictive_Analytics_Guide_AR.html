@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل حلول الذكاء الاصطناعي — التحليلات التنبؤية</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/helvetica-neue-5" rel="stylesheet">
+
+  <style>
+    @page { size: A4; margin: 2cm 2.5cm; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Cairo', 'Zawi LT29', sans-serif; font-weight: 500; font-size: 12pt; line-height: 2; color: #1a1a2e; background: #fff; direction: rtl; text-align: justify; padding: 2cm 2.5cm; }
+    :root { --navy: #003880; --navy-dark: #002a60; --purple: #9A52FF; --purple-soft: #c49dff; --purple-bg: #f7f5ff; --teal: #00EFB4; --teal-dark: #00886a; --teal-bg: #eefbf5; --gray: #5B6771; --light-gray: #CED1D2; --surface: #f8f9ff; }
+    .cover { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 92vh; text-align: center; page-break-after: always; }
+    .cover-logo { margin-bottom: 30px; } .cover-logo img { height: 48px; }
+    .cover-series { display: inline-block; background: linear-gradient(135deg, var(--navy), var(--purple)); color: #e0d6f5; padding: 6px 28px; border-radius: 20px; font-size: 10pt; font-weight: 600; letter-spacing: 1px; margin-bottom: 24px; }
+    .cover h1 { font-size: 28pt; font-weight: 900; color: var(--navy); margin-bottom: 8px; line-height: 1.4; border: none; padding: 0; }
+    .cover h2 { font-size: 14pt; color: var(--gray); font-weight: 500; margin-bottom: 35px; max-width: 480px; line-height: 1.9; }
+    .cover-line { width: 120px; height: 3px; background: linear-gradient(90deg, var(--teal), var(--navy), var(--purple)); border: none; margin: 18px auto; border-radius: 2px; }
+    .cover-sections { text-align: right; background: var(--surface); padding: 20px 28px; border-radius: 10px; border: 1px solid var(--light-gray); border-right: 4px solid var(--teal); max-width: 460px; width: 100%; margin-top: 10px; }
+    .cover-sections h3 { font-size: 11pt; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .cover-sections ol { font-size: 10.5pt; padding-right: 18px; line-height: 2.1; color: #333; }
+    .cover-meta { margin-top: 40px; font-size: 10pt; color: var(--gray); }
+    h1 { font-size: 20pt; font-weight: 700; color: var(--navy); margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 2.5px solid transparent; border-image: linear-gradient(to left, var(--navy), var(--purple)) 1; }
+    h2 { font-size: 14pt; font-weight: 700; color: var(--navy-dark); margin: 22px 0 10px; padding-right: 12px; border-right: 4px solid transparent; border-image: linear-gradient(to bottom, var(--purple), var(--teal)) 1; }
+    h3 { font-size: 12.5pt; font-weight: 700; color: var(--purple); margin: 16px 0 6px; }
+    .section-header { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); color: #fff; padding: 18px 24px; border-radius: 10px; margin: 0 0 20px; position: relative; overflow: hidden; }
+    .section-header::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(to left, var(--teal), var(--purple)); }
+    .section-header .section-label { font-size: 10pt; font-weight: 600; color: var(--teal); margin-bottom: 4px; }
+    .section-header h1 { color: #fff; border: none; font-size: 18pt; margin: 0; padding-bottom: 0; }
+    .sec-num { display: inline-block; background: linear-gradient(135deg, var(--navy), var(--purple)); color: #fff; width: 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 50%; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 11pt; margin-left: 8px; font-weight: 700; }
+    p { margin-bottom: 10px; } ul, ol { margin: 6px 20px 12px 0; padding-right: 18px; } li { margin-bottom: 4px; }
+    strong { color: var(--navy-dark); font-weight: 700; }
+    .en { direction: ltr; text-align: left; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .intro-block { background: linear-gradient(135deg, var(--surface), var(--purple-bg)); border: 1px solid var(--light-gray); border-right: 4px solid transparent; border-image: linear-gradient(to bottom, var(--navy), var(--purple)) 1; border-radius: 0; padding: 20px 24px; margin: 18px 0; font-size: 11.5pt; line-height: 2.1; }
+    .key-point { background: var(--teal-bg); border-right: 4px solid var(--teal-dark); padding: 12px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 11pt; line-height: 1.9; } .key-point strong { color: var(--teal-dark); }
+    .tech-note { background: var(--purple-bg); border-right: 4px solid var(--purple); padding: 12px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 11pt; line-height: 1.9; } .tech-note strong { color: var(--purple); }
+    .info-block { background: #edf5fc; border-right: 4px solid var(--navy); padding: 12px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 11pt; line-height: 1.9; } .info-block strong { color: var(--navy); }
+    .warn-block { background: #fef5f5; border-right: 4px solid #c0392b; padding: 12px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 11pt; line-height: 1.9; }
+    .tech-box { background: var(--purple-bg); border: 1px solid #e0d6f5; border-right-width: 4px; border-right-color: transparent; border-image: linear-gradient(to bottom, var(--purple), var(--purple-soft)) 1; padding: 14px 20px; margin: 12px 0; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 10.5pt; direction: ltr; text-align: left; line-height: 1.85; }
+    .tech-box .label { font-family: 'Cairo', 'Zawi LT29', sans-serif; font-weight: 700; color: var(--purple); margin-bottom: 4px; font-size: 10pt; text-transform: uppercase; letter-spacing: 1px; padding-bottom: 4px; border-bottom: 1px solid #e0d6f5; display: block; }
+    .flow-box { background: var(--surface); border: 1px solid #e0e4f0; border-left: 4px solid transparent; border-image: linear-gradient(to bottom, var(--purple), var(--teal)) 1; padding: 14px 20px; margin: 14px 0; font-family: 'Consolas', 'Courier New', monospace; font-size: 10.5pt; direction: ltr; text-align: left; line-height: 1.8; white-space: pre; }
+    .ref-box { background: #fafafa; border: 1px solid var(--light-gray); border-right: 3px solid var(--gray); border-radius: 0 8px 8px 0; padding: 14px 20px; margin: 20px 0 0; }
+    .ref-box h3 { font-size: 11pt; font-weight: 600; color: var(--gray); margin-bottom: 6px; } .ref-box ul { list-style: none; padding: 0; margin: 0; font-size: 10pt; color: var(--gray); line-height: 2; } .ref-box ul li::before { content: "📎 "; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 10.5pt; }
+    th { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); color: #fff; font-weight: 600; padding: 10px 14px; text-align: right; }
+    td { padding: 9px 14px; border-bottom: 1px solid var(--light-gray); } td.en-cell { direction: ltr; text-align: left; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; } tr:nth-child(even) td { background: var(--surface); }
+    .compare-row { display: flex; gap: 14px; margin: 14px 0; } .compare-col { flex: 1; padding: 14px; border-radius: 8px; font-size: 10.5pt; line-height: 1.85; }
+    .compare-old { background: var(--purple-bg); border: 1px solid #e0d6f5; border-top: 3px solid var(--purple); } .compare-new { background: var(--teal-bg); border: 1px solid #b8e6c8; border-top: 3px solid var(--teal-dark); }
+    .compare-col .label { font-weight: 700; margin-bottom: 6px; font-size: 11pt; } .compare-old .label { color: var(--purple); } .compare-new .label { color: var(--teal-dark); }
+    .conclusion-box { background: linear-gradient(135deg, var(--surface), var(--teal-bg), var(--purple-bg)); border: 2px solid transparent; border-image: linear-gradient(to left, var(--teal), var(--navy), var(--purple)) 1; padding: 22px 26px; margin: 20px 0; line-height: 2.1; }
+    .tag { display: inline-block; color: #fff; padding: 2px 14px; font-size: 9pt; font-weight: 700; border-radius: 12px; margin-left: 8px; }
+    .tag-teal { background: linear-gradient(135deg, var(--teal-dark), #00a87e); } .tag-navy { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); } .tag-purple { background: linear-gradient(135deg, var(--purple), #7b3adb); }
+    .page-break { page-break-before: always; }
+    .footer-note { margin-top: 40px; padding-top: 14px; border-top: 2px solid transparent; border-image: linear-gradient(to left, var(--teal), var(--navy), var(--purple)) 1; font-size: 9.5pt; color: var(--gray); text-align: center; }
+    @media print { body { padding: 0; } .cover { min-height: 100vh; } }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ COVER ══════════════════════════════ -->
+<div class="cover">
+  <div class="cover-logo">
+    <img src="Branding/MCTIT AIS AWJ logos groupe.png" alt="MCTIT - AI Studio - AWJ">
+  </div>
+  <div class="cover-series">دليل حلول الذكاء الاصطناعي</div>
+  <h1>التحليلات التنبؤية<br>Predictive Analytics</h1>
+  <hr class="cover-line">
+  <h2>
+    توثيق أمثلة عملية لأنظمة التحليلات التنبؤية مع مراجع أكاديمية وتقنية مرتبطة بتطوير البرمجيات، لاستخدامها كمرجع في بناء مقترحات وتصاميم مشاريع ذكاء اصطناعي.
+  </h2>
+
+  <div class="cover-sections">
+    <h3>الأقسام التسعة:</h3>
+    <ol>
+      <li>ما هي التحليلات التنبؤية؟ — التعريف وسلّم التحليلات</li>
+      <li>التقنيات الأساسية — من الانحدار إلى السلاسل الزمنية</li>
+      <li>أمثلة على مشاريع تنبؤية في تطوير البرمجيات</li>
+      <li>المراجع والمقالات التقنية</li>
+      <li>كيفية ربط التحليلات التنبؤية بمشاريع تطوير البرمجيات</li>
+      <li>أنماط الدمج التقني — Batch vs Real-time</li>
+      <li>مقاييس تقييم جودة النماذج التنبؤية</li>
+      <li>خارطة طريق تعلّم التحليلات التنبؤية للمطوّرين</li>
+      <li>ملاحظات للمشاريع الحكومية والمؤسسية</li>
+    </ol>
+  </div>
+
+  <div class="cover-meta">استوديو الذكاء الاصطناعي &bull; 2026</div>
+</div>
+
+<!-- ══════════════════════════════ SECTION 01 ══════════════════════════════ -->
+<div class="section-header">
+  <div class="section-label">القسم الأول</div>
+  <h1>ما هي التحليلات التنبؤية؟</h1>
+</div>
+
+<div class="intro-block">
+  <strong>التحليلات التنبؤية (Predictive Analytics)</strong> هي استخدام البيانات التاريخية والنماذج الإحصائية وخوارزميات التعلم الآلي للتنبؤ بنتائج مستقبلية. لا تُخبرك فقط بما حدث (Descriptive) أو لماذا حدث (Diagnostic)، بل تُجيب على السؤال الأهم: <strong>ماذا سيحدث؟</strong>
+</div>
+
+<div class="key-point">
+  <strong>المشكلة التي تحلها:</strong> المؤسسات تتخذ قرارات بناءً على الحدس أو تقارير تاريخية. التحليلات التنبؤية تحوّل صنع القرار من «ردّ الفعل» إلى «الاستباق» — توقّع الطلب قبل حدوثه، كشف العملاء المحتمل خسارتهم قبل مغادرتهم، التنبؤ بأعطال المعدات قبل وقوعها.
+</div>
+
+<h2><span class="sec-num">1</span> سلّم التحليلات: أين تقع التنبؤية؟</h2>
+
+<div class="flow-box">المستوى 1: Descriptive Analytics — ماذا حدث؟
+    └── تقارير، لوحات معلومات، KPIs
+
+المستوى 2: Diagnostic Analytics — لماذا حدث؟
+    └── تحليل الأسباب الجذرية، Drill-down، Correlation
+
+المستوى 3: Predictive Analytics — ماذا سيحدث؟  ◄── أنت هنا
+    └── تنبؤ، تصنيف احتمالي، سلاسل زمنية
+
+المستوى 4: Prescriptive Analytics — ماذا يجب أن نفعل؟
+    └── تحسين القرارات، محاكاة سيناريوهات، توصيات آلية</div>
+
+<h2><span class="sec-num">2</span> المكوّنات الرئيسية</h2>
+
+<table>
+  <tr><th>المكوّن</th><th>الوصف</th><th>أمثلة على الأدوات</th></tr>
+  <tr><td class="en-cell">Data Warehouse</td><td>تخزين البيانات التاريخية المهيكلة</td><td class="en-cell">BigQuery, Snowflake, Redshift, Databricks</td></tr>
+  <tr><td class="en-cell">Feature Store</td><td>إدارة وتخزين الميزات المُحسوبة</td><td class="en-cell">Feast, Tecton, Databricks Feature Store</td></tr>
+  <tr><td class="en-cell">Modeling Framework</td><td>بناء وتدريب النماذج التنبؤية</td><td class="en-cell">Scikit-learn, XGBoost, Prophet, statsmodels</td></tr>
+  <tr><td class="en-cell">AutoML</td><td>أتمتة اختيار النموذج والضبط</td><td class="en-cell">AutoGluon, H2O, Google Vertex AutoML</td></tr>
+  <tr><td class="en-cell">Experiment Tracking</td><td>تتبع التجارب ومقارنة النماذج</td><td class="en-cell">MLflow, Weights & Biases, Neptune</td></tr>
+  <tr><td class="en-cell">Model Serving</td><td>نشر النموذج كخدمة تنبؤية</td><td class="en-cell">FastAPI, BentoML, SageMaker Endpoints</td></tr>
+  <tr><td class="en-cell">BI & Visualization</td><td>عرض التنبؤات لصنّاع القرار</td><td class="en-cell">Power BI, Tableau, Metabase, Streamlit</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 02 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الثاني</div>
+  <h1>التقنيات الأساسية في التحليلات التنبؤية</h1>
+</div>
+
+<h2><span class="sec-num">1</span> الانحدار (Regression)</h2>
+<p>التنبؤ بقيمة رقمية مستمرة بناءً على متغيرات مستقلة — كم سيكون الإيراد؟ ما سعر العقار؟</p>
+<ul>
+  <li><strong>Linear / Polynomial Regression:</strong> علاقات بسيطة وواضحة</li>
+  <li><strong>Ridge / Lasso:</strong> مع Regularization لمنع Overfitting</li>
+  <li><strong>Gradient Boosting (XGBoost, LightGBM):</strong> أعلى دقة للبيانات الجدولية</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> توقع المبيعات، تسعير المنتجات، تقدير تكاليف المشاريع.</p>
+
+<h2><span class="sec-num">2</span> التصنيف الاحتمالي (Probabilistic Classification)</h2>
+<p>تقدير احتمال وقوع حدث — ما احتمال مغادرة هذا العميل؟ هل ستتأخر هذه الشحنة؟</p>
+<ul>
+  <li><strong>Logistic Regression:</strong> بسيط وقابل للتفسير</li>
+  <li><strong>Random Forest / XGBoost:</strong> أعلى دقة</li>
+  <li><strong>Calibrated Probabilities:</strong> ضبط الاحتمالات لتكون موثوقة فعلاً</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> Churn Prediction، تقييم مخاطر الائتمان، التنبؤ بتحويل العملاء.</p>
+
+<h2><span class="sec-num">3</span> تحليل السلاسل الزمنية (Time Series Forecasting)</h2>
+<p>التنبؤ بقيم مستقبلية بناءً على أنماط تاريخية مرتبطة بالزمن — الطلب الأسبوعي، حركة المرور، استهلاك الطاقة.</p>
+<ul>
+  <li><strong>Prophet (Meta):</strong> سهل الاستخدام، يتعامل مع الموسمية والعطلات</li>
+  <li><strong>ARIMA / SARIMA:</strong> النماذج الإحصائية الكلاسيكية</li>
+  <li><strong>NeuralProphet / Temporal Fusion Transformer:</strong> Deep Learning للسلاسل المعقدة</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> توقع الطلب، تخطيط الموارد، التنبؤ بالإيرادات.</p>
+
+<h2><span class="sec-num">4</span> تحليل البقاء (Survival Analysis)</h2>
+<p>التنبؤ بـ «متى» سيحدث حدث ما — متى سيتوقف الجهاز؟ متى سيُلغي العميل اشتراكه؟</p>
+<ul>
+  <li><strong>Kaplan-Meier:</strong> تقدير دالة البقاء</li>
+  <li><strong>Cox Proportional Hazards:</strong> تأثير المتغيرات على خطر الحدث</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> التنبؤ بعمر المعدات، مدة الاشتراك المتوقعة، فترة بقاء العميل.</p>
+
+<div class="tech-note">
+  <strong>التحول الجوهري:</strong> الأدوات الحديثة مثل AutoGluon و H2O تُمكّن فِرَقاً بدون خبرة عميقة في ML من بناء نماذج تنبؤية تنافس ما يبنيه المتخصصون — المفتاح هو جودة البيانات وفهم المشكلة، لا تعقيد الخوارزمية.
+</div>
+
+<!-- ══════════════════════════════ SECTION 03 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الثالث</div>
+  <h1>أمثلة على مشاريع تنبؤية في تطوير البرمجيات</h1>
+</div>
+
+<h2><span class="sec-num">1</span> التنبؤ بفقدان العملاء (Customer Churn Prediction)</h2>
+<p>تحديد العملاء الأكثر احتمالاً لإلغاء الاشتراك خلال الـ 30 يوماً القادمة لاتخاذ إجراءات استباقية.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  Model: XGBoost (classification, calibrated probabilities) &bull;
+  Features: Usage patterns, Support tickets, Payment history, Tenure &bull;
+  Pipeline: Airflow (weekly batch) &bull;
+  Output: Ranked customer list + Risk Score (0-100) &bull;
+  Dashboard: Metabase + CRM Integration (HubSpot)
+</div>
+
+<p><strong>حالات الاستخدام:</strong></p>
+<ul>
+  <li>تصنيف 50,000 عميل أسبوعياً حسب خطر المغادرة</li>
+  <li>تشغيل حملات استبقاء مخصصة لأعلى 500 عميل خطراً</li>
+  <li>تقليل معدل فقدان العملاء بنسبة 22% خلال 6 أشهر</li>
+</ul>
+
+<div class="key-point">
+  <strong>الأثر العملي:</strong> كل نقطة مئوية انخفاض في Churn Rate تُوفّر عشرات الآلاف سنوياً — الاحتفاظ بعميل حالي أرخص 5-7 مرات من اكتساب عميل جديد.
+</div>
+
+<h2><span class="sec-num">2</span> التنبؤ بالطلب (Demand Forecasting)</h2>
+<p>توقع حجم الطلب على المنتجات لتحسين المخزون وسلسلة الإمداد.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  Model: Prophet + LightGBM ensemble &bull;
+  Features: Historical sales, Promotions, Holidays, Weather, Events &bull;
+  Granularity: Product × Location × Day &bull;
+  Pipeline: Databricks (daily batch) &bull;
+  Output: 14-day forecast per SKU → ERP Integration
+</div>
+
+<ul>
+  <li>توقع الطلب لأكثر من 10,000 منتج يومياً</li>
+  <li>تقليل المخزون الفائض بنسبة 30% ونفاد المخزون بنسبة 40%</li>
+  <li>دمج متغيرات خارجية: طقس، أحداث رياضية، عطلات محلية</li>
+</ul>
+
+<h2><span class="sec-num">3</span> تقييم مخاطر الائتمان (Credit Risk Scoring)</h2>
+<p>تقدير احتمال تعثر المقترض في السداد لاتخاذ قرارات إقراض مدروسة.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  Model: Logistic Regression (interpretable) + XGBoost (accuracy) &bull;
+  Features: Income, Debt ratio, Payment history, Employment, Age of accounts &bull;
+  Compliance: SHAP explanations for each decision &bull;
+  Serving: Real-time API (FastAPI) &bull;
+  Monitoring: Evidently AI (data drift + fairness)
+</div>
+
+<div class="key-point">
+  <strong>ميزة خاصة:</strong> نموذجان يعملان معاً — Logistic Regression لتفسير القرار للجهات الرقابية، وXGBoost للدقة التشغيلية. إذا اختلفا يُراجَع يدوياً.
+</div>
+
+<h2><span class="sec-num">4</span> التنبؤ بوقت الوصول (ETA Prediction)</h2>
+<p>تقدير وقت وصول الشحنات أو طلبات التوصيل بدقة عالية لتحسين تجربة العميل.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  Model: LightGBM + Feature Engineering (distance, traffic, time-of-day, driver history) &bull;
+  Data: GPS traces, Order history, Traffic APIs &bull;
+  Serving: Real-time API (&lt;50ms latency) &bull;
+  Update: Model retrained weekly with latest delivery data
+</div>
+
+<div class="info-block">
+  <strong>مثال:</strong> تحسين دقة التنبؤ بوقت التوصيل من ± 25 دقيقة إلى ± 8 دقائق، مما رفع رضا العملاء بنسبة 18%.
+</div>
+
+<!-- ══════════════════════════════ SECTION 04 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الرابع</div>
+  <h1>المراجع والمقالات التقنية</h1>
+</div>
+
+<h2><span class="sec-num">1</span> الكتب والأوراق البحثية الأساسية</h2>
+<table>
+  <tr><th>العنوان</th><th>الأهمية</th></tr>
+  <tr><td class="en-cell">Forecasting: Principles and Practice (3rd ed.)<br><small style="color:var(--gray)">Hyndman & Athanasopoulos — otexts.com/fpp3</small></td><td>المرجع الأشمل للتنبؤ بالسلاسل الزمنية</td></tr>
+  <tr><td class="en-cell">An Introduction to Statistical Learning (ISLR)<br><small style="color:var(--gray)">James, Witten, Hastie, Tibshirani</small></td><td>الأساس النظري للنمذجة التنبؤية</td></tr>
+  <tr><td class="en-cell">Prophet: Forecasting at Scale<br><small style="color:var(--gray)">Taylor & Letham — Meta Research</small></td><td>أداة التنبؤ الأكثر استخداماً في الصناعة</td></tr>
+  <tr><td class="en-cell">XGBoost: A Scalable Tree Boosting System<br><small style="color:var(--gray)">Chen & Guestrin — KDD 2016</small></td><td>الخوارزمية المهيمنة على البيانات الجدولية</td></tr>
+  <tr><td class="en-cell">Temporal Fusion Transformers for Time Series<br><small style="color:var(--gray)">Lim et al. — Google Research</small></td><td>Deep Learning للسلاسل الزمنية المعقدة</td></tr>
+</table>
+
+<h2><span class="sec-num">2</span> المقالات التقنية في تطوير البرمجيات</h2>
+<table>
+  <tr><th>العنوان</th><th>المصدر</th></tr>
+  <tr><td class="en-cell">Demand Forecasting at Scale</td><td class="en-cell">Uber Engineering</td></tr>
+  <tr><td class="en-cell">Time Series Forecasting Best Practices</td><td class="en-cell">Microsoft Azure</td></tr>
+  <tr><td class="en-cell">Building a Churn Prediction Model</td><td class="en-cell">Towards Data Science</td></tr>
+  <tr><td class="en-cell">Feature Engineering for Time Series</td><td class="en-cell">Kaggle Learn</td></tr>
+  <tr><td class="en-cell">Credit Risk Modeling: A Practical Guide</td><td class="en-cell">DataCamp</td></tr>
+  <tr><td class="en-cell">AutoML: A Survey of the State-of-the-Art</td><td class="en-cell">arXiv</td></tr>
+  <tr><td class="en-cell">Calibrating Probability Predictions</td><td class="en-cell">Scikit-learn Docs</td></tr>
+</table>
+
+<h2><span class="sec-num">3</span> الوثائق الرسمية للأدوات</h2>
+<table>
+  <tr><th>الأداة</th><th>الرابط</th></tr>
+  <tr><td class="en-cell">Prophet Documentation</td><td class="en-cell">facebook.github.io/prophet</td></tr>
+  <tr><td class="en-cell">Scikit-learn User Guide</td><td class="en-cell">scikit-learn.org/stable/user_guide</td></tr>
+  <tr><td class="en-cell">XGBoost Documentation</td><td class="en-cell">xgboost.readthedocs.io</td></tr>
+  <tr><td class="en-cell">AutoGluon (AutoML)</td><td class="en-cell">auto.gluon.ai</td></tr>
+  <tr><td class="en-cell">Evidently AI (Monitoring)</td><td class="en-cell">docs.evidentlyai.com</td></tr>
+  <tr><td class="en-cell">Feast (Feature Store)</td><td class="en-cell">docs.feast.dev</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 05 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الخامس</div>
+  <h1>كيفية ربط التحليلات التنبؤية بمشاريع تطوير البرمجيات</h1>
+</div>
+
+<h2><span class="sec-num">1</span> إطار القرار: هل تحتاج نموذجاً تنبؤياً؟</h2>
+
+<div class="flow-box">هل تمتلك بيانات تاريخية كافية (أشهر / سنوات)؟
+        │
+    نعم ↓               لا → اجمع بيانات أولاً أو استخدم Heuristics
+        │
+هل النمط مستقر نسبياً ويمكن تعلّمه؟
+        │
+    نعم ↓               لا → النموذج سيفشل — المشكلة عشوائية
+        │
+هل القرار المبني على التنبؤ له قيمة مالية واضحة؟
+        │
+    نعم ↓               لا → التقارير الوصفية قد تكفي
+        │
+    ══ ابنِ نموذجاً تنبؤياً ══</div>
+
+<h2><span class="sec-num">2</span> نقاط الدمج مع دورة تطوير البرمجيات (SDLC)</h2>
+<table>
+  <tr><th>مرحلة SDLC</th><th>كيف تدعمها التحليلات التنبؤية</th></tr>
+  <tr><td>التخطيط (Planning)</td><td>تحديد حالة الاستخدام ذات أعلى ROI، تقدير حجم البيانات المطلوبة</td></tr>
+  <tr><td>التصميم (Design)</td><td>اختيار Batch vs Real-time، تصميم Feature Pipeline، تحديد Target Variable</td></tr>
+  <tr><td>التطوير (Development)</td><td>EDA، هندسة الميزات، تدريب ومقارنة النماذج، Backtesting</td></tr>
+  <tr><td>الاختبار (Testing)</td><td>Holdout validation، اختبار على فترات زمنية مختلفة، Stress Testing</td></tr>
+  <tr><td>النشر (Deployment)</td><td>نشر كـ API أو Batch Job، ربط بـ Dashboard أو ERP</td></tr>
+  <tr><td>الصيانة (Maintenance)</td><td>مراقبة Model Drift، إعادة تدريب مجدولة، تحديث الميزات</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 06 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم السادس</div>
+  <h1>أنماط الدمج التقني — Batch vs Real-time</h1>
+</div>
+
+<h2><span class="sec-num">1</span> Batch Prediction (الأكثر شيوعاً)</h2>
+<div class="flow-box">[Data Warehouse] → [Feature Pipeline (Airflow)]
+                              ↓
+                    [Model Inference (batch)]
+                              ↓
+                    [Results → DB Table / Dashboard]
+                              ↓
+                    [Scheduled: Daily / Weekly]</div>
+
+<div class="key-point">
+  <strong>الاستخدام:</strong> Churn scores أسبوعية، توقع الطلب اليومي، تصنيف المخاطر الدوري. يغطي 80% من حالات الاستخدام التنبؤية.
+</div>
+
+<h2><span class="sec-num">2</span> Real-time Prediction</h2>
+<div class="flow-box">[User Action / Event] → [Feature Store (pre-computed)]
+                              ↓
+                    [Model API (&lt;100ms)]
+                              ↓
+                    [Instant Decision + Response]</div>
+
+<div class="key-point">
+  <strong>الاستخدام:</strong> تسعير ديناميكي، ETA في الوقت الحقيقي، قرارات ائتمان فورية. يحتاج Feature Store + Low-latency Serving.
+</div>
+
+<h2><span class="sec-num">3</span> Near Real-time (Streaming)</h2>
+<div class="flow-box">[Event Stream (Kafka)] → [Streaming Feature Computation]
+                              ↓
+                    [Model Inference (micro-batch)]
+                              ↓
+                    [Action within seconds]
+                              ↓
+                    [Examples: Fraud alerts, Dynamic pricing]</div>
+
+<div class="key-point">
+  <strong>الاستخدام:</strong> كشف الاحتيال، تعديل الأسعار حسب الطلب اللحظي، إنذارات IoT. أعقد بنيةً ولكن ضروري لبعض الحالات.
+</div>
+
+<div class="compare-row">
+  <div class="compare-col compare-old">
+    <div class="label">Batch (أبسط)</div>
+    تنبؤات مُجدولة، بنية بسيطة (Airflow + DB)، تكفي لمعظم حالات الأعمال. التأخير: ساعات إلى يوم.
+  </div>
+  <div class="compare-col compare-new">
+    <div class="label">Real-time (أقوى)</div>
+    تنبؤات فورية مع كل حدث، تحتاج Feature Store + Model Serving + Caching. التأخير: مللي ثوانٍ.
+  </div>
+</div>
+
+<!-- ══════════════════════════════ SECTION 07 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم السابع</div>
+  <h1>مقاييس تقييم جودة النماذج التنبؤية والتحديات الشائعة</h1>
+</div>
+
+<h2><span class="sec-num">1</span> مقاييس التقييم</h2>
+<table>
+  <tr><th>المقياس</th><th>الوصف</th><th>نوع المهمة</th></tr>
+  <tr><td class="en-cell">MAE (Mean Absolute Error)</td><td>متوسط الخطأ المطلق — سهل التفسير</td><td>Regression / Forecasting</td></tr>
+  <tr><td class="en-cell">RMSE (Root Mean Squared Error)</td><td>يُعاقب الأخطاء الكبيرة أكثر</td><td>Regression / Forecasting</td></tr>
+  <tr><td class="en-cell">MAPE (%)</td><td>الخطأ كنسبة مئوية — مفيد للمقارنة بين منتجات</td><td>Forecasting</td></tr>
+  <tr><td class="en-cell">AUC-ROC</td><td>قدرة النموذج على التمييز بين الفئات</td><td>Classification</td></tr>
+  <tr><td class="en-cell">Brier Score</td><td>جودة الاحتمالات المُقدَّرة (Calibration)</td><td>Probabilistic Classification</td></tr>
+  <tr><td class="en-cell">Forecast Bias</td><td>هل النموذج يميل للمبالغة أم التقليل بشكل منهجي</td><td>Forecasting</td></tr>
+</table>
+
+<h2><span class="sec-num">2</span> التحديات الشائعة وكيفية معالجتها</h2>
+<table>
+  <tr><th>التحدي</th><th>السبب</th><th>الحل</th></tr>
+  <tr><td>النموذج دقيق في الاختبار ضعيف في الإنتاج</td><td>Data Leakage أو تغيّر الأنماط (Concept Drift)</td><td>Time-based splits، مراقبة Drift مستمرة، إعادة تدريب</td></tr>
+  <tr><td>تنبؤ ضعيف بالأحداث النادرة</td><td>بيانات غير متوازنة (Imbalanced Data)</td><td>SMOTE, Class Weights, Anomaly Detection منفصل</td></tr>
+  <tr><td>تفسيرية منخفضة لصنّاع القرار</td><td>نماذج معقدة (Black Box)</td><td>SHAP, LIME, Partial Dependence Plots</td></tr>
+  <tr><td>بيانات تاريخية ملوثة أو ناقصة</td><td>أنظمة قديمة، عدم وجود حوكمة بيانات</td><td>Data Quality Pipeline، Imputation Strategies، بدء الجمع الآن</td></tr>
+  <tr><td>النموذج لا يُستخدم فعلياً في القرارات</td><td>فجوة بين Data Science وفِرَق الأعمال</td><td>دمج التنبؤات في Workflow القرار، Dashboard مفهوم، تدريب المستخدمين</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 08 & 09 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الثامن</div>
+  <h1>خارطة طريق تعلّم التحليلات التنبؤية للمطوّرين</h1>
+</div>
+
+<h2><span class="sec-num">1</span> المستوى الأول — الأساسيات (أسبوع 1-4)</h2>
+<ul>
+  <li>فهم الإحصاء الوصفي والاستدلالي (توزيعات، ارتباط، فرضيات)</li>
+  <li>تعلم Exploratory Data Analysis مع Pandas + Matplotlib</li>
+  <li>بناء أول نموذج انحدار وتصنيف مع Scikit-learn</li>
+  <li>فهم Train/Test/Validation splits و Cross-Validation</li>
+</ul>
+
+<h2><span class="sec-num">2</span> المستوى الثاني — الاحتراف (أسبوع 5-10)</h2>
+<ul>
+  <li>إتقان Feature Engineering للبيانات الجدولية والزمنية</li>
+  <li>تعلم XGBoost / LightGBM + Hyperparameter Tuning (Optuna)</li>
+  <li>بناء نموذج سلسلة زمنية مع Prophet أو statsmodels</li>
+  <li>فهم Model Interpretability: SHAP Values, Feature Importance</li>
+</ul>
+
+<h2><span class="sec-num">3</span> المستوى الثالث — الإنتاج (أسبوع 11-16)</h2>
+<ul>
+  <li>بناء Feature Pipeline متكامل مع Airflow أو Prefect</li>
+  <li>نشر نموذج تنبؤي مع FastAPI + Docker</li>
+  <li>بناء Monitoring: Data Drift, Prediction Drift, Performance Decay</li>
+  <li>دمج التنبؤات مع Dashboard تفاعلي (Streamlit أو Power BI)</li>
+</ul>
+
+<div class="compare-row">
+  <div class="compare-col compare-old">
+    <div class="label">بدون تحليلات تنبؤية</div>
+    قرارات مبنية على تقارير تاريخية وحدس شخصي. ردّ فعل بعد وقوع المشكلة — فات الأوان.
+  </div>
+  <div class="compare-col compare-new">
+    <div class="label">مع تحليلات تنبؤية</div>
+    قرارات استباقية مبنية على بيانات. التصرف قبل أن يغادر العميل، قبل أن ينفد المخزون، قبل أن يتعطل الجهاز.
+  </div>
+</div>
+
+<!-- ═══ SECTION 09 ═══ -->
+<h1 style="margin-top: 30px;">القسم التاسع: ملاحظات للمشاريع الحكومية والمؤسسية</h1>
+
+<div class="warn-block">
+  <p><strong>عند تطبيق التحليلات التنبؤية في بيئات حساسة (حكومة، مالية، صحة):</strong></p>
+  <ul>
+    <li><strong>التفسيرية:</strong> استخدام نماذج قابلة للتفسير (Logistic Regression, SHAP) — القرارات يجب أن تكون مبررة للجهات الرقابية</li>
+    <li><strong>العدالة:</strong> اختبار التحيّز عبر الفئات (عمر، جنس، منطقة) — التنبؤ لا يجب أن يُميّز بشكل غير عادل</li>
+    <li><strong>التدقيق:</strong> تسجيل كل تنبؤ مع مدخلاته ونسخة النموذج لأغراض المراجعة</li>
+    <li><strong>الاختبار الخلفي:</strong> التحقق من أداء النموذج على فترات تاريخية مختلفة (Backtesting) قبل الاعتماد عليه</li>
+    <li><strong>الحدود:</strong> تحديد واضح لنطاق ثقة التنبؤات وعدم تقديمها كحقائق مطلقة</li>
+  </ul>
+</div>
+
+<div class="ref-box">
+  <h3>مراجع إضافية</h3>
+  <ul>
+    <li>Forecasting: Principles and Practice — otexts.com/fpp3</li>
+    <li>Scikit-learn User Guide — scikit-learn.org</li>
+    <li>Prophet Documentation — facebook.github.io/prophet</li>
+    <li>AutoGluon (AutoML) — auto.gluon.ai</li>
+    <li>Evidently AI (Monitoring) — evidentlyai.com</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════ CONCLUSION ══════════════════════════════ -->
+<div class="page-break"></div>
+<h1>الخلاصة</h1>
+
+<div class="conclusion-box">
+  <p>
+    تُمثّل <strong>التحليلات التنبؤية</strong> الجسر بين البيانات التاريخية وصنع القرارات الاستباقية.
+    من توقع فقدان العملاء إلى التنبؤ بالطلب وتقييم المخاطر، تُحوّل هذه التقنية المؤسسات
+    من «ردّ الفعل» إلى «الاستباق» — وهذا هو الفارق بين المؤسسات التي تنجو والتي تقود.
+  </p>
+  <p>
+    النجاح لا يتطلب خوارزميات معقدة بقدر ما يتطلب <strong>بيانات نظيفة</strong>، <strong>فهماً عميقاً للمشكلة</strong>،
+    و<strong>دمجاً فعّالاً</strong> للتنبؤات في عمليات صنع القرار اليومية. أفضل نموذج تنبؤي بلا قيمة
+    إذا لم يُستخدم فعلياً في قرار.
+  </p>
+</div>
+
+<table>
+  <tr><th>#</th><th>الجانب</th><th>التوصية</th></tr>
+  <tr><td>1</td><td>البداية</td><td>ابدأ بمشكلة Churn أو Demand Forecasting — واضحة القيمة وسهلة القياس</td></tr>
+  <tr><td>2</td><td>البيانات</td><td>استثمر في Data Quality Pipeline قبل بناء النموذج</td></tr>
+  <tr><td>3</td><td>النموذج</td><td>ابدأ بـ XGBoost / Prophet ثم عقّد فقط إذا احتجت</td></tr>
+  <tr><td>4</td><td>الإنتاج</td><td>Batch Prediction يكفي لـ 80% من الحالات — لا تبنِ Real-time دون حاجة</td></tr>
+  <tr><td>5</td><td>التأثير</td><td>ادمج التنبؤات في Workflow القرار — Dashboard وحده لا يكفي</td></tr>
+</table>
+
+<div class="footer-note">
+  دليل حلول الذكاء الاصطناعي — التحليلات التنبؤية &bull; استوديو الذكاء الاصطناعي &bull; 2026
+  <br>للطباعة PDF: افتح هذا الملف في المتصفح &rarr; Ctrl+P &rarr; اختر "Save as PDF" &rarr; حجم A4
+</div>
+
+</body>
+</html>

@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل حلول الذكاء الاصطناعي — أنظمة RAG</title>
+
+  <!-- Cairo (Zawi LT29 substitute) — all weights for typographic hierarchy -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Helvetica Neue — English body text -->
+  <link href="https://fonts.cdnfonts.com/css/helvetica-neue-5" rel="stylesheet">
+
+  <style>
+    @page {
+      size: A4;
+      margin: 2cm 2.5cm;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Cairo', 'Zawi LT29', sans-serif;
+      font-weight: 500;
+      font-size: 12pt;
+      line-height: 2;
+      color: #1a1a2e;
+      background: #fff;
+      direction: rtl;
+      text-align: justify;
+      padding: 2cm 2.5cm;
+    }
+
+    /* ═══════════════════════════════════
+       BRAND TOKENS
+       Color Roles:
+       Navy    → Structure (headers, tables, badges)
+       Purple  → Technical (tech stacks, code, diagrams)
+       Teal    → Actionable (insights, key points, tags)
+       Gray    → Metadata (footers, refs, secondary)
+       LtGray  → Surface (backgrounds, dividers)
+       ═══════════════════════════════════ */
+    :root {
+      --navy:        #003880;
+      --navy-dark:   #002a60;
+      --purple:      #9A52FF;
+      --purple-soft: #c49dff;
+      --purple-bg:   #f7f5ff;
+      --teal:        #00EFB4;
+      --teal-dark:   #00886a;
+      --teal-bg:     #eefbf5;
+      --gray:        #5B6771;
+      --light-gray:  #CED1D2;
+      --surface:     #f8f9ff;
+    }
+
+    /* ═══ COVER ═══ */
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 92vh;
+      text-align: center;
+      page-break-after: always;
+    }
+
+    .cover-logo { margin-bottom: 30px; }
+    .cover-logo img { height: 48px; }
+
+    .cover-series {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--navy), var(--purple));
+      color: #e0d6f5;
+      padding: 6px 28px;
+      border-radius: 20px;
+      font-size: 10pt;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+    }
+
+    .cover h1 {
+      font-size: 28pt;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 8px;
+      line-height: 1.4;
+      border: none;
+      padding: 0;
+    }
+
+    .cover h2 {
+      font-size: 14pt;
+      color: var(--gray);
+      font-weight: 500;
+      margin-bottom: 35px;
+      max-width: 480px;
+      line-height: 1.9;
+    }
+
+    .cover-line {
+      width: 120px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--navy), var(--purple));
+      border: none;
+      margin: 18px auto;
+      border-radius: 2px;
+    }
+
+    .cover-sections {
+      text-align: right;
+      background: var(--surface);
+      padding: 20px 28px;
+      border-radius: 10px;
+      border: 1px solid var(--light-gray);
+      border-right: 4px solid var(--teal);
+      max-width: 460px;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .cover-sections h3 {
+      font-size: 11pt;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .cover-sections ol {
+      font-size: 10.5pt;
+      padding-right: 18px;
+      line-height: 2.1;
+      color: #333;
+    }
+
+    .cover-meta {
+      margin-top: 40px;
+      font-size: 10pt;
+      color: var(--gray);
+    }
+
+    /* ═══ HEADINGS — STRUCTURE (Navy) ═══ */
+    h1 {
+      font-size: 20pt;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 30px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2.5px solid transparent;
+      border-image: linear-gradient(to left, var(--navy), var(--purple)) 1;
+    }
+
+    h2 {
+      font-size: 14pt;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin: 22px 0 10px;
+      padding-right: 12px;
+      border-right: 4px solid transparent;
+      border-image: linear-gradient(to bottom, var(--purple), var(--teal)) 1;
+    }
+
+    h3 {
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: var(--purple);
+      margin: 16px 0 6px;
+    }
+
+    /* ═══ SECTION HEADER — STRUCTURE (Navy gradient) ═══ */
+    .section-header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+      color: #fff;
+      padding: 18px 24px;
+      border-radius: 10px;
+      margin: 0 0 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-header::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(to left, var(--teal), var(--purple));
+    }
+
+    .section-header .section-label {
+      font-size: 10pt;
+      font-weight: 600;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+
+    .section-header h1 {
+      color: #fff;
+      border: none;
+      font-size: 18pt;
+      margin: 0;
+      padding-bottom: 0;
+    }
+
+    /* ═══ SECTION NUMBER BADGE — STRUCTURE (Navy) ═══ */
+    .sec-num {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--navy), var(--purple));
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
+      text-align: center;
+      border-radius: 50%;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 11pt;
+      margin-left: 8px;
+      font-weight: 700;
+    }
+
+    /* ═══ TEXT ═══ */
+    p { margin-bottom: 10px; }
+
+    ul, ol {
+      margin: 6px 20px 12px 0;
+      padding-right: 18px;
+    }
+
+    li { margin-bottom: 4px; }
+
+    strong { color: var(--navy-dark); font-weight: 700; }
+
+    .en {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    /* ═══ INTRO BLOCK — SURFACE ═══ */
+    .intro-block {
+      background: linear-gradient(135deg, var(--surface), var(--purple-bg));
+      border: 1px solid var(--light-gray);
+      border-right: 4px solid transparent;
+      border-image: linear-gradient(to bottom, var(--navy), var(--purple)) 1;
+      border-radius: 0;
+      padding: 20px 24px;
+      margin: 18px 0;
+      font-size: 11.5pt;
+      line-height: 2.1;
+    }
+
+    /* ═══ ACTIONABLE BOXES — TEAL (insights, key points) ═══ */
+    .key-point {
+      background: var(--teal-bg);
+      border-right: 4px solid var(--teal-dark);
+      padding: 12px 18px;
+      margin: 14px 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 11pt;
+      line-height: 1.9;
+    }
+
+    .key-point strong { color: var(--teal-dark); }
+
+    /* ═══ TECHNICAL BOXES — PURPLE (tech details, notes) ═══ */
+    .tech-note {
+      background: var(--purple-bg);
+      border-right: 4px solid var(--purple);
+      padding: 12px 18px;
+      margin: 14px 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 11pt;
+      line-height: 1.9;
+    }
+
+    .tech-note strong { color: var(--purple); }
+
+    /* ═══ INFO BLOCK — STRUCTURE (Navy) ═══ */
+    .info-block {
+      background: #edf5fc;
+      border-right: 4px solid var(--navy);
+      padding: 12px 18px;
+      margin: 14px 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 11pt;
+      line-height: 1.9;
+    }
+
+    .info-block strong { color: var(--navy); }
+
+    /* ═══ WARNING BLOCK ═══ */
+    .warn-block {
+      background: #fef5f5;
+      border-right: 4px solid #c0392b;
+      padding: 12px 18px;
+      margin: 14px 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 11pt;
+      line-height: 1.9;
+    }
+
+    /* ═══ TECH STACK BOX — PURPLE (technical) ═══ */
+    .tech-box {
+      background: var(--purple-bg);
+      border: 1px solid #e0d6f5;
+      border-right-width: 4px;
+      border-right-color: transparent;
+      border-image: linear-gradient(to bottom, var(--purple), var(--purple-soft)) 1;
+      padding: 14px 20px;
+      margin: 12px 0;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 10.5pt;
+      direction: ltr;
+      text-align: left;
+      line-height: 1.85;
+    }
+
+    .tech-box .label {
+      font-family: 'Cairo', 'Zawi LT29', sans-serif;
+      font-weight: 700;
+      color: var(--purple);
+      margin-bottom: 4px;
+      font-size: 10pt;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #e0d6f5;
+      display: block;
+    }
+
+    /* ═══ FLOW BOX — PURPLE (technical diagrams) ═══ */
+    .flow-box {
+      background: var(--surface);
+      border: 1px solid #e0e4f0;
+      border-left: 4px solid transparent;
+      border-image: linear-gradient(to bottom, var(--purple), var(--teal)) 1;
+      padding: 14px 20px;
+      margin: 14px 0;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 10.5pt;
+      direction: ltr;
+      text-align: left;
+      line-height: 1.8;
+      white-space: pre;
+    }
+
+    .flow-box .flow-title {
+      font-family: 'Cairo', 'Zawi LT29', sans-serif;
+      font-weight: 700;
+      color: var(--purple);
+      margin-bottom: 6px;
+    }
+
+    /* ═══ REFERENCES BOX — METADATA (Gray) ═══ */
+    .ref-box {
+      background: #fafafa;
+      border: 1px solid var(--light-gray);
+      border-right: 3px solid var(--gray);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 20px;
+      margin: 20px 0 0;
+    }
+
+    .ref-box h3 {
+      font-size: 11pt;
+      font-weight: 600;
+      color: var(--gray);
+      margin-bottom: 6px;
+    }
+
+    .ref-box ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 10pt;
+      color: var(--gray);
+      line-height: 2;
+    }
+
+    .ref-box ul li::before {
+      content: "📎 ";
+    }
+
+    /* ═══ TABLES — STRUCTURE (Navy header, gradient) ═══ */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 10.5pt;
+    }
+
+    th {
+      background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+      color: #fff;
+      font-weight: 600;
+      padding: 10px 14px;
+      text-align: right;
+    }
+
+    td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--light-gray);
+    }
+
+    td.en-cell {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    tr:nth-child(even) td { background: var(--surface); }
+
+    /* ═══ COMPARISON BOXES ═══ */
+    .compare-row {
+      display: flex;
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .compare-col {
+      flex: 1;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 10.5pt;
+      line-height: 1.85;
+    }
+
+    .compare-old {
+      background: var(--purple-bg);
+      border: 1px solid #e0d6f5;
+      border-top: 3px solid var(--purple);
+    }
+
+    .compare-new {
+      background: var(--teal-bg);
+      border: 1px solid #b8e6c8;
+      border-top: 3px solid var(--teal-dark);
+    }
+
+    .compare-col .label {
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 11pt;
+    }
+
+    .compare-old .label { color: var(--purple); }
+    .compare-new .label { color: var(--teal-dark); }
+
+    /* ═══ CONCLUSION — GRADIENT (all brand colors) ═══ */
+    .conclusion-box {
+      background: linear-gradient(135deg, var(--surface), var(--teal-bg), var(--purple-bg));
+      border: 2px solid transparent;
+      border-image: linear-gradient(to left, var(--teal), var(--navy), var(--purple)) 1;
+      padding: 22px 26px;
+      margin: 20px 0;
+      line-height: 2.1;
+    }
+
+    /* ═══ TAGS — ACTIONABLE (Teal) ═══ */
+    .tag {
+      display: inline-block;
+      color: #fff;
+      padding: 2px 14px;
+      font-size: 9pt;
+      font-weight: 700;
+      border-radius: 12px;
+      margin-left: 8px;
+    }
+
+    .tag-teal   { background: linear-gradient(135deg, var(--teal-dark), #00a87e); }
+    .tag-navy   { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); }
+    .tag-purple { background: linear-gradient(135deg, var(--purple), #7b3adb); }
+
+    /* ═══ PAGE BREAKS ═══ */
+    .page-break { page-break-before: always; }
+
+    /* ═══ FOOTER — METADATA (Gray) ═══ */
+    .footer-note {
+      margin-top: 40px;
+      padding-top: 14px;
+      border-top: 2px solid transparent;
+      border-image: linear-gradient(to left, var(--teal), var(--navy), var(--purple)) 1;
+      font-size: 9.5pt;
+      color: var(--gray);
+      text-align: center;
+    }
+
+    @media print {
+      body { padding: 0; }
+      .cover { min-height: 100vh; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ COVER ══════════════════════════════ -->
+<div class="cover">
+  <div class="cover-logo">
+    <img src="Branding/MCTIT AIS AWJ logos groupe.png" alt="MCTIT - AI Studio - AWJ">
+  </div>
+  <div class="cover-series">دليل حلول الذكاء الاصطناعي</div>
+  <h1>أنظمة RAG<br>Retrieval-Augmented Generation</h1>
+  <hr class="cover-line">
+  <h2>
+    توثيق أمثلة عملية لأنظمة RAG مع مراجع أكاديمية وتقنية مرتبطة بتطوير البرمجيات، لاستخدامها كمرجع في بناء مقترحات وتصاميم مشاريع ذكاء اصطناعي.
+  </h2>
+
+  <div class="cover-sections">
+    <h3>الأقسام التسعة:</h3>
+    <ol>
+      <li>ما هو نظام RAG؟ — التعريف والمعمارية الأساسية</li>
+      <li>أنواع أنظمة RAG — من الأساسي إلى Agentic</li>
+      <li>أمثلة على مشاريع RAG في تطوير البرمجيات</li>
+      <li>المراجع والمقالات التقنية</li>
+      <li>كيفية ربط RAG بمشاريع تطوير البرمجيات</li>
+      <li>أنماط الدمج التقني</li>
+      <li>مقاييس تقييم جودة نظام RAG</li>
+      <li>خارطة طريق تعلّم RAG للمطوّرين</li>
+      <li>ملاحظات للمشاريع الحكومية والمؤسسية</li>
+    </ol>
+  </div>
+
+  <div class="cover-meta">استوديو الذكاء الاصطناعي &bull; 2026</div>
+</div>
+
+<!-- ══════════════════════════════ SECTION 01 ══════════════════════════════ -->
+<div class="section-header">
+  <div class="section-label">القسم الأول</div>
+  <h1>ما هو نظام RAG؟</h1>
+</div>
+
+<div class="intro-block">
+  <strong>RAG (Retrieval-Augmented Generation)</strong> هو نمط معماري في الذكاء الاصطناعي يجمع بين:
+  <ul>
+    <li><strong>الاسترجاع (Retrieval):</strong> البحث في قواعد بيانات أو مستندات خارجية عند الحاجة</li>
+    <li><strong>التوليد (Generation):</strong> استخدام نماذج اللغة الكبيرة (LLMs) لصياغة إجابات مبنية على المحتوى المسترجع</li>
+  </ul>
+</div>
+
+<div class="key-point">
+  <strong>المشكلة التي يحلها:</strong> نماذج اللغة الكبيرة مقيّدة بتاريخ تدريبها ولا تعرف بياناتك الخاصة. RAG يُمكّن النموذج من الوصول إلى معرفة محدّثة وخاصة بالمؤسسة دون إعادة تدريب.
+</div>
+
+<h2><span class="sec-num">1</span> المعمارية الأساسية لنظام RAG</h2>
+
+<div class="flow-box">[المستخدم يطرح سؤالاً]
+        ↓
+[تحويل السؤال إلى Embedding]
+        ↓
+[البحث في Vector Database]
+        ↓
+[استرجاع الأجزاء الأكثر صلة (Chunks)]
+        ↓
+[إدراج السياق في الـ Prompt]
+        ↓
+[LLM يولّد إجابة مبنية على السياق]
+        ↓
+[الإجابة النهائية للمستخدم]</div>
+
+<h2><span class="sec-num">2</span> المكوّنات الرئيسية</h2>
+
+<table>
+  <tr><th>المكوّن</th><th>الوصف</th><th>أمثلة على الأدوات</th></tr>
+  <tr><td class="en-cell">Document Loader</td><td>تحميل وتحويل المستندات</td><td class="en-cell">LangChain Loaders, LlamaIndex</td></tr>
+  <tr><td class="en-cell">Text Splitter</td><td>تقسيم النصوص إلى أجزاء قابلة للبحث</td><td class="en-cell">RecursiveCharacterTextSplitter</td></tr>
+  <tr><td class="en-cell">Embedding Model</td><td>تحويل النص إلى متجهات رقمية</td><td class="en-cell">OpenAI text-embedding-3, Cohere</td></tr>
+  <tr><td class="en-cell">Vector Store</td><td>تخزين والبحث في المتجهات</td><td class="en-cell">Pinecone, Weaviate, pgvector, Chroma</td></tr>
+  <tr><td class="en-cell">LLM</td><td>توليد الإجابة النهائية</td><td class="en-cell">GPT-4o, Claude 3.5, Gemini Pro</td></tr>
+  <tr><td class="en-cell">Retriever</td><td>منطق الاسترجاع والتصفية</td><td class="en-cell">BM25, MMR, Hybrid Search</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 02 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الثاني</div>
+  <h1>أنواع أنظمة RAG</h1>
+</div>
+
+<h2><span class="sec-num">1</span> Naive RAG (الأساسي)</h2>
+<p>النمط البسيط: تحميل &rarr; تقسيم &rarr; تضمين &rarr; بحث &rarr; توليد.</p>
+<p><span class="tag tag-teal">متى تستخدمه</span> النماذج الأولية والمشاريع الصغيرة.</p>
+
+<h2><span class="sec-num">2</span> Advanced RAG (المتقدم)</h2>
+<p>يضيف تحسينات على طرفَي الاسترجاع والتوليد:</p>
+<ul>
+  <li><strong>Pre-retrieval:</strong> إعادة صياغة السؤال، HyDE (توليد مستند افتراضي)</li>
+  <li><strong>Post-retrieval:</strong> إعادة الترتيب (Re-ranking)، ضغط السياق</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> تطبيقات الإنتاج التي تتطلب دقة عالية.</p>
+
+<h2><span class="sec-num">3</span> Modular RAG (المعياري)</h2>
+<p>معمارية مرنة تتيح تبديل كل مكوّن بشكل مستقل، مع دعم أنماط متعددة مثل:</p>
+<ul>
+  <li>RAG Fusion</li>
+  <li>Self-RAG</li>
+  <li>CRAG (Corrective RAG)</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> الأنظمة المعقدة التي تخدم حالات استخدام متعددة.</p>
+
+<h2><span class="sec-num">4</span> Agentic RAG</h2>
+<p>دمج RAG مع وكلاء الذكاء الاصطناعي (AI Agents)، حيث يقرر النموذج متى يسترجع وكيف يستخدم الأدوات.</p>
+<p><span class="tag tag-teal">متى تستخدمه</span> الأتمتة المعقدة، الأسئلة متعددة الخطوات.</p>
+
+<div class="tech-note">
+  <strong>التحول الجوهري:</strong> مع كل مستوى، يزداد ذكاء النظام في اختيار المصادر وتحسين الإجابات، لكن يزداد أيضاً تعقيد البنية والتشغيل.
+</div>
+
+<!-- ══════════════════════════════ SECTION 03 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الثالث</div>
+  <h1>أمثلة على مشاريع RAG في تطوير البرمجيات</h1>
+</div>
+
+<h2><span class="sec-num">1</span> مساعد كود ذكي (Code Assistant)</h2>
+<p>نظام RAG يستوعب كود المشروع وتوثيقاته ليجيب على أسئلة المطوّرين.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  Embedding: text-embedding-3-small (OpenAI) &bull;
+  Vector DB: Chroma / Pinecone &bull;
+  LLM: GPT-4o / Claude 3.5 Sonnet &bull;
+  Framework: LangChain &bull;
+  Sources: GitHub Repos, Confluence, Jira Tickets
+</div>
+
+<p><strong>حالات الاستخدام:</strong></p>
+<ul>
+  <li>«كيف تعمل دالة processPayment في النظام؟»</li>
+  <li>«أين يتم التحقق من صلاحيات المستخدم؟»</li>
+  <li>«ما هي الـ API endpoints المتعلقة بالفواتير؟»</li>
+</ul>
+
+<div class="key-point">
+  <strong>الأثر العملي:</strong> يُقلّل من وقت onboarding المطوّرين الجدد بنسبة تصل إلى 40%، ويُسرّع حل المشكلات في الأنظمة الكبيرة.
+</div>
+
+<h2><span class="sec-num">2</span> نظام دعم فني (Technical Support Bot)</h2>
+<p>روبوت محادثة يُجيب على استفسارات العملاء التقنية بناءً على توثيق المنتج.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  Embedding: Cohere Embed v3 &bull;
+  Vector DB: Weaviate &bull;
+  LLM: Claude 3 Haiku &bull;
+  Framework: LlamaIndex &bull;
+  Sources: PDF Manuals, FAQ Pages, Release Notes
+</div>
+
+<ul>
+  <li>استعلامات عن أخطاء برمجية محددة</li>
+  <li>إرشادات خطوة بخطوة للإعداد</li>
+  <li>مقارنة الميزات بين إصدارات مختلفة</li>
+</ul>
+
+<h2><span class="sec-num">3</span> محرك بحث قانوني / تنظيمي</h2>
+<p>نظام يُمكّن المطوّرين والمحامين من الاستفسار في قوانين ولوائح تنظيمية.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  Embedding: text-embedding-3-large &bull;
+  Vector DB: pgvector (PostgreSQL) &bull;
+  LLM: GPT-4o &bull;
+  Framework: LangChain + Custom Retriever<br>
+  Sources: PDF Laws, Royal Decrees, Government Regulations
+</div>
+
+<div class="key-point">
+  <strong>ميزة خاصة:</strong> Hybrid Search (BM25 + Vector) لتحسين الدقة في المصطلحات القانونية.
+</div>
+
+<h2><span class="sec-num">4</span> توثيق API ذكي</h2>
+<p>بدلاً من قراءة Swagger أو Postman، يتحدث المطوّر بلغة طبيعية ليفهم الـ API.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  Embedding: OpenAI Embeddings &bull;
+  Vector DB: Qdrant &bull;
+  LLM: GPT-4-turbo<br>
+  Sources: OpenAPI specs, Postman Collections, Code Examples
+</div>
+
+<div class="info-block">
+  <strong>مثال:</strong> «كيف أُنشئ فاتورة جديدة وأُرسل إشعاراً للعميل في نفس الطلب؟»
+</div>
+
+<!-- ══════════════════════════════ SECTION 04 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الرابع</div>
+  <h1>المراجع والمقالات التقنية</h1>
+</div>
+
+<h2><span class="sec-num">1</span> الأوراق البحثية الأساسية</h2>
+<table>
+  <tr><th>العنوان</th><th>الأهمية</th></tr>
+  <tr><td class="en-cell">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (Lewis et al., 2020)<br><small style="color:var(--gray)">arxiv.org/abs/2005.11401</small></td><td>الورقة التأسيسية لـ RAG</td></tr>
+  <tr><td class="en-cell">REALM: Retrieval-Augmented Language Model Pre-Training<br><small style="color:var(--gray)">arxiv.org/abs/2002.08909</small></td><td>RAG مع التدريب المسبق</td></tr>
+  <tr><td class="en-cell">Self-RAG: Learning to Retrieve, Generate and Critique<br><small style="color:var(--gray)">arxiv.org/abs/2310.11511</small></td><td>RAG ذاتي التصحيح</td></tr>
+  <tr><td class="en-cell">Corrective RAG (CRAG)<br><small style="color:var(--gray)">arxiv.org/abs/2401.15884</small></td><td>تصحيح أخطاء الاسترجاع</td></tr>
+  <tr><td class="en-cell">RAG vs Fine-tuning: Pipelines, Tradeoffs, and a Case Study<br><small style="color:var(--gray)">arxiv.org/abs/2401.08406</small></td><td>متى تختار RAG بدلاً من Fine-tuning</td></tr>
+</table>
+
+<h2><span class="sec-num">2</span> المقالات التقنية في تطوير البرمجيات</h2>
+<table>
+  <tr><th>العنوان</th><th>المصدر</th></tr>
+  <tr><td class="en-cell">Building RAG-based LLM Applications for Production</td><td class="en-cell">Anyscale</td></tr>
+  <tr><td class="en-cell">Advanced RAG Techniques</td><td class="en-cell">Towards Data Science</td></tr>
+  <tr><td class="en-cell">Evaluating RAG Pipelines with RAGAS</td><td class="en-cell">LangChain Blog</td></tr>
+  <tr><td class="en-cell">Production RAG: Lessons Learned</td><td class="en-cell">LlamaIndex</td></tr>
+  <tr><td class="en-cell">Chunking Strategies for LLM Applications</td><td class="en-cell">Pinecone</td></tr>
+  <tr><td class="en-cell">Vector Databases: A Beginner's Guide</td><td class="en-cell">DataStax</td></tr>
+  <tr><td class="en-cell">HyDE: Precise Zero-Shot Dense Retrieval</td><td class="en-cell">GitHub</td></tr>
+</table>
+
+<h2><span class="sec-num">3</span> الوثائق الرسمية للأدوات</h2>
+<table>
+  <tr><th>الأداة</th><th>الرابط</th></tr>
+  <tr><td class="en-cell">LangChain RAG Docs</td><td class="en-cell">python.langchain.com/docs/use_cases/question_answering</td></tr>
+  <tr><td class="en-cell">LlamaIndex RAG Guides</td><td class="en-cell">docs.llamaindex.ai/en/stable/understanding/rag</td></tr>
+  <tr><td class="en-cell">OpenAI Embeddings Guide</td><td class="en-cell">platform.openai.com/docs/guides/embeddings</td></tr>
+  <tr><td class="en-cell">Pinecone Learning Center</td><td class="en-cell">pinecone.io/learn</td></tr>
+  <tr><td class="en-cell">Weaviate Academy</td><td class="en-cell">weaviate.io/developers/academy</td></tr>
+  <tr><td class="en-cell">pgvector Documentation</td><td class="en-cell">github.com/pgvector/pgvector</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 05 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الخامس</div>
+  <h1>كيفية ربط RAG بمشاريع تطوير البرمجيات</h1>
+</div>
+
+<h2><span class="sec-num">1</span> إطار القرار: متى تستخدم RAG؟</h2>
+
+<div class="flow-box">هل البيانات ديناميكية أو خاصة بالمؤسسة؟
+        │
+    نعم ↓               لا → Fine-tuning أو Zero-shot
+        │
+هل تحتاج إلى مصادر وشفافية؟
+        │
+    نعم ↓               لا → Fine-tuning كافٍ
+        │
+هل حجم البيانات أكبر من context window؟
+        │
+    نعم ↓               لا → Prompt Stuffing قد يكفي
+        │
+    ══ استخدم RAG ══</div>
+
+<h2><span class="sec-num">2</span> نقاط الدمج مع دورة تطوير البرمجيات (SDLC)</h2>
+<table>
+  <tr><th>مرحلة SDLC</th><th>كيف يدعمها RAG</th></tr>
+  <tr><td>التخطيط (Planning)</td><td>استعلام وثائق المتطلبات والمشاريع السابقة</td></tr>
+  <tr><td>التصميم (Design)</td><td>البحث في قرارات المعمارية (ADRs) السابقة</td></tr>
+  <tr><td>التطوير (Development)</td><td>Code Assistant، البحث في التوثيق الداخلي</td></tr>
+  <tr><td>الاختبار (Testing)</td><td>استرجاع حالات الاختبار المشابهة، تحليل الأخطاء</td></tr>
+  <tr><td>النشر (Deployment)</td><td>استعلام Runbooks وإجراءات الإنتاج</td></tr>
+  <tr><td>الصيانة (Maintenance)</td><td>دعم فني آلي، تحليل السجلات</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 06 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم السادس</div>
+  <h1>أنماط الدمج التقني</h1>
+</div>
+
+<h2><span class="sec-num">1</span> RAG كـ Microservice</h2>
+<div class="flow-box">[تطبيق موجود] → [RAG API Endpoint] → [Vector DB + LLM]
+                              ↑
+                     REST / gRPC Interface</div>
+
+<div class="key-point">
+  <strong>الاستخدام:</strong> دمج RAG في تطبيق موجود دون تعديل جوهري.
+</div>
+
+<h2><span class="sec-num">2</span> RAG داخل Pipeline البيانات</h2>
+<div class="flow-box">[قاعدة بيانات / S3] → [ETL Pipeline]
+                              ↓
+                    [Embedding + Indexing]
+                              ↓
+                        [Vector Store]
+                              ↓
+                    [RAG Query Layer]</div>
+
+<div class="key-point">
+  <strong>الاستخدام:</strong> الأنظمة التي تحتاج مزامنة مستمرة للبيانات.
+</div>
+
+<h2><span class="sec-num">3</span> RAG + Event-Driven</h2>
+<div class="flow-box">[Kafka / SQS Event] → [Document Processor]
+                              ↓
+                    [Real-time Embedding]
+                              ↓
+                    [Vector DB Update]</div>
+
+<div class="key-point">
+  <strong>الاستخدام:</strong> الأنظمة التي تتطلب استجابة فورية لتحديثات البيانات.
+</div>
+
+<!-- ══════════════════════════════ SECTION 07 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم السابع</div>
+  <h1>مقاييس تقييم جودة نظام RAG والتحديات الشائعة</h1>
+</div>
+
+<h2><span class="sec-num">1</span> مقاييس التقييم</h2>
+<table>
+  <tr><th>المقياس</th><th>الوصف</th><th>الأداة</th></tr>
+  <tr><td class="en-cell">Faithfulness</td><td>هل الإجابة مبنية فعلاً على السياق المسترجع؟</td><td class="en-cell">RAGAS</td></tr>
+  <tr><td class="en-cell">Answer Relevancy</td><td>هل الإجابة ذات صلة بالسؤال؟</td><td class="en-cell">RAGAS</td></tr>
+  <tr><td class="en-cell">Context Recall</td><td>هل تم استرجاع كل المعلومات المطلوبة؟</td><td class="en-cell">RAGAS</td></tr>
+  <tr><td class="en-cell">Context Precision</td><td>هل السياق المسترجع دقيق وبلا ضوضاء؟</td><td class="en-cell">RAGAS</td></tr>
+  <tr><td class="en-cell">Latency</td><td>سرعة الاستجابة الإجمالية</td><td class="en-cell">Langfuse, Helicone</td></tr>
+  <tr><td class="en-cell">Token Cost</td><td>تكلفة الـ tokens لكل استعلام</td><td class="en-cell">LangSmith</td></tr>
+</table>
+
+<h2><span class="sec-num">2</span> التحديات الشائعة وكيفية معالجتها</h2>
+
+<table>
+  <tr><th>التحدي</th><th>السبب</th><th>الحل</th></tr>
+  <tr><td>إجابات خاطئة رغم وجود المعلومات</td><td>Chunking غير مناسب</td><td>تجربة استراتيجيات تقسيم مختلفة</td></tr>
+  <tr><td>بطء الاسترجاع</td><td>Vector DB غير محسّن</td><td>استخدام HNSW index، تحسين الـ embedding</td></tr>
+  <tr><td>تجاهل السياق المسترجع</td><td>Prompt ضعيف</td><td>تحسين System Prompt، استخدام Re-ranking</td></tr>
+  <tr><td>تكلفة مرتفعة</td><td>استخدام LLM ثقيل</td><td>استخدام نموذج أخف للاسترجاع، Caching</td></tr>
+  <tr><td>بيانات قديمة</td><td>عدم تحديث الـ Index</td><td>بناء pipeline تحديث تلقائي</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 08 & 09 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الثامن</div>
+  <h1>خارطة طريق تعلّم RAG للمطوّرين</h1>
+</div>
+
+<h2><span class="sec-num">1</span> المستوى الأول — الأساسيات (أسبوع 1-2)</h2>
+<ul>
+  <li>فهم Embeddings و Vector Similarity</li>
+  <li>بناء أول RAG بسيط مع LangChain</li>
+  <li>تجربة Chroma كـ Vector DB محلي</li>
+</ul>
+
+<h2><span class="sec-num">2</span> المستوى الثاني — الاحتراف (أسبوع 3-4)</h2>
+<ul>
+  <li>تطبيق Advanced Chunking Strategies</li>
+  <li>إضافة Re-ranking مع Cohere أو ColBERT</li>
+  <li>تقييم الجودة باستخدام RAGAS</li>
+</ul>
+
+<h2><span class="sec-num">3</span> المستوى الثالث — الإنتاج (أسبوع 5-8)</h2>
+<ul>
+  <li>نشر على Pinecone أو Weaviate السحابي</li>
+  <li>بناء Monitoring مع Langfuse</li>
+  <li>تطبيق Hybrid Search</li>
+  <li>دمج مع CI/CD Pipeline</li>
+</ul>
+
+<div class="compare-row">
+  <div class="compare-col compare-old">
+    <div class="label">بدون RAG</div>
+    المطوّر يبحث يدوياً في آلاف الصفحات، ويعتمد على ذاكرته الشخصية وخبرة الزملاء.
+  </div>
+  <div class="compare-col compare-new">
+    <div class="label">مع RAG</div>
+    المطوّر يسأل بلغة طبيعية ويحصل على إجابة دقيقة مع مصدرها خلال ثوانٍ.
+  </div>
+</div>
+
+<!-- ═══ SECTION 09 ═══ -->
+<h1 style="margin-top: 30px;">القسم التاسع: ملاحظات للمشاريع الحكومية والمؤسسية</h1>
+
+<div class="warn-block">
+  <p><strong>عند تطبيق RAG في بيئات حساسة (حكومة، قانون، صحة):</strong></p>
+  <ul>
+    <li><strong>الخصوصية:</strong> استخدام Embedding Models على البنية التحتية الداخلية (self-hosted)</li>
+    <li><strong>التدقيق:</strong> تسجيل كل استعلام ومصدره لأغراض المراجعة</li>
+    <li><strong>العزل:</strong> فصل قواعد البيانات المتجهية حسب مستوى التصنيف</li>
+    <li><strong>التحقق:</strong> إضافة طبقة Human-in-the-loop للقرارات الحساسة</li>
+    <li><strong>اللغة العربية:</strong> تفضيل Multilingual Embeddings مثل multilingual-e5-large</li>
+  </ul>
+</div>
+
+<div class="ref-box">
+  <h3>مراجع إضافية</h3>
+  <ul>
+    <li>LangChain RAG Documentation — python.langchain.com</li>
+    <li>LlamaIndex RAG Guides — docs.llamaindex.ai</li>
+    <li>OpenAI Embeddings Guide — platform.openai.com</li>
+    <li>Pinecone Learning Center — pinecone.io/learn</li>
+    <li>RAGAS Evaluation Framework — ragas.io</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════ CONCLUSION ══════════════════════════════ -->
+<div class="page-break"></div>
+<h1>الخلاصة</h1>
+
+<div class="conclusion-box">
+  <p>
+    يُمثّل نظام <strong>RAG</strong> نقلة نوعية في كيفية تعامل المؤسسات مع بياناتها الداخلية عبر نماذج اللغة الكبيرة.
+    من خلال الجمع بين قوة الاسترجاع الدقيق والتوليد الذكي، يمكن للمطوّرين بناء أنظمة تُجيب بدقة وشفافية
+    على استفسارات معقدة دون الحاجة لإعادة تدريب النماذج.
+  </p>
+  <p>
+    يبقى نجاح أي نظام RAG مرتبطاً بجودة <strong>استراتيجية التقسيم</strong> واختيار <strong>نموذج التضمين</strong>
+    المناسب وتحسين <strong>آلية الاسترجاع</strong>. والأهم: بناء pipeline تحديث مستمر يضمن أن المعرفة المسترجعة
+    تعكس الواقع الحالي للمؤسسة.
+  </p>
+</div>
+
+<table>
+  <tr><th>#</th><th>الجانب</th><th>التوصية</th></tr>
+  <tr><td>1</td><td>البداية</td><td>ابدأ بـ Naive RAG مع LangChain + Chroma</td></tr>
+  <tr><td>2</td><td>التحسين</td><td>أضف Re-ranking و Hybrid Search</td></tr>
+  <tr><td>3</td><td>التقييم</td><td>استخدم RAGAS لقياس Faithfulness و Relevancy</td></tr>
+  <tr><td>4</td><td>الإنتاج</td><td>انتقل إلى Pinecone/Weaviate مع Monitoring</td></tr>
+  <tr><td>5</td><td>الأمان</td><td>طبّق Type Safety و Human-in-the-loop</td></tr>
+</table>
+
+<div class="footer-note">
+  دليل حلول الذكاء الاصطناعي — أنظمة RAG &bull; استوديو الذكاء الاصطناعي &bull; 2026
+  <br>للطباعة PDF: افتح هذا الملف في المتصفح &rarr; Ctrl+P &rarr; اختر "Save as PDF" &rarr; حجم A4
+</div>
+
+</body>
+</html>

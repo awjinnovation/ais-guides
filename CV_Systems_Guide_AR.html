@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل حلول الذكاء الاصطناعي — الرؤية الحاسوبية</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/helvetica-neue-5" rel="stylesheet">
+
+  <style>
+    @page { size: A4; margin: 2cm 2.5cm; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Cairo', 'Zawi LT29', sans-serif; font-weight: 500; font-size: 12pt; line-height: 2; color: #1a1a2e; background: #fff; direction: rtl; text-align: justify; padding: 2cm 2.5cm; }
+    :root { --navy: #003880; --navy-dark: #002a60; --purple: #9A52FF; --purple-soft: #c49dff; --purple-bg: #f7f5ff; --teal: #00EFB4; --teal-dark: #00886a; --teal-bg: #eefbf5; --gray: #5B6771; --light-gray: #CED1D2; --surface: #f8f9ff; }
+    .cover { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 92vh; text-align: center; page-break-after: always; }
+    .cover-logo { margin-bottom: 30px; } .cover-logo img { height: 48px; }
+    .cover-series { display: inline-block; background: linear-gradient(135deg, var(--navy), var(--purple)); color: #e0d6f5; padding: 6px 28px; border-radius: 20px; font-size: 10pt; font-weight: 600; letter-spacing: 1px; margin-bottom: 24px; }
+    .cover h1 { font-size: 28pt; font-weight: 900; color: var(--navy); margin-bottom: 8px; line-height: 1.4; border: none; padding: 0; }
+    .cover h2 { font-size: 14pt; color: var(--gray); font-weight: 500; margin-bottom: 35px; max-width: 480px; line-height: 1.9; }
+    .cover-line { width: 120px; height: 3px; background: linear-gradient(90deg, var(--teal), var(--navy), var(--purple)); border: none; margin: 18px auto; border-radius: 2px; }
+    .cover-sections { text-align: right; background: var(--surface); padding: 20px 28px; border-radius: 10px; border: 1px solid var(--light-gray); border-right: 4px solid var(--teal); max-width: 460px; width: 100%; margin-top: 10px; }
+    .cover-sections h3 { font-size: 11pt; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .cover-sections ol { font-size: 10.5pt; padding-right: 18px; line-height: 2.1; color: #333; }
+    .cover-meta { margin-top: 40px; font-size: 10pt; color: var(--gray); }
+    h1 { font-size: 20pt; font-weight: 700; color: var(--navy); margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 2.5px solid transparent; border-image: linear-gradient(to left, var(--navy), var(--purple)) 1; }
+    h2 { font-size: 14pt; font-weight: 700; color: var(--navy-dark); margin: 22px 0 10px; padding-right: 12px; border-right: 4px solid transparent; border-image: linear-gradient(to bottom, var(--purple), var(--teal)) 1; }
+    h3 { font-size: 12.5pt; font-weight: 700; color: var(--purple); margin: 16px 0 6px; }
+    .section-header { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); color: #fff; padding: 18px 24px; border-radius: 10px; margin: 0 0 20px; position: relative; overflow: hidden; }
+    .section-header::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(to left, var(--teal), var(--purple)); }
+    .section-header .section-label { font-size: 10pt; font-weight: 600; color: var(--teal); margin-bottom: 4px; }
+    .section-header h1 { color: #fff; border: none; font-size: 18pt; margin: 0; padding-bottom: 0; }
+    .sec-num { display: inline-block; background: linear-gradient(135deg, var(--navy), var(--purple)); color: #fff; width: 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 50%; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 11pt; margin-left: 8px; font-weight: 700; }
+    p { margin-bottom: 10px; }
+    ul, ol { margin: 6px 20px 12px 0; padding-right: 18px; }
+    li { margin-bottom: 4px; }
+    strong { color: var(--navy-dark); font-weight: 700; }
+    .en { direction: ltr; text-align: left; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .intro-block { background: linear-gradient(135deg, var(--surface), var(--purple-bg)); border: 1px solid var(--light-gray); border-right: 4px solid transparent; border-image: linear-gradient(to bottom, var(--navy), var(--purple)) 1; border-radius: 0; padding: 20px 24px; margin: 18px 0; font-size: 11.5pt; line-height: 2.1; }
+    .key-point { background: var(--teal-bg); border-right: 4px solid var(--teal-dark); padding: 12px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 11pt; line-height: 1.9; }
+    .key-point strong { color: var(--teal-dark); }
+    .tech-note { background: var(--purple-bg); border-right: 4px solid var(--purple); padding: 12px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 11pt; line-height: 1.9; }
+    .tech-note strong { color: var(--purple); }
+    .info-block { background: #edf5fc; border-right: 4px solid var(--navy); padding: 12px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 11pt; line-height: 1.9; }
+    .info-block strong { color: var(--navy); }
+    .warn-block { background: #fef5f5; border-right: 4px solid #c0392b; padding: 12px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 11pt; line-height: 1.9; }
+    .tech-box { background: var(--purple-bg); border: 1px solid #e0d6f5; border-right-width: 4px; border-right-color: transparent; border-image: linear-gradient(to bottom, var(--purple), var(--purple-soft)) 1; padding: 14px 20px; margin: 12px 0; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 10.5pt; direction: ltr; text-align: left; line-height: 1.85; }
+    .tech-box .label { font-family: 'Cairo', 'Zawi LT29', sans-serif; font-weight: 700; color: var(--purple); margin-bottom: 4px; font-size: 10pt; text-transform: uppercase; letter-spacing: 1px; padding-bottom: 4px; border-bottom: 1px solid #e0d6f5; display: block; }
+    .flow-box { background: var(--surface); border: 1px solid #e0e4f0; border-left: 4px solid transparent; border-image: linear-gradient(to bottom, var(--purple), var(--teal)) 1; padding: 14px 20px; margin: 14px 0; font-family: 'Consolas', 'Courier New', monospace; font-size: 10.5pt; direction: ltr; text-align: left; line-height: 1.8; white-space: pre; }
+    .ref-box { background: #fafafa; border: 1px solid var(--light-gray); border-right: 3px solid var(--gray); border-radius: 0 8px 8px 0; padding: 14px 20px; margin: 20px 0 0; }
+    .ref-box h3 { font-size: 11pt; font-weight: 600; color: var(--gray); margin-bottom: 6px; }
+    .ref-box ul { list-style: none; padding: 0; margin: 0; font-size: 10pt; color: var(--gray); line-height: 2; }
+    .ref-box ul li::before { content: "📎 "; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 10.5pt; }
+    th { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); color: #fff; font-weight: 600; padding: 10px 14px; text-align: right; }
+    td { padding: 9px 14px; border-bottom: 1px solid var(--light-gray); }
+    td.en-cell { direction: ltr; text-align: left; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    tr:nth-child(even) td { background: var(--surface); }
+    .compare-row { display: flex; gap: 14px; margin: 14px 0; }
+    .compare-col { flex: 1; padding: 14px; border-radius: 8px; font-size: 10.5pt; line-height: 1.85; }
+    .compare-old { background: var(--purple-bg); border: 1px solid #e0d6f5; border-top: 3px solid var(--purple); }
+    .compare-new { background: var(--teal-bg); border: 1px solid #b8e6c8; border-top: 3px solid var(--teal-dark); }
+    .compare-col .label { font-weight: 700; margin-bottom: 6px; font-size: 11pt; }
+    .compare-old .label { color: var(--purple); }
+    .compare-new .label { color: var(--teal-dark); }
+    .conclusion-box { background: linear-gradient(135deg, var(--surface), var(--teal-bg), var(--purple-bg)); border: 2px solid transparent; border-image: linear-gradient(to left, var(--teal), var(--navy), var(--purple)) 1; padding: 22px 26px; margin: 20px 0; line-height: 2.1; }
+    .tag { display: inline-block; color: #fff; padding: 2px 14px; font-size: 9pt; font-weight: 700; border-radius: 12px; margin-left: 8px; }
+    .tag-teal { background: linear-gradient(135deg, var(--teal-dark), #00a87e); }
+    .tag-navy { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); }
+    .tag-purple { background: linear-gradient(135deg, var(--purple), #7b3adb); }
+    .page-break { page-break-before: always; }
+    .footer-note { margin-top: 40px; padding-top: 14px; border-top: 2px solid transparent; border-image: linear-gradient(to left, var(--teal), var(--navy), var(--purple)) 1; font-size: 9.5pt; color: var(--gray); text-align: center; }
+    @media print { body { padding: 0; } .cover { min-height: 100vh; } }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ COVER ══════════════════════════════ -->
+<div class="cover">
+  <div class="cover-logo">
+    <img src="Branding/MCTIT AIS AWJ logos groupe.png" alt="MCTIT - AI Studio - AWJ">
+  </div>
+  <div class="cover-series">دليل حلول الذكاء الاصطناعي</div>
+  <h1>الرؤية الحاسوبية<br>Computer Vision</h1>
+  <hr class="cover-line">
+  <h2>
+    توثيق أمثلة عملية لأنظمة الرؤية الحاسوبية مع مراجع أكاديمية وتقنية مرتبطة بتطوير البرمجيات، لاستخدامها كمرجع في بناء مقترحات وتصاميم مشاريع ذكاء اصطناعي.
+  </h2>
+
+  <div class="cover-sections">
+    <h3>الأقسام التسعة:</h3>
+    <ol>
+      <li>ما هي الرؤية الحاسوبية؟ — التعريف والمعمارية</li>
+      <li>المهام الأساسية — Classification, Detection, Segmentation</li>
+      <li>أمثلة على مشاريع CV في تطوير البرمجيات</li>
+      <li>المراجع والمقالات التقنية</li>
+      <li>كيفية ربط CV بمشاريع تطوير البرمجيات</li>
+      <li>أنماط الدمج التقني — Edge vs Cloud</li>
+      <li>مقاييس تقييم جودة نماذج CV</li>
+      <li>خارطة طريق تعلّم CV للمطوّرين</li>
+      <li>ملاحظات للمشاريع الحكومية والمؤسسية</li>
+    </ol>
+  </div>
+
+  <div class="cover-meta">استوديو الذكاء الاصطناعي &bull; 2026</div>
+</div>
+
+<!-- ══════════════════════════════ SECTION 01 ══════════════════════════════ -->
+<div class="section-header">
+  <div class="section-label">القسم الأول</div>
+  <h1>ما هي الرؤية الحاسوبية؟</h1>
+</div>
+
+<div class="intro-block">
+  <strong>الرؤية الحاسوبية (Computer Vision)</strong> هي مجال في الذكاء الاصطناعي يُمكّن الأنظمة من «فهم» المحتوى البصري — صور، فيديوهات، وبثّ مباشر من الكاميرات — واستخلاص معلومات ذات معنى منها لاتخاذ قرارات أو أتمتة مهام.
+</div>
+
+<div class="key-point">
+  <strong>المشكلة التي تحلها:</strong> البشر يعالجون المعلومات البصرية بسهولة، لكن الحاسوب يرى الصورة كمصفوفة أرقام. الرؤية الحاسوبية تسدّ هذه الفجوة بتدريب نماذج تتعلم تفسير البكسلات وتحويلها إلى فهم دلالي (هذا شخص، هذا عيب تصنيعي، هذه لوحة سيارة).
+</div>
+
+<h2><span class="sec-num">1</span> كيف تعمل الرؤية الحاسوبية</h2>
+
+<div class="flow-box">[صورة أو فيديو (Input)]
+        ↓
+[معالجة أولية (Resize, Normalize, Augment)]
+        ↓
+[استخلاص الميزات (Feature Extraction — CNN / ViT)]
+        ↓
+[طبقة القرار (Classification / Detection Head)]
+        ↓
+[مخرجات (Labels, Bounding Boxes, Masks)]
+        ↓
+[إجراء عملي (تنبيه، أتمتة، تقرير)]</div>
+
+<h2><span class="sec-num">2</span> المكوّنات الرئيسية</h2>
+
+<table>
+  <tr><th>المكوّن</th><th>الوصف</th><th>أمثلة على الأدوات</th></tr>
+  <tr><td class="en-cell">Image Acquisition</td><td>التقاط الصور من كاميرات أو مستودعات</td><td class="en-cell">OpenCV, GStreamer, RTSP</td></tr>
+  <tr><td class="en-cell">Preprocessing</td><td>تحسين الصورة وتجهيزها للنموذج</td><td class="en-cell">Albumentations, torchvision.transforms</td></tr>
+  <tr><td class="en-cell">Backbone (Feature Extractor)</td><td>شبكة عصبية تستخلص الميزات البصرية</td><td class="en-cell">ResNet, EfficientNet, ViT, ConvNeXt</td></tr>
+  <tr><td class="en-cell">Task Head</td><td>طبقة متخصصة بالمهمة النهائية</td><td class="en-cell">YOLO, Mask R-CNN, DeepLab</td></tr>
+  <tr><td class="en-cell">Annotation Tool</td><td>أداة تعليم البيانات البصرية</td><td class="en-cell">Label Studio, CVAT, Roboflow</td></tr>
+  <tr><td class="en-cell">Model Serving</td><td>نشر النموذج كخدمة أو على الحافة</td><td class="en-cell">TensorRT, ONNX Runtime, Triton</td></tr>
+  <tr><td class="en-cell">Edge Deployment</td><td>تشغيل النموذج على أجهزة محلية</td><td class="en-cell">NVIDIA Jetson, Coral TPU, OpenVINO</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 02 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الثاني</div>
+  <h1>المهام الأساسية في الرؤية الحاسوبية</h1>
+</div>
+
+<h2><span class="sec-num">1</span> تصنيف الصور (Image Classification)</h2>
+<p>تحديد فئة الصورة بالكامل — هل هذه صورة قطة أم كلب؟ هل هذه الأشعة طبيعية أم تحتوي على التهاب رئوي؟</p>
+<p><span class="tag tag-teal">متى تستخدمه</span> فرز المستندات، فحص جودة المنتجات، التشخيص الطبي الأولي.</p>
+
+<h2><span class="sec-num">2</span> كشف الكائنات (Object Detection)</h2>
+<p>تحديد موقع وفئة كل كائن داخل الصورة برسم مستطيلات (Bounding Boxes) حولها.</p>
+<ul>
+  <li><strong>One-stage:</strong> YOLO, SSD — سريعة، مناسبة للوقت الحقيقي</li>
+  <li><strong>Two-stage:</strong> Faster R-CNN — أدق، أبطأ</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> المراقبة الأمنية، عدّ المركبات، كشف العيوب في خطوط الإنتاج.</p>
+
+<h2><span class="sec-num">3</span> التقسيم الدلالي (Semantic Segmentation)</h2>
+<p>تصنيف كل بكسل في الصورة إلى فئة معينة — طريق، مبنى، سماء، شجرة.</p>
+<p><span class="tag tag-teal">متى تستخدمه</span> القيادة الذاتية، تحليل صور الأقمار الاصطناعية، التصوير الطبي.</p>
+
+<h2><span class="sec-num">4</span> التقسيم بالنسخة (Instance Segmentation)</h2>
+<p>مثل التقسيم الدلالي لكنه يميّز بين كل كائن على حدة — السيارة الأولى عن الثانية.</p>
+<p><span class="tag tag-teal">متى تستخدمه</span> الروبوتات الصناعية، تحليل المشاهد المعقدة.</p>
+
+<h2><span class="sec-num">5</span> مهام متقدمة إضافية</h2>
+<ul>
+  <li><strong>Pose Estimation:</strong> تتبع مفاصل الجسم البشري (OpenPose, MediaPipe)</li>
+  <li><strong>OCR:</strong> قراءة النصوص من الصور (Tesseract, PaddleOCR, EasyOCR)</li>
+  <li><strong>Face Recognition:</strong> التعرف على الهوية من ملامح الوجه (ArcFace, DeepFace)</li>
+  <li><strong>Image Generation:</strong> توليد صور جديدة (Stable Diffusion, DALL-E)</li>
+</ul>
+
+<div class="tech-note">
+  <strong>التحول الجوهري:</strong> مع ظهور نماذج Foundation مثل SAM (Segment Anything) و DINOv2، أصبح بالإمكان بناء أنظمة CV قوية بأقل بيانات تدريب عبر Zero-shot و Few-shot Learning.
+</div>
+
+<!-- ══════════════════════════════ SECTION 03 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الثالث</div>
+  <h1>أمثلة على مشاريع CV في تطوير البرمجيات</h1>
+</div>
+
+<h2><span class="sec-num">1</span> فحص جودة التصنيع (Quality Inspection)</h2>
+<p>نظام كاميرات على خط الإنتاج يكشف العيوب التصنيعية تلقائياً ويصنّفها.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  Model: YOLOv8 (fine-tuned) &bull;
+  Edge: NVIDIA Jetson AGX Orin &bull;
+  Camera: Industrial GigE Vision &bull;
+  Pipeline: DeepStream SDK &bull;
+  Dashboard: Grafana + PostgreSQL
+</div>
+
+<p><strong>حالات الاستخدام:</strong></p>
+<ul>
+  <li>كشف الشقوق والخدوش في المنتجات بدقة 99.2%</li>
+  <li>فحص 120 قطعة في الدقيقة — أسرع 10x من الفحص اليدوي</li>
+  <li>تصنيف العيوب إلى فئات (سطحي، هيكلي، لوني)</li>
+</ul>
+
+<div class="key-point">
+  <strong>الأثر العملي:</strong> تقليل معدل المنتجات المعيبة بنسبة 85% وتوفير تكاليف الفحص اليدوي.
+</div>
+
+<h2><span class="sec-num">2</span> المراقبة الذكية (Smart Surveillance)</h2>
+<p>تحليل بثّ الكاميرات الأمنية في الوقت الحقيقي لكشف التجمعات والسلوكيات غير الاعتيادية.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  Model: YOLOv8 + ByteTrack (tracking) &bull;
+  Infrastructure: NVIDIA Triton + Kafka &bull;
+  Edge: Jetson Nano per camera cluster &bull;
+  Storage: MinIO (video) + TimescaleDB (events) &bull;
+  Alert: WebSocket + SMS Gateway
+</div>
+
+<ul>
+  <li>عدّ الأشخاص وتتبع حركتهم عبر عدة كاميرات</li>
+  <li>كشف التجمعات غير المعتادة أو الدخول لمناطق محظورة</li>
+  <li>إنذار فوري مع لقطة الحدث ووقته وموقعه</li>
+</ul>
+
+<h2><span class="sec-num">3</span> قراءة المستندات (Document AI)</h2>
+<p>استخلاص البيانات تلقائياً من فواتير، عقود، هويات، ونماذج ورقية.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  OCR: PaddleOCR / Google Document AI &bull;
+  Layout: LayoutLMv3 (document understanding) &bull;
+  Pipeline: Python + FastAPI &bull;
+  Storage: S3 + Elasticsearch &bull;
+  Integration: RPA (UiPath / Power Automate)
+</div>
+
+<div class="key-point">
+  <strong>ميزة خاصة:</strong> دعم المستندات العربية مع OCR متعدد اللغات وفهم تخطيط الصفحة (جداول، حقول، توقيعات).
+</div>
+
+<h2><span class="sec-num">4</span> التصوير الطبي (Medical Imaging)</h2>
+<p>مساعدة الأطباء في تحليل صور الأشعة والمسح الضوئي لكشف الأمراض مبكراً.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  Model: ResNet-50 / EfficientNet (pre-trained on ImageNet, fine-tuned) &bull;
+  Medical Format: DICOM via pydicom &bull;
+  Framework: PyTorch + MONAI &bull;
+  Compliance: HIPAA-ready infrastructure &bull;
+  Explainability: Grad-CAM heatmaps
+</div>
+
+<div class="info-block">
+  <strong>مثال:</strong> كشف الالتهاب الرئوي من صور الأشعة السينية بدقة 94% مع خريطة حرارية توضح مناطق الاشتباه للطبيب.
+</div>
+
+<!-- ══════════════════════════════ SECTION 04 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الرابع</div>
+  <h1>المراجع والمقالات التقنية</h1>
+</div>
+
+<h2><span class="sec-num">1</span> الأوراق البحثية الأساسية</h2>
+<table>
+  <tr><th>العنوان</th><th>الأهمية</th></tr>
+  <tr><td class="en-cell">ImageNet Classification with Deep CNNs (AlexNet, 2012)<br><small style="color:var(--gray)">Krizhevsky et al.</small></td><td>بداية ثورة التعلم العميق في CV</td></tr>
+  <tr><td class="en-cell">Deep Residual Learning (ResNet, 2015)<br><small style="color:var(--gray)">He et al. — arxiv.org/abs/1512.03385</small></td><td>حل مشكلة تدريب الشبكات العميقة جداً</td></tr>
+  <tr><td class="en-cell">You Only Look Once (YOLO, 2016)<br><small style="color:var(--gray)">Redmon et al.</small></td><td>كشف الكائنات في الوقت الحقيقي</td></tr>
+  <tr><td class="en-cell">An Image is Worth 16x16 Words (ViT, 2020)<br><small style="color:var(--gray)">Dosovitskiy et al. — Google Research</small></td><td>تطبيق Transformers على الصور</td></tr>
+  <tr><td class="en-cell">Segment Anything (SAM, 2023)<br><small style="color:var(--gray)">Kirillov et al. — Meta AI</small></td><td>Foundation Model للتقسيم البصري</td></tr>
+</table>
+
+<h2><span class="sec-num">2</span> المقالات التقنية في تطوير البرمجيات</h2>
+<table>
+  <tr><th>العنوان</th><th>المصدر</th></tr>
+  <tr><td class="en-cell">A Comprehensive Guide to Object Detection</td><td class="en-cell">Roboflow Blog</td></tr>
+  <tr><td class="en-cell">Deploying CV Models at the Edge</td><td class="en-cell">NVIDIA Developer</td></tr>
+  <tr><td class="en-cell">Data-Centric Computer Vision</td><td class="en-cell">Landing AI</td></tr>
+  <tr><td class="en-cell">MLOps for Computer Vision</td><td class="en-cell">Weights & Biases</td></tr>
+  <tr><td class="en-cell">Transfer Learning for CV: A Practical Guide</td><td class="en-cell">PyTorch Blog</td></tr>
+  <tr><td class="en-cell">Building OCR Systems for Arabic Text</td><td class="en-cell">PaddleOCR Docs</td></tr>
+  <tr><td class="en-cell">Real-time Video Analytics Architecture</td><td class="en-cell">NVIDIA DeepStream</td></tr>
+</table>
+
+<h2><span class="sec-num">3</span> الوثائق الرسمية للأدوات</h2>
+<table>
+  <tr><th>الأداة</th><th>الرابط</th></tr>
+  <tr><td class="en-cell">OpenCV Documentation</td><td class="en-cell">docs.opencv.org</td></tr>
+  <tr><td class="en-cell">Ultralytics YOLOv8</td><td class="en-cell">docs.ultralytics.com</td></tr>
+  <tr><td class="en-cell">PyTorch Vision</td><td class="en-cell">pytorch.org/vision</td></tr>
+  <tr><td class="en-cell">Hugging Face Vision Models</td><td class="en-cell">huggingface.co/docs/transformers/tasks/image_classification</td></tr>
+  <tr><td class="en-cell">Roboflow Platform</td><td class="en-cell">docs.roboflow.com</td></tr>
+  <tr><td class="en-cell">NVIDIA TensorRT</td><td class="en-cell">developer.nvidia.com/tensorrt</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 05 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الخامس</div>
+  <h1>كيفية ربط CV بمشاريع تطوير البرمجيات</h1>
+</div>
+
+<h2><span class="sec-num">1</span> إطار القرار: متى تستخدم CV؟</h2>
+
+<div class="flow-box">هل المشكلة تتطلب فهم محتوى بصري (صور / فيديو)؟
+        │
+    نعم ↓               لا → ليست مشكلة CV
+        │
+هل يمكن حلها بقواعد بسيطة (عتبات لون، أبعاد)؟
+        │
+    لا ↓                نعم → OpenCV التقليدي كافٍ
+        │
+هل تمتلك بيانات مُعلَّمة أو يمكنك تعليمها؟
+        │
+    نعم ↓               لا → استخدم Foundation Models (SAM, CLIP)
+        │
+    ══ درّب نموذج CV مخصص ══</div>
+
+<h2><span class="sec-num">2</span> نقاط الدمج مع دورة تطوير البرمجيات (SDLC)</h2>
+<table>
+  <tr><th>مرحلة SDLC</th><th>كيف تدعمها CV</th></tr>
+  <tr><td>التخطيط (Planning)</td><td>تحليل جدوى المشكلة البصرية وتقدير حجم البيانات المطلوبة</td></tr>
+  <tr><td>التصميم (Design)</td><td>اختيار Edge vs Cloud، معمارية النموذج، Latency Budget</td></tr>
+  <tr><td>التطوير (Development)</td><td>تعليم البيانات، تدريب النموذج، تحسين الأداء</td></tr>
+  <tr><td>الاختبار (Testing)</td><td>اختبار على بيانات حقيقية، Edge Cases، ظروف إضاءة مختلفة</td></tr>
+  <tr><td>النشر (Deployment)</td><td>تحويل النموذج (ONNX/TensorRT)، نشر على Edge أو Cloud</td></tr>
+  <tr><td>الصيانة (Maintenance)</td><td>مراقبة دقة النموذج، إعادة تدريب دورية، تحديث البيانات</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 06 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم السادس</div>
+  <h1>أنماط الدمج التقني — Edge vs Cloud</h1>
+</div>
+
+<h2><span class="sec-num">1</span> Cloud Inference</h2>
+<div class="flow-box">[Camera / App] → [Upload Image] → [Cloud API (GPU)]
+                                              ↓
+                                    [Model Inference]
+                                              ↓
+                                    [Return Results via API]</div>
+
+<div class="key-point">
+  <strong>الاستخدام:</strong> تطبيقات لا تحتاج استجابة فورية، أو تتطلب نماذج ضخمة لا يمكن تشغيلها محلياً.
+</div>
+
+<h2><span class="sec-num">2</span> Edge Inference</h2>
+<div class="flow-box">[Camera] → [Edge Device (Jetson / Coral)]
+                    ↓
+          [Local Model Inference]
+                    ↓
+          [Real-time Action + Send Alerts to Cloud]</div>
+
+<div class="key-point">
+  <strong>الاستخدام:</strong> الاستجابة الفورية، المواقع بدون إنترنت مستقر، خصوصية البيانات.
+</div>
+
+<h2><span class="sec-num">3</span> Hybrid (Edge + Cloud)</h2>
+<div class="flow-box">[Camera] → [Edge: Fast Detection (YOLO-Nano)]
+                    ↓
+          [Trigger? Yes] → [Send Crop to Cloud: Detailed Analysis]
+                    ↓                        ↓
+          [Local Alert]            [Cloud Classification + Logging]</div>
+
+<div class="key-point">
+  <strong>الاستخدام:</strong> أفضل توازن بين السرعة والدقة — كشف سريع محلياً، تحليل عميق سحابياً.
+</div>
+
+<div class="compare-row">
+  <div class="compare-col compare-old">
+    <div class="label">Cloud فقط</div>
+    دقة عالية، نماذج ضخمة، لكن يعتمد على الإنترنت ويعاني من تأخير (100-500ms).
+  </div>
+  <div class="compare-col compare-new">
+    <div class="label">Edge فقط</div>
+    استجابة فورية (&lt;30ms)، يعمل بدون إنترنت، لكن محدود بحجم النموذج وقدرة الجهاز.
+  </div>
+</div>
+
+<!-- ══════════════════════════════ SECTION 07 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم السابع</div>
+  <h1>مقاييس تقييم جودة نماذج CV والتحديات الشائعة</h1>
+</div>
+
+<h2><span class="sec-num">1</span> مقاييس التقييم</h2>
+<table>
+  <tr><th>المقياس</th><th>الوصف</th><th>نوع المهمة</th></tr>
+  <tr><td class="en-cell">Accuracy / Top-5 Accuracy</td><td>نسبة التصنيفات الصحيحة</td><td>Classification</td></tr>
+  <tr><td class="en-cell">mAP (mean Average Precision)</td><td>المقياس الأساسي لجودة كشف الكائنات</td><td>Detection</td></tr>
+  <tr><td class="en-cell">IoU (Intersection over Union)</td><td>تطابق المستطيل المتوقع مع الحقيقي</td><td>Detection / Segmentation</td></tr>
+  <tr><td class="en-cell">mIoU</td><td>متوسط IoU عبر جميع الفئات</td><td>Segmentation</td></tr>
+  <tr><td class="en-cell">FPS (Frames per Second)</td><td>سرعة المعالجة — حرج في الوقت الحقيقي</td><td>Production</td></tr>
+  <tr><td class="en-cell">Model Size (MB)</td><td>حجم النموذج — حرج في Edge Deployment</td><td>Production</td></tr>
+</table>
+
+<h2><span class="sec-num">2</span> التحديات الشائعة وكيفية معالجتها</h2>
+<table>
+  <tr><th>التحدي</th><th>السبب</th><th>الحل</th></tr>
+  <tr><td>أداء ضعيف في ظروف مختلفة</td><td>بيانات تدريب محدودة التنوع (إضاءة، زاوية)</td><td>Data Augmentation, Domain Adaptation</td></tr>
+  <tr><td>بطء الاستدلال</td><td>نموذج ثقيل على جهاز محدود</td><td>Quantization, Pruning, TensorRT, ONNX</td></tr>
+  <tr><td>كائنات صغيرة لا تُكتشف</td><td>دقة الصورة منخفضة أو النموذج غير مُحسَّن</td><td>Multi-scale Detection, Tiling, SAHI</td></tr>
+  <tr><td>تكلفة تعليم البيانات</td><td>التعليم اليدوي مكلف وبطيء</td><td>Active Learning, Auto-labeling, SAM-assisted</td></tr>
+  <tr><td>Domain Shift في الإنتاج</td><td>بيئة الإنتاج تختلف عن بيئة التدريب</td><td>Continuous Monitoring, Periodic Retraining</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 08 & 09 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الثامن</div>
+  <h1>خارطة طريق تعلّم CV للمطوّرين</h1>
+</div>
+
+<h2><span class="sec-num">1</span> المستوى الأول — الأساسيات (أسبوع 1-4)</h2>
+<ul>
+  <li>فهم أساسيات الصور الرقمية (بكسلات، قنوات، دقة)</li>
+  <li>تعلم OpenCV: قراءة الصور، التحويلات، الفلاتر</li>
+  <li>بناء أول مصنّف صور مع PyTorch + Transfer Learning</li>
+  <li>فهم CNNs: Convolution, Pooling, Feature Maps</li>
+</ul>
+
+<h2><span class="sec-num">2</span> المستوى الثاني — الاحتراف (أسبوع 5-10)</h2>
+<ul>
+  <li>تدريب YOLOv8 على بيانات مخصصة (Object Detection)</li>
+  <li>إتقان Data Augmentation مع Albumentations</li>
+  <li>تعلم تعليم البيانات باستخدام Label Studio أو Roboflow</li>
+  <li>فهم Segmentation مع Mask R-CNN أو SAM</li>
+</ul>
+
+<h2><span class="sec-num">3</span> المستوى الثالث — الإنتاج (أسبوع 11-16)</h2>
+<ul>
+  <li>تحسين النموذج: TensorRT, ONNX, Quantization</li>
+  <li>نشر على Edge: NVIDIA Jetson أو Coral TPU</li>
+  <li>بناء Video Analytics Pipeline مع DeepStream أو OpenCV</li>
+  <li>بناء نظام مراقبة أداء في الإنتاج (Drift Detection)</li>
+</ul>
+
+<div class="compare-row">
+  <div class="compare-col compare-old">
+    <div class="label">بدون CV</div>
+    فحص يدوي بطيء ومكلف، مراقبة بشرية على مدار الساعة، وأخطاء بسبب الإرهاق.
+  </div>
+  <div class="compare-col compare-new">
+    <div class="label">مع CV</div>
+    فحص آلي بدقة 99%+، مراقبة ذكية 24/7 بلا تعب، واكتشاف أنماط لا تراها العين البشرية.
+  </div>
+</div>
+
+<!-- ═══ SECTION 09 ═══ -->
+<h1 style="margin-top: 30px;">القسم التاسع: ملاحظات للمشاريع الحكومية والمؤسسية</h1>
+
+<div class="warn-block">
+  <p><strong>عند تطبيق CV في بيئات حساسة (حكومة، أمن، صحة):</strong></p>
+  <ul>
+    <li><strong>الخصوصية:</strong> تطبيق Face Blurring أو معالجة الصور محلياً (Edge) لعدم نقل بيانات بصرية حساسة</li>
+    <li><strong>التدقيق:</strong> تسجيل كل كشف (Detection Log) مع الصورة المصدر والثقة والوقت</li>
+    <li><strong>الشفافية:</strong> استخدام Grad-CAM أو Attention Maps لتفسير قرارات النموذج</li>
+    <li><strong>الامتثال:</strong> الالتزام بقوانين حماية البيانات الشخصية عند استخدام التعرف على الوجوه</li>
+    <li><strong>اللغة العربية:</strong> استخدام نماذج OCR تدعم العربية مثل PaddleOCR أو Google Vision API</li>
+  </ul>
+</div>
+
+<div class="ref-box">
+  <h3>مراجع إضافية</h3>
+  <ul>
+    <li>OpenCV Documentation — docs.opencv.org</li>
+    <li>Ultralytics YOLOv8 Docs — docs.ultralytics.com</li>
+    <li>Roboflow Universe — universe.roboflow.com</li>
+    <li>NVIDIA DeepStream SDK — developer.nvidia.com/deepstream-sdk</li>
+    <li>Papers With Code — CV Benchmarks — paperswithcode.com/area/computer-vision</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════ CONCLUSION ══════════════════════════════ -->
+<div class="page-break"></div>
+<h1>الخلاصة</h1>
+
+<div class="conclusion-box">
+  <p>
+    تُمثّل <strong>الرؤية الحاسوبية</strong> واحدة من أكثر مجالات الذكاء الاصطناعي تأثيراً وقابلية للتطبيق العملي.
+    من فحص جودة المنتجات في المصانع إلى تحليل الصور الطبية وقراءة المستندات، أصبحت CV أداة أساسية
+    في رقمنة العمليات البصرية التي كانت تعتمد كلياً على العين البشرية.
+  </p>
+  <p>
+    المفتاح هو اختيار المعمارية المناسبة (Edge vs Cloud)، الاستثمار في <strong>جودة البيانات وتعليمها</strong>،
+    وبناء pipeline متكامل من التدريب إلى النشر والمراقبة. نماذج Foundation الحديثة مثل SAM و CLIP
+    تفتح آفاقاً جديدة لبناء أنظمة CV بأقل بيانات تدريب.
+  </p>
+</div>
+
+<table>
+  <tr><th>#</th><th>الجانب</th><th>التوصية</th></tr>
+  <tr><td>1</td><td>البداية</td><td>ابدأ بـ YOLOv8 + Roboflow لمشروع Detection بسيط</td></tr>
+  <tr><td>2</td><td>البيانات</td><td>استثمر في تعليم بيانات نظيفة — الجودة أهم من الكمية</td></tr>
+  <tr><td>3</td><td>التقييم</td><td>استخدم mAP للـ Detection و mIoU للـ Segmentation</td></tr>
+  <tr><td>4</td><td>الإنتاج</td><td>حسّن بـ TensorRT/ONNX وانشر على Edge إذا أمكن</td></tr>
+  <tr><td>5</td><td>المراقبة</td><td>راقب Accuracy Drift وأعد التدريب دورياً</td></tr>
+</table>
+
+<div class="footer-note">
+  دليل حلول الذكاء الاصطناعي — الرؤية الحاسوبية CV &bull; استوديو الذكاء الاصطناعي &bull; 2026
+  <br>للطباعة PDF: افتح هذا الملف في المتصفح &rarr; Ctrl+P &rarr; اختر "Save as PDF" &rarr; حجم A4
+</div>
+
+</body>
+</html>

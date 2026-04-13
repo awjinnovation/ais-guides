@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل حلول الذكاء الاصطناعي — وكلاء الذكاء الاصطناعي</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/helvetica-neue-5" rel="stylesheet">
+
+  <style>
+    @page { size: A4; margin: 2cm 2.5cm; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Cairo', 'Zawi LT29', sans-serif; font-weight: 500; font-size: 12pt; line-height: 2; color: #1a1a2e; background: #fff; direction: rtl; text-align: justify; padding: 2cm 2.5cm; }
+    :root { --navy: #003880; --navy-dark: #002a60; --purple: #9A52FF; --purple-soft: #c49dff; --purple-bg: #f7f5ff; --teal: #00EFB4; --teal-dark: #00886a; --teal-bg: #eefbf5; --gray: #5B6771; --light-gray: #CED1D2; --surface: #f8f9ff; }
+    .cover { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 92vh; text-align: center; page-break-after: always; }
+    .cover-logo { margin-bottom: 30px; } .cover-logo img { height: 48px; }
+    .cover-series { display: inline-block; background: linear-gradient(135deg, var(--navy), var(--purple)); color: #e0d6f5; padding: 6px 28px; border-radius: 20px; font-size: 10pt; font-weight: 600; letter-spacing: 1px; margin-bottom: 24px; }
+    .cover h1 { font-size: 28pt; font-weight: 900; color: var(--navy); margin-bottom: 8px; line-height: 1.4; border: none; padding: 0; }
+    .cover h2 { font-size: 14pt; color: var(--gray); font-weight: 500; margin-bottom: 35px; max-width: 480px; line-height: 1.9; }
+    .cover-line { width: 120px; height: 3px; background: linear-gradient(90deg, var(--teal), var(--navy), var(--purple)); border: none; margin: 18px auto; border-radius: 2px; }
+    .cover-sections { text-align: right; background: var(--surface); padding: 20px 28px; border-radius: 10px; border: 1px solid var(--light-gray); border-right: 4px solid var(--teal); max-width: 460px; width: 100%; margin-top: 10px; }
+    .cover-sections h3 { font-size: 11pt; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .cover-sections ol { font-size: 10.5pt; padding-right: 18px; line-height: 2.1; color: #333; }
+    .cover-meta { margin-top: 40px; font-size: 10pt; color: var(--gray); }
+    h1 { font-size: 20pt; font-weight: 700; color: var(--navy); margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 2.5px solid transparent; border-image: linear-gradient(to left, var(--navy), var(--purple)) 1; }
+    h2 { font-size: 14pt; font-weight: 700; color: var(--navy-dark); margin: 22px 0 10px; padding-right: 12px; border-right: 4px solid transparent; border-image: linear-gradient(to bottom, var(--purple), var(--teal)) 1; }
+    h3 { font-size: 12.5pt; font-weight: 700; color: var(--purple); margin: 16px 0 6px; }
+    .section-header { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); color: #fff; padding: 18px 24px; border-radius: 10px; margin: 0 0 20px; position: relative; overflow: hidden; }
+    .section-header::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(to left, var(--teal), var(--purple)); }
+    .section-header .section-label { font-size: 10pt; font-weight: 600; color: var(--teal); margin-bottom: 4px; }
+    .section-header h1 { color: #fff; border: none; font-size: 18pt; margin: 0; padding-bottom: 0; }
+    .sec-num { display: inline-block; background: linear-gradient(135deg, var(--navy), var(--purple)); color: #fff; width: 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 50%; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 11pt; margin-left: 8px; font-weight: 700; }
+    p { margin-bottom: 10px; } ul, ol { margin: 6px 20px 12px 0; padding-right: 18px; } li { margin-bottom: 4px; }
+    strong { color: var(--navy-dark); font-weight: 700; }
+    .en { direction: ltr; text-align: left; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .intro-block { background: linear-gradient(135deg, var(--surface), var(--purple-bg)); border: 1px solid var(--light-gray); border-right: 4px solid transparent; border-image: linear-gradient(to bottom, var(--navy), var(--purple)) 1; border-radius: 0; padding: 20px 24px; margin: 18px 0; font-size: 11.5pt; line-height: 2.1; }
+    .key-point { background: var(--teal-bg); border-right: 4px solid var(--teal-dark); padding: 12px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 11pt; line-height: 1.9; } .key-point strong { color: var(--teal-dark); }
+    .tech-note { background: var(--purple-bg); border-right: 4px solid var(--purple); padding: 12px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 11pt; line-height: 1.9; } .tech-note strong { color: var(--purple); }
+    .info-block { background: #edf5fc; border-right: 4px solid var(--navy); padding: 12px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 11pt; line-height: 1.9; } .info-block strong { color: var(--navy); }
+    .warn-block { background: #fef5f5; border-right: 4px solid #c0392b; padding: 12px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 11pt; line-height: 1.9; }
+    .tech-box { background: var(--purple-bg); border: 1px solid #e0d6f5; border-right-width: 4px; border-right-color: transparent; border-image: linear-gradient(to bottom, var(--purple), var(--purple-soft)) 1; padding: 14px 20px; margin: 12px 0; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 10.5pt; direction: ltr; text-align: left; line-height: 1.85; }
+    .tech-box .label { font-family: 'Cairo', 'Zawi LT29', sans-serif; font-weight: 700; color: var(--purple); margin-bottom: 4px; font-size: 10pt; text-transform: uppercase; letter-spacing: 1px; padding-bottom: 4px; border-bottom: 1px solid #e0d6f5; display: block; }
+    .flow-box { background: var(--surface); border: 1px solid #e0e4f0; border-left: 4px solid transparent; border-image: linear-gradient(to bottom, var(--purple), var(--teal)) 1; padding: 14px 20px; margin: 14px 0; font-family: 'Consolas', 'Courier New', monospace; font-size: 10.5pt; direction: ltr; text-align: left; line-height: 1.8; white-space: pre; }
+    .ref-box { background: #fafafa; border: 1px solid var(--light-gray); border-right: 3px solid var(--gray); border-radius: 0 8px 8px 0; padding: 14px 20px; margin: 20px 0 0; }
+    .ref-box h3 { font-size: 11pt; font-weight: 600; color: var(--gray); margin-bottom: 6px; } .ref-box ul { list-style: none; padding: 0; margin: 0; font-size: 10pt; color: var(--gray); line-height: 2; } .ref-box ul li::before { content: "📎 "; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 10.5pt; }
+    th { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); color: #fff; font-weight: 600; padding: 10px 14px; text-align: right; }
+    td { padding: 9px 14px; border-bottom: 1px solid var(--light-gray); } td.en-cell { direction: ltr; text-align: left; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; } tr:nth-child(even) td { background: var(--surface); }
+    .compare-row { display: flex; gap: 14px; margin: 14px 0; } .compare-col { flex: 1; padding: 14px; border-radius: 8px; font-size: 10.5pt; line-height: 1.85; }
+    .compare-old { background: var(--purple-bg); border: 1px solid #e0d6f5; border-top: 3px solid var(--purple); } .compare-new { background: var(--teal-bg); border: 1px solid #b8e6c8; border-top: 3px solid var(--teal-dark); }
+    .compare-col .label { font-weight: 700; margin-bottom: 6px; font-size: 11pt; } .compare-old .label { color: var(--purple); } .compare-new .label { color: var(--teal-dark); }
+    .conclusion-box { background: linear-gradient(135deg, var(--surface), var(--teal-bg), var(--purple-bg)); border: 2px solid transparent; border-image: linear-gradient(to left, var(--teal), var(--navy), var(--purple)) 1; padding: 22px 26px; margin: 20px 0; line-height: 2.1; }
+    .tag { display: inline-block; color: #fff; padding: 2px 14px; font-size: 9pt; font-weight: 700; border-radius: 12px; margin-left: 8px; }
+    .tag-teal { background: linear-gradient(135deg, var(--teal-dark), #00a87e); } .tag-navy { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); } .tag-purple { background: linear-gradient(135deg, var(--purple), #7b3adb); }
+    .page-break { page-break-before: always; }
+    .footer-note { margin-top: 40px; padding-top: 14px; border-top: 2px solid transparent; border-image: linear-gradient(to left, var(--teal), var(--navy), var(--purple)) 1; font-size: 9.5pt; color: var(--gray); text-align: center; }
+    @media print { body { padding: 0; } .cover { min-height: 100vh; } }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ COVER ══════════════════════════════ -->
+<div class="cover">
+  <div class="cover-logo">
+    <img src="Branding/MCTIT AIS AWJ logos groupe.png" alt="MCTIT - AI Studio - AWJ">
+  </div>
+  <div class="cover-series">دليل حلول الذكاء الاصطناعي</div>
+  <h1>وكلاء الذكاء الاصطناعي<br>AI Agents</h1>
+  <hr class="cover-line">
+  <h2>
+    توثيق أمثلة عملية لأنظمة وكلاء الذكاء الاصطناعي مع مراجع أكاديمية وتقنية مرتبطة بتطوير البرمجيات، لاستخدامها كمرجع في بناء مقترحات وتصاميم مشاريع ذكاء اصطناعي.
+  </h2>
+
+  <div class="cover-sections">
+    <h3>الأقسام التسعة:</h3>
+    <ol>
+      <li>ما هو وكيل الذكاء الاصطناعي؟ — التعريف والبنية الأساسية</li>
+      <li>أنواع الوكلاء — من الأداة الواحدة إلى الأنظمة متعددة الوكلاء</li>
+      <li>أمثلة على مشاريع AI Agents في تطوير البرمجيات</li>
+      <li>المراجع والمقالات التقنية</li>
+      <li>كيفية ربط AI Agents بمشاريع تطوير البرمجيات</li>
+      <li>أنماط الدمج التقني — Agent Architecture Patterns</li>
+      <li>مقاييس تقييم جودة وكلاء الذكاء الاصطناعي</li>
+      <li>خارطة طريق بناء AI Agents للمطوّرين</li>
+      <li>ملاحظات للمشاريع الحكومية والمؤسسية</li>
+    </ol>
+  </div>
+
+  <div class="cover-meta">استوديو الذكاء الاصطناعي &bull; 2026</div>
+</div>
+
+<!-- ══════════════════════════════ SECTION 01 ══════════════════════════════ -->
+<div class="section-header">
+  <div class="section-label">القسم الأول</div>
+  <h1>ما هو وكيل الذكاء الاصطناعي؟</h1>
+</div>
+
+<div class="intro-block">
+  <strong>وكيل الذكاء الاصطناعي (AI Agent)</strong> هو نظام برمجي مدعوم بنموذج لغة كبير (LLM) يستطيع التفكير والتخطيط واستخدام الأدوات وتنفيذ مهام متعددة الخطوات بشكل مستقل لتحقيق هدف محدد. ليس مجرد Chatbot يُجيب — بل كيان يتصرف: يبحث، يستعلم، يُنشئ، يُعدّل، ويُتابع.
+</div>
+
+<div class="key-point">
+  <strong>المشكلة التي يحلها:</strong> المهام المعقدة تحتاج تنسيقاً بين أنظمة متعددة وقرارات متسلسلة. البشر يقضون ساعات في «لصق» أنظمة ببعضها يدوياً. AI Agent يفعل ذلك في ثوانٍ — يفهم الهدف، يُقسّمه لخطوات، ينفّذها عبر أدوات مختلفة، ويتكيّف عندما تفشل خطوة.
+</div>
+
+<h2><span class="sec-num">1</span> البنية الأساسية لوكيل ذكاء اصطناعي</h2>
+
+<div class="flow-box">                    ┌─────────────────────┐
+                    │   LLM Brain         │
+                    │   (Claude / GPT)    │
+                    │   Reasoning +       │
+                    │   Planning          │
+                    └─────────┬───────────┘
+                              │
+          ┌───────────────────┼───────────────────┐
+          │                   │                   │
+    ┌─────▼─────┐     ┌──────▼──────┐    ┌───────▼───────┐
+    │  Memory   │     │   Tools     │    │  Guardrails   │
+    │           │     │             │    │               │
+    │ Short-term│     │ APIs        │    │ Permissions   │
+    │ Long-term │     │ Databases   │    │ Rate Limits   │
+    │ Episodic  │     │ File System │    │ Content Filter│
+    └───────────┘     │ Web Search  │    │ Human Approval│
+                      │ Code Exec   │    └───────────────┘
+                      └─────────────┘</div>
+
+<h2><span class="sec-num">2</span> المكوّنات الرئيسية</h2>
+
+<table>
+  <tr><th>المكوّن</th><th>الوصف</th><th>أمثلة على الأدوات</th></tr>
+  <tr><td class="en-cell">LLM (Brain)</td><td>المحرك الذكي — التفكير والتخطيط واتخاذ القرار</td><td class="en-cell">Claude Opus/Sonnet, GPT-4o, Llama 3</td></tr>
+  <tr><td class="en-cell">Tool Use</td><td>القدرة على استدعاء أدوات خارجية وAPIs</td><td class="en-cell">Function Calling, MCP, REST APIs</td></tr>
+  <tr><td class="en-cell">Memory</td><td>تذكّر السياق والمحادثات والمهام السابقة</td><td class="en-cell">Redis, PostgreSQL, Vector DB, LangGraph State</td></tr>
+  <tr><td class="en-cell">Planning</td><td>تقسيم المهمة المعقدة إلى خطوات قابلة للتنفيذ</td><td class="en-cell">ReAct, Plan-and-Execute, Tree of Thought</td></tr>
+  <tr><td class="en-cell">Orchestration</td><td>إدارة تدفق العمل بين الخطوات والأدوات</td><td class="en-cell">LangGraph, CrewAI, AutoGen, Semantic Kernel</td></tr>
+  <tr><td class="en-cell">Guardrails</td><td>حدود الصلاحيات والأمان ومنع الأخطاء</td><td class="en-cell">NeMo Guardrails, Custom Policies, Human-in-the-loop</td></tr>
+  <tr><td class="en-cell">Observability</td><td>تتبع ومراقبة كل خطوة يقوم بها الوكيل</td><td class="en-cell">LangSmith, Langfuse, Arize Phoenix</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 02 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الثاني</div>
+  <h1>أنواع وكلاء الذكاء الاصطناعي</h1>
+</div>
+
+<h2><span class="sec-num">1</span> وكيل الأداة الواحدة (Single-tool Agent)</h2>
+<p>LLM يستدعي أداة واحدة لإنجاز مهمة — استعلام قاعدة بيانات، بحث في الويب، إرسال إيميل.</p>
+<p><span class="tag tag-teal">متى تستخدمه</span> مهام بسيطة محددة — إجابة سؤال من DB، ترجمة مستند، تلخيص صفحة ويب.</p>
+
+<h2><span class="sec-num">2</span> وكيل ReAct (التفكير ثم الفعل)</h2>
+<p>يتناوب بين <strong>Reasoning</strong> (تحليل الموقف) و<strong>Acting</strong> (تنفيذ إجراء) في حلقة متكررة حتى يصل للنتيجة.</p>
+<ul>
+  <li><strong>Thought:</strong> «أحتاج أولاً معرفة رصيد العميل»</li>
+  <li><strong>Action:</strong> استعلام API المالية</li>
+  <li><strong>Observation:</strong> «الرصيد 5,000 ريال»</li>
+  <li><strong>Thought:</strong> «الآن أستطيع اقتراح خطة سداد»</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> مهام متعددة الخطوات تحتاج استكشافاً وتكيّفاً — بحث + تحليل + إجراء.</p>
+
+<h2><span class="sec-num">3</span> وكيل التخطيط المسبق (Plan-and-Execute)</h2>
+<p>يُنشئ خطة كاملة أولاً، ثم يُنفّذ الخطوات واحدة واحدة، ويُعيد التخطيط إذا فشلت خطوة.</p>
+<ul>
+  <li><strong>Plan:</strong> [1. جمع البيانات → 2. تحليل → 3. إنشاء تقرير → 4. إرسال بإيميل]</li>
+  <li><strong>Execute:</strong> تنفيذ كل خطوة بالتتابع</li>
+  <li><strong>Replan:</strong> إذا فشلت خطوة 2، يُعدّل الخطة</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> مهام معقدة واضحة الهدف — إعداد تقارير، تحليل بيانات متعددة المصادر.</p>
+
+<h2><span class="sec-num">4</span> نظام متعدد الوكلاء (Multi-Agent System)</h2>
+<p>عدة وكلاء متخصصين يعملون معاً — كل وكيل له دور وأدوات مختلفة، ويتواصلون لإنجاز مهمة مشتركة.</p>
+<ul>
+  <li><strong>Researcher Agent:</strong> يبحث ويجمع المعلومات</li>
+  <li><strong>Analyst Agent:</strong> يُحلل البيانات ويستخلص الرؤى</li>
+  <li><strong>Writer Agent:</strong> يكتب التقرير النهائي</li>
+  <li><strong>Reviewer Agent:</strong> يُراجع ويُدقق</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> مشاريع معقدة تحتاج تخصصات مختلفة — بحث أكاديمي، إعداد مقترح شامل.</p>
+
+<h2><span class="sec-num">5</span> وكيل مستقل طويل الأمد (Autonomous Long-running Agent)</h2>
+<p>وكيل يعمل بشكل مستمر في الخلفية — يراقب، يتعلم، يتصرف عند تحقق شروط معينة.</p>
+<p><span class="tag tag-teal">متى تستخدمه</span> مراقبة مستمرة، أتمتة عمليات DevOps، إدارة حملات تسويقية متكيّفة.</p>
+
+<div class="tech-note">
+  <strong>التحول الجوهري:</strong> LLM وحده يُجيب. LLM + Tools يُنفّذ. LLM + Tools + Planning + Memory يُفكّر ويتكيّف ويتعلم. كل طبقة تُضيف قدرة — وتُضيف تعقيداً ومخاطر. الفن هو استخدام أبسط بنية تُنجز المهمة.
+</div>
+
+<!-- ══════════════════════════════ SECTION 03 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الثالث</div>
+  <h1>أمثلة على مشاريع AI Agents في تطوير البرمجيات</h1>
+</div>
+
+<h2><span class="sec-num">1</span> وكيل مراجعة الكود (Code Review Agent)</h2>
+<p>وكيل يُراجع Pull Requests تلقائياً — يكشف الأخطاء والثغرات الأمنية ويقترح تحسينات ويتحقق من الاتساق.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  LLM: Claude Sonnet (code analysis + review) &bull;
+  Tools: GitHub API (read PR diff, post comments), AST parser &bull;
+  Knowledge: Coding standards doc, Architecture decision records &bull;
+  Trigger: GitHub Webhook on PR open/update &bull;
+  Guardrails: Comment-only (no merge/reject authority)
+</div>
+
+<p><strong>حالات الاستخدام:</strong></p>
+<ul>
+  <li>مراجعة 50+ Pull Request أسبوعياً خلال دقائق بدل ساعات</li>
+  <li>كشف SQL Injection و XSS و Secrets في الكود تلقائياً</li>
+  <li>التحقق من التزام الكود بمعايير المشروع المحددة</li>
+</ul>
+
+<div class="key-point">
+  <strong>الأثر العملي:</strong> تقليل وقت مراجعة الكود بنسبة 60% وكشف 40% من الأخطاء قبل المراجعة البشرية — المراجع البشري يركز على القرارات المعمارية بدل البحث عن أخطاء صياغية.
+</div>
+
+<h2><span class="sec-num">2</span> وكيل البحث والتحليل (Research Agent)</h2>
+<p>وكيل يبحث في مصادر متعددة، يجمع المعلومات، يُحللها، ويُنتج تقريراً منظماً مع مصادره.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  LLM: Claude Opus (deep reasoning) &bull;
+  Tools: Web Search API, PDF reader, Database queries, ArXiv API &bull;
+  Orchestration: LangGraph (Plan → Search → Analyze → Write → Review) &bull;
+  Output: Structured Markdown report + Source citations &bull;
+  Memory: Episodic memory for multi-session research
+</div>
+
+<ul>
+  <li>بحث شامل عن موضوع تقني في 20 مصدراً خلال 10 دقائق</li>
+  <li>تقرير مُنظّم مع استشهادات ومقارنة بين البدائل</li>
+  <li>متابعة البحث عبر عدة جلسات مع ذاكرة مستمرة</li>
+</ul>
+
+<h2><span class="sec-num">3</span> وكيل DevOps الذكي (Incident Response Agent)</h2>
+<p>وكيل يراقب الأنظمة ويتفاعل مع الحوادث — يُشخّص المشكلة، يجمع السجلات، يُنفّذ إجراءات أولية، ويُصعّد.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  LLM: Claude Sonnet (fast reasoning) &bull;
+  Tools: kubectl, Grafana API, PagerDuty, Slack, Log aggregator &bull;
+  Trigger: Alert from Prometheus/Grafana &bull;
+  Actions: Scale pods, Restart service, Rollback deployment &bull;
+  Guardrails: Destructive actions require human approval via Slack
+</div>
+
+<div class="key-point">
+  <strong>ميزة خاصة:</strong> عند حدوث Alert، الوكيل يجمع Logs + Metrics + Recent Deployments خلال 30 ثانية ويُنشر ملخصاً في Slack مع تشخيص أولي — قبل أن يستيقظ المهندس المناوب.
+</div>
+
+<h2><span class="sec-num">4</span> وكيل إعداد المقترحات (Proposal Generation Agent)</h2>
+<p>وكيل يساعد في إعداد مقترحات المشاريع — يجمع المتطلبات، يبحث في مشاريع مشابهة، يُقدّر التكلفة والجدول، ويكتب المقترح.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  LLM: Claude Opus (writing + analysis) &bull;
+  Tools: Confluence API (past proposals), Cost estimation DB, Template engine &bull;
+  RAG: Historical proposals + pricing database + technical specs &bull;
+  Output: Word/PDF proposal with budget table + timeline &bull;
+  Review: Human review before client submission
+</div>
+
+<div class="info-block">
+  <strong>مثال:</strong> «أعدّ مقترحاً لمشروع نظام إدارة مستودعات لشركة لوجستية» — الوكيل يبحث في 15 مقترحاً سابقاً مشابهاً، يستخلص التكاليف والجداول، ويُنتج مسودة 20 صفحة خلال 15 دقيقة.
+</div>
+
+<!-- ══════════════════════════════ SECTION 04 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الرابع</div>
+  <h1>المراجع والمقالات التقنية</h1>
+</div>
+
+<h2><span class="sec-num">1</span> الأوراق البحثية الأساسية</h2>
+<table>
+  <tr><th>العنوان</th><th>الأهمية</th></tr>
+  <tr><td class="en-cell">ReAct: Synergizing Reasoning and Acting in LLMs (2022)<br><small style="color:var(--gray)">Yao et al. — arxiv.org/abs/2210.03629</small></td><td>الورقة التأسيسية لنمط ReAct</td></tr>
+  <tr><td class="en-cell">Toolformer: LMs Can Teach Themselves to Use Tools (2023)<br><small style="color:var(--gray)">Schick et al. — Meta AI</small></td><td>تعليم النماذج استخدام الأدوات</td></tr>
+  <tr><td class="en-cell">A Survey on LLM-based Autonomous Agents (2023)<br><small style="color:var(--gray)">Wang et al. — arxiv.org/abs/2308.11432</small></td><td>المسح الأشمل لبنية الوكلاء</td></tr>
+  <tr><td class="en-cell">Tree of Thoughts: Deliberate Problem Solving (2023)<br><small style="color:var(--gray)">Yao et al. — Princeton/Google DeepMind</small></td><td>تخطيط متعدد المسارات للمهام المعقدة</td></tr>
+  <tr><td class="en-cell">Building Effective Agents (2025)<br><small style="color:var(--gray)">Anthropic Research</small></td><td>أنماط عملية لبناء وكلاء موثوقين في الإنتاج</td></tr>
+</table>
+
+<h2><span class="sec-num">2</span> المقالات التقنية في تطوير البرمجيات</h2>
+<table>
+  <tr><th>العنوان</th><th>المصدر</th></tr>
+  <tr><td class="en-cell">Building Effective Agents — Practical Patterns</td><td class="en-cell">Anthropic Blog</td></tr>
+  <tr><td class="en-cell">LangGraph: Build Stateful AI Agents</td><td class="en-cell">LangChain Blog</td></tr>
+  <tr><td class="en-cell">Multi-Agent Systems with CrewAI</td><td class="en-cell">CrewAI Documentation</td></tr>
+  <tr><td class="en-cell">Model Context Protocol (MCP) — Tool Integration Standard</td><td class="en-cell">Anthropic</td></tr>
+  <tr><td class="en-cell">Agent Observability: Debugging AI Agents in Production</td><td class="en-cell">LangSmith / Langfuse</td></tr>
+  <tr><td class="en-cell">Guardrails for Autonomous AI Systems</td><td class="en-cell">NVIDIA NeMo</td></tr>
+  <tr><td class="en-cell">The Agent Protocol: Standardizing Agent Communication</td><td class="en-cell">Agent Protocol (Open Standard)</td></tr>
+</table>
+
+<h2><span class="sec-num">3</span> الوثائق الرسمية للأدوات</h2>
+<table>
+  <tr><th>الأداة</th><th>الرابط</th></tr>
+  <tr><td class="en-cell">LangGraph Documentation</td><td class="en-cell">langchain-ai.github.io/langgraph</td></tr>
+  <tr><td class="en-cell">Anthropic Claude Tool Use</td><td class="en-cell">docs.anthropic.com/en/docs/build-with-claude/tool-use</td></tr>
+  <tr><td class="en-cell">Claude Agent SDK</td><td class="en-cell">docs.anthropic.com/en/docs/agents</td></tr>
+  <tr><td class="en-cell">CrewAI Framework</td><td class="en-cell">docs.crewai.com</td></tr>
+  <tr><td class="en-cell">Model Context Protocol (MCP)</td><td class="en-cell">modelcontextprotocol.io</td></tr>
+  <tr><td class="en-cell">AutoGen (Microsoft)</td><td class="en-cell">microsoft.github.io/autogen</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 05 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الخامس</div>
+  <h1>كيفية ربط AI Agents بمشاريع تطوير البرمجيات</h1>
+</div>
+
+<h2><span class="sec-num">1</span> إطار القرار: هل تحتاج وكيلاً أم يكفي Prompt عادي؟</h2>
+
+<div class="flow-box">هل المهمة تُنجَز بطلب LLM واحد (سؤال → جواب)؟
+        │
+    نعم ↓               لا
+        │                 │
+  LLM API كافٍ       هل تحتاج استدعاء أدوات خارجية (API, DB)؟
+  (Prompt Engineering)     │
+                      لا ↓               نعم
+                          │                 │
+                    RAG كافٍ           هل الخطوات ثابتة ومعروفة مسبقاً؟
+                    (Search + Answer)       │
+                                       نعم ↓               لا
+                                            │                 │
+                                      Workflow Chain     هل تحتاج تكيّفاً وإعادة تخطيط؟
+                                      (Fixed Pipeline)       │
+                                                         نعم ↓
+                                                   ══ AI Agent ══
+                                                   (LangGraph / ReAct)</div>
+
+<h2><span class="sec-num">2</span> نقاط الدمج مع دورة تطوير البرمجيات (SDLC)</h2>
+<table>
+  <tr><th>مرحلة SDLC</th><th>كيف يدعمها AI Agent</th></tr>
+  <tr><td>التخطيط (Planning)</td><td>تحديد المهمة، اختيار الأدوات، تصميم Guardrails وحدود الصلاحيات</td></tr>
+  <tr><td>التصميم (Design)</td><td>اختيار Agent Pattern (ReAct vs Plan-Execute vs Multi-Agent)، تصميم State Graph</td></tr>
+  <tr><td>التطوير (Development)</td><td>بناء Tools، كتابة System Prompt، تنفيذ Agent Loop، اختبار المسارات</td></tr>
+  <tr><td>الاختبار (Testing)</td><td>Red Teaming، Edge Cases، Adversarial Testing، تتبع كل خطوة</td></tr>
+  <tr><td>النشر (Deployment)</td><td>نشر مع Rate Limiting، Cost Controls، Observability</td></tr>
+  <tr><td>الصيانة (Maintenance)</td><td>تحليل Agent Traces، تحسين Prompts والأدوات، تحديث Guardrails</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 06 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم السادس</div>
+  <h1>أنماط الدمج التقني — Agent Architecture Patterns</h1>
+</div>
+
+<h2><span class="sec-num">1</span> Augmented LLM (أبسط — أداة واحدة)</h2>
+<div class="flow-box">[User Input] → [LLM + System Prompt]
+                         ↓
+               [Tool Call if needed]
+                         ↓
+               [LLM synthesizes response]</div>
+
+<div class="key-point">
+  <strong>الاستخدام:</strong> مهام بسيطة — استعلام DB، بحث ويب، حساب. ليس وكيلاً حقيقياً بل LLM معزز بأداة.
+</div>
+
+<h2><span class="sec-num">2</span> Prompt Chaining (خطوات ثابتة)</h2>
+<div class="flow-box">[Input] → [Step 1: Classify] → [Step 2: Extract]
+                                                  ↓
+        [Step 4: Format Output] ← [Step 3: Enrich from API]</div>
+
+<div class="key-point">
+  <strong>الاستخدام:</strong> مهام متعددة الخطوات لكن الخطوات ثابتة ومعروفة — معالجة مستندات، تحليل بيانات مُهيكل.
+</div>
+
+<h2><span class="sec-num">3</span> ReAct Agent (تفكير وفعل ديناميكي)</h2>
+<div class="flow-box">[Goal] → [Agent: Think → Act → Observe]
+                              ↓ (loop)
+         [Think: "I need X"] → [Act: call tool] → [Observe: result]
+                              ↓
+         [Think: "Now I need Y"] → [Act: call tool] → [Observe]
+                              ↓
+         [Think: "I have enough"] → [Final Answer]</div>
+
+<div class="key-point">
+  <strong>الاستخدام:</strong> مهام استكشافية — بحث، تحقيق، حل مشكلة. الوكيل يقرر الخطوة التالية ديناميكياً.
+</div>
+
+<h2><span class="sec-num">4</span> Multi-Agent Orchestration</h2>
+<div class="flow-box">[Orchestrator Agent: receives task, delegates]
+              ↓
+    ┌─────────────────────────────────┐
+    │  Researcher   Analyst   Writer  │
+    │  Agent        Agent     Agent   │
+    │  (search)     (analyze) (write) │
+    └─────────────────────────────────┘
+              ↓
+[Orchestrator: reviews, requests revisions]
+              ↓
+[Final Output]</div>
+
+<div class="key-point">
+  <strong>الاستخدام:</strong> مهام معقدة تحتاج تخصصات — إعداد تقارير شاملة، بحث متعدد المصادر، مشاريع إبداعية.
+</div>
+
+<div class="compare-row">
+  <div class="compare-col compare-old">
+    <div class="label">Prompt Chaining (ثابت)</div>
+    خطوات محددة مسبقاً. متوقع ومستقر. لا يتكيّف مع المفاجآت. أسهل في الاختبار والمراقبة.
+  </div>
+  <div class="compare-col compare-new">
+    <div class="label">ReAct Agent (ديناميكي)</div>
+    يقرر خطواته بنفسه. مرن ويتكيّف. لكن أصعب في التنبؤ والاختبار والتكلفة. يحتاج Guardrails صارمة.
+  </div>
+</div>
+
+<!-- ══════════════════════════════ SECTION 07 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم السابع</div>
+  <h1>مقاييس تقييم جودة وكلاء الذكاء الاصطناعي والتحديات الشائعة</h1>
+</div>
+
+<h2><span class="sec-num">1</span> مقاييس التقييم</h2>
+<table>
+  <tr><th>المقياس</th><th>الوصف</th><th>الهدف النموذجي</th></tr>
+  <tr><td class="en-cell">Task Completion Rate</td><td>نسبة المهام المُنجزة بنجاح من المحاولة الأولى</td><td>> 85%</td></tr>
+  <tr><td class="en-cell">Steps to Completion</td><td>عدد الخطوات المطلوبة لإنجاز المهمة</td><td>أقل = أكفأ (مقارنة بالمتوقع)</td></tr>
+  <tr><td class="en-cell">Tool Call Accuracy</td><td>نسبة استدعاءات الأدوات الصحيحة (أداة صحيحة + معاملات صحيحة)</td><td>> 95%</td></tr>
+  <tr><td class="en-cell">Cost per Task</td><td>تكلفة Tokens + API calls لكل مهمة</td><td>يعتمد على التعقيد</td></tr>
+  <tr><td class="en-cell">Latency (End-to-End)</td><td>الوقت الإجمالي من الطلب إلى الإنجاز</td><td>ثوانٍ للبسيط، دقائق للمعقد</td></tr>
+  <tr><td class="en-cell">Safety Violations</td><td>عدد المرات التي تجاوز فيها الوكيل صلاحياته</td><td>0 (صفر مطلق)</td></tr>
+</table>
+
+<h2><span class="sec-num">2</span> التحديات الشائعة وكيفية معالجتها</h2>
+<table>
+  <tr><th>التحدي</th><th>السبب</th><th>الحل</th></tr>
+  <tr><td>الوكيل يدور في حلقة لا نهائية</td><td>عدم وجود شرط توقف أو حد أقصى للخطوات</td><td>Max Steps limit + Loop Detection + Timeout</td></tr>
+  <tr><td>استدعاء أداة خاطئة أو بمعاملات خاطئة</td><td>وصف الأداة غامض أو النموذج لا يفهم Schema</td><td>Tool descriptions واضحة + أمثلة + Structured Output</td></tr>
+  <tr><td>تكلفة مرتفعة وغير متوقعة</td><td>حلقات طويلة أو أدوات مكلفة بلا حدود</td><td>Cost Budget per task + Token limits + Caching</td></tr>
+  <tr><td>تصرف خطير غير متوقع</td><td>الوكيل يتخذ قراراً تدميرياً (حذف، إرسال، تعديل)</td><td>Action Classification: safe/risky + Human Approval للأفعال الخطرة</td></tr>
+  <tr><td>صعوبة الاختبار والتكرار</td><td>سلوك الوكيل غير حتمي (Non-deterministic)</td><td>Trace Logging + Evaluation Datasets + Regression Testing</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 08 & 09 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الثامن</div>
+  <h1>خارطة طريق بناء AI Agents للمطوّرين</h1>
+</div>
+
+<h2><span class="sec-num">1</span> المستوى الأول — الأساسيات (أسبوع 1-3)</h2>
+<ul>
+  <li>فهم Function Calling / Tool Use مع Claude أو GPT API</li>
+  <li>بناء أول Augmented LLM: LLM + أداة واحدة (Calculator, Web Search)</li>
+  <li>تعلم Prompt Engineering المتقدم: System Prompts، Chain-of-Thought</li>
+  <li>فهم الفرق بين Prompt Chain و Agent — ومتى تحتاج كلاً منهما</li>
+</ul>
+
+<h2><span class="sec-num">2</span> المستوى الثاني — الاحتراف (أسبوع 4-8)</h2>
+<ul>
+  <li>بناء ReAct Agent مع LangGraph: Think → Act → Observe loop</li>
+  <li>إضافة Memory: Short-term (conversation) + Long-term (vector DB)</li>
+  <li>تطبيق Guardrails: صلاحيات الأدوات، حد التكلفة، Human-in-the-loop</li>
+  <li>بناء MCP Server لربط الوكيل بأنظمة مؤسسية (DB, API, Files)</li>
+</ul>
+
+<h2><span class="sec-num">3</span> المستوى الثالث — الإنتاج (أسبوع 9-14)</h2>
+<ul>
+  <li>بناء Multi-Agent System مع LangGraph أو CrewAI</li>
+  <li>تطبيق Observability: LangSmith / Langfuse لتتبع كل خطوة</li>
+  <li>بناء Evaluation Pipeline: Task Completion, Tool Accuracy, Cost Tracking</li>
+  <li>نشر في الإنتاج مع Error Recovery، Fallback، Alerting</li>
+</ul>
+
+<div class="compare-row">
+  <div class="compare-col compare-old">
+    <div class="label">LLM عادي (2024)</div>
+    يُجيب على أسئلة ويولّد نصوصاً. لا يستطيع التصرف. لا يعرف حالة أنظمتك. يفقد السياق بين الجلسات.
+  </div>
+  <div class="compare-col compare-new">
+    <div class="label">AI Agent (2026)</div>
+    يفهم الهدف، يُخطط، يستخدم 10+ أدوات، يتكيّف مع الأخطاء، يتذكر، ويُنجز مهام كانت تحتاج فريقاً كاملاً.
+  </div>
+</div>
+
+<!-- ═══ SECTION 09 ═══ -->
+<h1 style="margin-top: 30px;">القسم التاسع: ملاحظات للمشاريع الحكومية والمؤسسية</h1>
+
+<div class="warn-block">
+  <p><strong>عند نشر AI Agents في بيئات حساسة (حكومة، مالية، بنية تحتية):</strong></p>
+  <ul>
+    <li><strong>أقل صلاحيات:</strong> كل وكيل يحصل فقط على الأدوات التي يحتاجها — لا أكثر. مبدأ Least Privilege</li>
+    <li><strong>الموافقة البشرية:</strong> أي إجراء لا يمكن التراجع عنه (حذف، إرسال رسمي، تعديل بيانات) يحتاج موافقة بشرية صريحة</li>
+    <li><strong>التدقيق الكامل:</strong> تسجيل كل Thought → Action → Observation بالكامل لأغراض المراجعة والمساءلة</li>
+    <li><strong>العزل:</strong> تشغيل الوكيل في Sandbox — لا يستطيع الوصول لأنظمة لم يُصرَّح له بها</li>
+    <li><strong>الإيقاف الفوري:</strong> زر Kill Switch يُوقف الوكيل فوراً في أي لحظة</li>
+  </ul>
+</div>
+
+<div class="ref-box">
+  <h3>مراجع إضافية</h3>
+  <ul>
+    <li>LangGraph Documentation — langchain-ai.github.io/langgraph</li>
+    <li>Anthropic Building Effective Agents — anthropic.com/research</li>
+    <li>Claude Tool Use Guide — docs.anthropic.com</li>
+    <li>Model Context Protocol (MCP) — modelcontextprotocol.io</li>
+    <li>LangSmith Observability — docs.smith.langchain.com</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════ CONCLUSION ══════════════════════════════ -->
+<div class="page-break"></div>
+<h1>الخلاصة</h1>
+
+<div class="conclusion-box">
+  <p>
+    يُمثّل <strong>وكلاء الذكاء الاصطناعي</strong> القفزة من «AI يُجيب» إلى «AI يتصرف».
+    هم ليسوا مجرد تطور طبيعي للـ Chatbots — بل نموذج جديد تماماً: برامج تُفكّر وتُخطط وتستخدم
+    أدوات العالم الحقيقي لإنجاز مهام كانت حكراً على البشر. من مراجعة الكود إلى التحقيق في الحوادث
+    إلى إعداد المقترحات — الوكلاء يُغيّرون طريقة بناء البرمجيات نفسها.
+  </p>
+  <p>
+    لكن القوة تأتي مع مسؤولية: وكيل بلا Guardrails هو خطر. المفتاح:
+    <strong>ابدأ بأبسط بنية تُنجز المهمة</strong> (Augmented LLM قبل ReAct قبل Multi-Agent)،
+    <strong>اختبر بقسوة</strong> (Red Teaming + Edge Cases)، و<strong>راقب كل خطوة</strong> في الإنتاج.
+    الوكيل الناجح ليس الأذكى — بل الأكثر موثوقية.
+  </p>
+</div>
+
+<table>
+  <tr><th>#</th><th>الجانب</th><th>التوصية</th></tr>
+  <tr><td>1</td><td>البداية</td><td>ابدأ بـ Tool Use بسيط — LLM + أداة واحدة. لا تبنِ Multi-Agent من اليوم الأول</td></tr>
+  <tr><td>2</td><td>الأدوات</td><td>صمّم كل أداة بوصف واضح + أمثلة + Structured Input/Output</td></tr>
+  <tr><td>3</td><td>الأمان</td><td>Guardrails من اليوم الأول: Least Privilege + Human Approval + Kill Switch</td></tr>
+  <tr><td>4</td><td>المراقبة</td><td>سجّل كل Trace — بدون Observability أنت أعمى عمّا يفعله الوكيل</td></tr>
+  <tr><td>5</td><td>التقييم</td><td>قِس Task Completion + Tool Accuracy + Cost — لا تعتمد على الانطباع</td></tr>
+</table>
+
+<div class="footer-note">
+  دليل حلول الذكاء الاصطناعي — وكلاء الذكاء الاصطناعي &bull; استوديو الذكاء الاصطناعي &bull; 2026
+  <br>للطباعة PDF: افتح هذا الملف في المتصفح &rarr; Ctrl+P &rarr; اختر "Save as PDF" &rarr; حجم A4
+</div>
+
+</body>
+</html>

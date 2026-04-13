@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل حلول الذكاء الاصطناعي — الأتمتة الذكية</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/helvetica-neue-5" rel="stylesheet">
+
+  <style>
+    @page { size: A4; margin: 2cm 2.5cm; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Cairo', 'Zawi LT29', sans-serif; font-weight: 500; font-size: 12pt; line-height: 2; color: #1a1a2e; background: #fff; direction: rtl; text-align: justify; padding: 2cm 2.5cm; }
+    :root { --navy: #003880; --navy-dark: #002a60; --purple: #9A52FF; --purple-soft: #c49dff; --purple-bg: #f7f5ff; --teal: #00EFB4; --teal-dark: #00886a; --teal-bg: #eefbf5; --gray: #5B6771; --light-gray: #CED1D2; --surface: #f8f9ff; }
+    .cover { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 92vh; text-align: center; page-break-after: always; }
+    .cover-logo { margin-bottom: 30px; } .cover-logo img { height: 48px; }
+    .cover-series { display: inline-block; background: linear-gradient(135deg, var(--navy), var(--purple)); color: #e0d6f5; padding: 6px 28px; border-radius: 20px; font-size: 10pt; font-weight: 600; letter-spacing: 1px; margin-bottom: 24px; }
+    .cover h1 { font-size: 28pt; font-weight: 900; color: var(--navy); margin-bottom: 8px; line-height: 1.4; border: none; padding: 0; }
+    .cover h2 { font-size: 14pt; color: var(--gray); font-weight: 500; margin-bottom: 35px; max-width: 480px; line-height: 1.9; }
+    .cover-line { width: 120px; height: 3px; background: linear-gradient(90deg, var(--teal), var(--navy), var(--purple)); border: none; margin: 18px auto; border-radius: 2px; }
+    .cover-sections { text-align: right; background: var(--surface); padding: 20px 28px; border-radius: 10px; border: 1px solid var(--light-gray); border-right: 4px solid var(--teal); max-width: 460px; width: 100%; margin-top: 10px; }
+    .cover-sections h3 { font-size: 11pt; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .cover-sections ol { font-size: 10.5pt; padding-right: 18px; line-height: 2.1; color: #333; }
+    .cover-meta { margin-top: 40px; font-size: 10pt; color: var(--gray); }
+    h1 { font-size: 20pt; font-weight: 700; color: var(--navy); margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 2.5px solid transparent; border-image: linear-gradient(to left, var(--navy), var(--purple)) 1; }
+    h2 { font-size: 14pt; font-weight: 700; color: var(--navy-dark); margin: 22px 0 10px; padding-right: 12px; border-right: 4px solid transparent; border-image: linear-gradient(to bottom, var(--purple), var(--teal)) 1; }
+    h3 { font-size: 12.5pt; font-weight: 700; color: var(--purple); margin: 16px 0 6px; }
+    .section-header { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); color: #fff; padding: 18px 24px; border-radius: 10px; margin: 0 0 20px; position: relative; overflow: hidden; }
+    .section-header::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(to left, var(--teal), var(--purple)); }
+    .section-header .section-label { font-size: 10pt; font-weight: 600; color: var(--teal); margin-bottom: 4px; }
+    .section-header h1 { color: #fff; border: none; font-size: 18pt; margin: 0; padding-bottom: 0; }
+    .sec-num { display: inline-block; background: linear-gradient(135deg, var(--navy), var(--purple)); color: #fff; width: 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 50%; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 11pt; margin-left: 8px; font-weight: 700; }
+    p { margin-bottom: 10px; } ul, ol { margin: 6px 20px 12px 0; padding-right: 18px; } li { margin-bottom: 4px; }
+    strong { color: var(--navy-dark); font-weight: 700; }
+    .en { direction: ltr; text-align: left; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .intro-block { background: linear-gradient(135deg, var(--surface), var(--purple-bg)); border: 1px solid var(--light-gray); border-right: 4px solid transparent; border-image: linear-gradient(to bottom, var(--navy), var(--purple)) 1; border-radius: 0; padding: 20px 24px; margin: 18px 0; font-size: 11.5pt; line-height: 2.1; }
+    .key-point { background: var(--teal-bg); border-right: 4px solid var(--teal-dark); padding: 12px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 11pt; line-height: 1.9; } .key-point strong { color: var(--teal-dark); }
+    .tech-note { background: var(--purple-bg); border-right: 4px solid var(--purple); padding: 12px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 11pt; line-height: 1.9; } .tech-note strong { color: var(--purple); }
+    .info-block { background: #edf5fc; border-right: 4px solid var(--navy); padding: 12px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 11pt; line-height: 1.9; } .info-block strong { color: var(--navy); }
+    .warn-block { background: #fef5f5; border-right: 4px solid #c0392b; padding: 12px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 11pt; line-height: 1.9; }
+    .tech-box { background: var(--purple-bg); border: 1px solid #e0d6f5; border-right-width: 4px; border-right-color: transparent; border-image: linear-gradient(to bottom, var(--purple), var(--purple-soft)) 1; padding: 14px 20px; margin: 12px 0; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 10.5pt; direction: ltr; text-align: left; line-height: 1.85; }
+    .tech-box .label { font-family: 'Cairo', 'Zawi LT29', sans-serif; font-weight: 700; color: var(--purple); margin-bottom: 4px; font-size: 10pt; text-transform: uppercase; letter-spacing: 1px; padding-bottom: 4px; border-bottom: 1px solid #e0d6f5; display: block; }
+    .flow-box { background: var(--surface); border: 1px solid #e0e4f0; border-left: 4px solid transparent; border-image: linear-gradient(to bottom, var(--purple), var(--teal)) 1; padding: 14px 20px; margin: 14px 0; font-family: 'Consolas', 'Courier New', monospace; font-size: 10.5pt; direction: ltr; text-align: left; line-height: 1.8; white-space: pre; }
+    .ref-box { background: #fafafa; border: 1px solid var(--light-gray); border-right: 3px solid var(--gray); border-radius: 0 8px 8px 0; padding: 14px 20px; margin: 20px 0 0; }
+    .ref-box h3 { font-size: 11pt; font-weight: 600; color: var(--gray); margin-bottom: 6px; } .ref-box ul { list-style: none; padding: 0; margin: 0; font-size: 10pt; color: var(--gray); line-height: 2; } .ref-box ul li::before { content: "📎 "; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 10.5pt; }
+    th { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); color: #fff; font-weight: 600; padding: 10px 14px; text-align: right; }
+    td { padding: 9px 14px; border-bottom: 1px solid var(--light-gray); } td.en-cell { direction: ltr; text-align: left; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; } tr:nth-child(even) td { background: var(--surface); }
+    .compare-row { display: flex; gap: 14px; margin: 14px 0; } .compare-col { flex: 1; padding: 14px; border-radius: 8px; font-size: 10.5pt; line-height: 1.85; }
+    .compare-old { background: var(--purple-bg); border: 1px solid #e0d6f5; border-top: 3px solid var(--purple); } .compare-new { background: var(--teal-bg); border: 1px solid #b8e6c8; border-top: 3px solid var(--teal-dark); }
+    .compare-col .label { font-weight: 700; margin-bottom: 6px; font-size: 11pt; } .compare-old .label { color: var(--purple); } .compare-new .label { color: var(--teal-dark); }
+    .conclusion-box { background: linear-gradient(135deg, var(--surface), var(--teal-bg), var(--purple-bg)); border: 2px solid transparent; border-image: linear-gradient(to left, var(--teal), var(--navy), var(--purple)) 1; padding: 22px 26px; margin: 20px 0; line-height: 2.1; }
+    .tag { display: inline-block; color: #fff; padding: 2px 14px; font-size: 9pt; font-weight: 700; border-radius: 12px; margin-left: 8px; }
+    .tag-teal { background: linear-gradient(135deg, var(--teal-dark), #00a87e); } .tag-navy { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); } .tag-purple { background: linear-gradient(135deg, var(--purple), #7b3adb); }
+    .page-break { page-break-before: always; }
+    .footer-note { margin-top: 40px; padding-top: 14px; border-top: 2px solid transparent; border-image: linear-gradient(to left, var(--teal), var(--navy), var(--purple)) 1; font-size: 9.5pt; color: var(--gray); text-align: center; }
+    @media print { body { padding: 0; } .cover { min-height: 100vh; } }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ COVER ══════════════════════════════ -->
+<div class="cover">
+  <div class="cover-logo">
+    <img src="Branding/MCTIT AIS AWJ logos groupe.png" alt="MCTIT - AI Studio - AWJ">
+  </div>
+  <div class="cover-series">دليل حلول الذكاء الاصطناعي</div>
+  <h1>الأتمتة الذكية<br>Intelligent Automation</h1>
+  <hr class="cover-line">
+  <h2>
+    توثيق أمثلة عملية لأنظمة الأتمتة الذكية مع مراجع أكاديمية وتقنية مرتبطة بتطوير البرمجيات، لاستخدامها كمرجع في بناء مقترحات وتصاميم مشاريع ذكاء اصطناعي.
+  </h2>
+
+  <div class="cover-sections">
+    <h3>الأقسام التسعة:</h3>
+    <ol>
+      <li>ما هي الأتمتة الذكية؟ — التعريف وطيف الأتمتة</li>
+      <li>أنواع الأتمتة — من RPA إلى AI Agents</li>
+      <li>أمثلة على مشاريع الأتمتة في تطوير البرمجيات</li>
+      <li>المراجع والمقالات التقنية</li>
+      <li>كيفية ربط الأتمتة بمشاريع تطوير البرمجيات</li>
+      <li>أنماط الدمج التقني — Orchestration Patterns</li>
+      <li>مقاييس تقييم جودة أنظمة الأتمتة</li>
+      <li>خارطة طريق تعلّم الأتمتة الذكية للمطوّرين</li>
+      <li>ملاحظات للمشاريع الحكومية والمؤسسية</li>
+    </ol>
+  </div>
+
+  <div class="cover-meta">استوديو الذكاء الاصطناعي &bull; 2026</div>
+</div>
+
+<!-- ══════════════════════════════ SECTION 01 ══════════════════════════════ -->
+<div class="section-header">
+  <div class="section-label">القسم الأول</div>
+  <h1>ما هي الأتمتة الذكية؟</h1>
+</div>
+
+<div class="intro-block">
+  <strong>الأتمتة الذكية (Intelligent Automation — IA)</strong> هي الدمج بين أدوات أتمتة العمليات (RPA) وتقنيات الذكاء الاصطناعي (AI/ML/NLP/CV) لأتمتة مهام كانت تتطلب حكماً بشرياً. ليست مجرد «تكرار نقرات» بل فهم السياق واتخاذ قرارات والتعامل مع الاستثناءات.
+</div>
+
+<div class="key-point">
+  <strong>المشكلة التي تحلها:</strong> المؤسسات تنفق 60-70% من وقت موظفيها على مهام متكررة وروتينية — إدخال بيانات، مطابقة مستندات، تصنيف طلبات، إرسال إشعارات. الأتمتة الذكية تحرر هذا الوقت للعمل الإبداعي وصنع القرار.
+</div>
+
+<h2><span class="sec-num">1</span> طيف الأتمتة: من البسيط إلى الذكي</h2>
+
+<div class="flow-box">المستوى 1: Script Automation
+    ├── Cron Jobs, Bash Scripts, Task Scheduler
+    └── أتمتة مهام تقنية بسيطة
+
+المستوى 2: RPA (Robotic Process Automation)
+    ├── UiPath, Power Automate, Automation Anywhere
+    └── محاكاة تفاعل المستخدم مع واجهات التطبيقات
+
+المستوى 3: Intelligent Automation (RPA + AI)
+    ├── RPA + OCR + NLP + ML
+    └── فهم المستندات، اتخاذ قرارات، التعامل مع الاستثناءات
+
+المستوى 4: AI Agents (Autonomous)
+    ├── LLM-powered Agents + Tool Use
+    └── تخطيط وتنفيذ مهام معقدة متعددة الخطوات</div>
+
+<h2><span class="sec-num">2</span> المكوّنات الرئيسية</h2>
+
+<table>
+  <tr><th>المكوّن</th><th>الوصف</th><th>أمثلة على الأدوات</th></tr>
+  <tr><td class="en-cell">RPA Engine</td><td>تنفيذ المهام المتكررة عبر واجهات التطبيقات</td><td class="en-cell">UiPath, Power Automate, Automation Anywhere</td></tr>
+  <tr><td class="en-cell">Document AI</td><td>قراءة وفهم المستندات غير المهيكلة</td><td class="en-cell">Google Document AI, Azure Form Recognizer</td></tr>
+  <tr><td class="en-cell">Decision Engine</td><td>اتخاذ القرارات بناءً على قواعد أو نماذج ML</td><td class="en-cell">Drools, ML Models, LLM-based Routing</td></tr>
+  <tr><td class="en-cell">Workflow Orchestrator</td><td>تنسيق تسلسل المهام والتبعيات</td><td class="en-cell">Apache Airflow, Temporal, n8n, Prefect</td></tr>
+  <tr><td class="en-cell">Integration Layer</td><td>الربط مع الأنظمة الخارجية (ERP, CRM, Email)</td><td class="en-cell">REST APIs, Zapier, MuleSoft</td></tr>
+  <tr><td class="en-cell">AI Agent Framework</td><td>وكلاء ذكيون يخططون وينفذون مهام معقدة</td><td class="en-cell">LangGraph, CrewAI, AutoGen, Claude MCP</td></tr>
+  <tr><td class="en-cell">Monitoring & Logging</td><td>مراقبة تنفيذ المهام وكشف الأعطال</td><td class="en-cell">Grafana, ELK Stack, UiPath Orchestrator</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 02 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الثاني</div>
+  <h1>أنواع الأتمتة — من RPA إلى AI Agents</h1>
+</div>
+
+<h2><span class="sec-num">1</span> أتمتة العمليات الروبوتية (RPA)</h2>
+<p>برامج تحاكي تفاعل المستخدم مع التطبيقات — نقر أزرار، نسخ بيانات، ملء نماذج — دون تعديل الأنظمة الأصلية.</p>
+<ul>
+  <li><strong>Attended RPA:</strong> يعمل بجانب الموظف ويساعده في المهام الروتينية</li>
+  <li><strong>Unattended RPA:</strong> يعمل مستقلاً على خوادم بدون تدخل بشري</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> مهام متكررة ومحددة القواعد مع واجهات ثابتة.</p>
+
+<h2><span class="sec-num">2</span> أتمتة العمليات الذكية (IPA)</h2>
+<p>RPA مُعزّز بقدرات AI: قراءة مستندات (OCR)، فهم نصوص (NLP)، اتخاذ قرارات (ML).</p>
+<ul>
+  <li>فهم فواتير بتنسيقات مختلفة واستخلاص البيانات تلقائياً</li>
+  <li>تصنيف رسائل البريد وتوجيهها للقسم المناسب</li>
+  <li>التعامل مع الاستثناءات بدلاً من التوقف عند كل خطأ</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> عمليات تتضمن مستندات غير مهيكلة أو قرارات شبه معقدة.</p>
+
+<h2><span class="sec-num">3</span> تنسيق سير العمل (Workflow Orchestration)</h2>
+<p>أدوات تُدير تسلسل المهام والتبعيات والجداول الزمنية عبر أنظمة متعددة.</p>
+<ul>
+  <li>تنفيذ ETL pipelines معقدة يومياً</li>
+  <li>تنسيق عمليات تشمل APIs + قواعد بيانات + إشعارات</li>
+  <li>إعادة المحاولة التلقائية عند الفشل مع تنبيهات</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> عمليات متعددة الخطوات تعتمد على أنظمة مختلفة.</p>
+
+<h2><span class="sec-num">4</span> وكلاء الذكاء الاصطناعي (AI Agents)</h2>
+<p>أنظمة مستقلة مدعومة بـ LLMs تخطط وتنفذ مهام معقدة باستخدام أدوات متعددة.</p>
+<ul>
+  <li><strong>Tool Use:</strong> الوكيل يستدعي APIs، يقرأ قواعد بيانات، يرسل إيميلات</li>
+  <li><strong>Planning:</strong> يقسّم المهمة المعقدة إلى خطوات ويتابع تنفيذها</li>
+  <li><strong>Memory:</strong> يتذكر السياق عبر المحادثات والمهام</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> مهام معقدة غير محددة القواعد تتطلب حكماً وتخطيطاً.</p>
+
+<div class="tech-note">
+  <strong>التحول الجوهري:</strong> الأتمتة التقليدية (RPA) تتبع قواعد ثابتة وتتوقف عند أي انحراف. AI Agents تفهم السياق، تتعامل مع الغموض، وتتكيف مع المواقف الجديدة — لكنها تحتاج Guardrails صارمة لأن «التفكير المستقل» يعني أيضاً إمكانية الخطأ المستقل.
+</div>
+
+<!-- ══════════════════════════════ SECTION 03 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الثالث</div>
+  <h1>أمثلة على مشاريع الأتمتة في تطوير البرمجيات</h1>
+</div>
+
+<h2><span class="sec-num">1</span> أتمتة معالجة الفواتير (Invoice Processing)</h2>
+<p>نظام يستقبل الفواتير بأي تنسيق (PDF، صورة، بريد)، يستخلص البيانات، يطابقها مع أوامر الشراء، ويعدّها للدفع.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  OCR: Google Document AI / Azure Form Recognizer &bull;
+  Matching: Python + Fuzzy Matching &bull;
+  RPA: UiPath (ERP data entry) &bull;
+  Orchestration: Temporal &bull;
+  Integration: SAP API + Email IMAP
+</div>
+
+<p><strong>حالات الاستخدام:</strong></p>
+<ul>
+  <li>معالجة 2,000 فاتورة شهرياً بدلاً من 200 يدوياً</li>
+  <li>تقليل أخطاء إدخال البيانات بنسبة 95%</li>
+  <li>مطابقة تلقائية مع أوامر الشراء (3-way matching)</li>
+</ul>
+
+<div class="key-point">
+  <strong>الأثر العملي:</strong> تقليل وقت معالجة الفاتورة من 15 دقيقة إلى 45 ثانية، وتحرير 4 موظفين للعمل على مهام تحليلية.
+</div>
+
+<h2><span class="sec-num">2</span> أتمتة إعداد الموظفين الجدد (Employee Onboarding)</h2>
+<p>تنسيق آلي لجميع خطوات استقبال الموظف الجديد عبر أنظمة HR وIT والإدارة.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  Orchestration: n8n / Power Automate &bull;
+  Integration: Active Directory + HRMS + Slack &bull;
+  Document Gen: Python + Jinja2 Templates &bull;
+  Email: SMTP + Calendar API &bull;
+  Dashboard: Custom Web App (React)
+</div>
+
+<ul>
+  <li>إنشاء حسابات البريد والأنظمة تلقائياً خلال دقائق</li>
+  <li>إرسال حزمة الترحيب والمستندات الرقمية تلقائياً</li>
+  <li>جدولة جلسات التعريف مع الفرق المعنية</li>
+</ul>
+
+<h2><span class="sec-num">3</span> وكيل دعم فني ذكي (AI Support Agent)</h2>
+<p>وكيل ذكاء اصطناعي يتعامل مع تذاكر الدعم الفني — يفهم المشكلة، يبحث في قاعدة المعرفة، ينفذ إجراءات، ويصعّد عند الحاجة.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  Agent: LangGraph + Claude 3.5 Sonnet &bull;
+  Tools: Jira API, Confluence Search, DB Queries &bull;
+  RAG: Pinecone + Internal Knowledge Base &bull;
+  Guardrails: Action Approval for destructive operations &bull;
+  Channels: Slack Bot + Web Widget
+</div>
+
+<div class="key-point">
+  <strong>ميزة خاصة:</strong> الوكيل لا يكتفي بالإجابة — بل يُنشئ تذكرة Jira، يربطها بالتذاكر المشابهة، ويُرسل تحديثاً للفريق المعني تلقائياً.
+</div>
+
+<h2><span class="sec-num">4</span> أتمتة اختبار البرمجيات (Automated Testing Pipeline)</h2>
+<p>نظام CI/CD ذكي يختار الاختبارات ذات الصلة بالتغييرات، ينفذها، ويحلل النتائج تلقائياً.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  CI/CD: GitHub Actions / GitLab CI &bull;
+  Test Selection: ML model (predicts affected tests) &bull;
+  Test Framework: Playwright (E2E) + pytest (unit) &bull;
+  Analysis: LLM-powered failure analysis &bull;
+  Reporting: Slack + Allure Reports
+</div>
+
+<div class="info-block">
+  <strong>مثال:</strong> بدلاً من تشغيل 3,000 اختبار مع كل Pull Request (45 دقيقة)، يختار النظام الـ 200 اختبار ذات الصلة فقط (6 دقائق) مع تحليل آلي لأسباب الفشل.
+</div>
+
+<!-- ══════════════════════════════ SECTION 04 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الرابع</div>
+  <h1>المراجع والمقالات التقنية</h1>
+</div>
+
+<h2><span class="sec-num">1</span> الكتب والأوراق البحثية الأساسية</h2>
+<table>
+  <tr><th>العنوان</th><th>الأهمية</th></tr>
+  <tr><td class="en-cell">The Robotic Process Automation Handbook<br><small style="color:var(--gray)">Tom Taulli — Apress</small></td><td>المرجع الشامل لـ RPA</td></tr>
+  <tr><td class="en-cell">Intelligent Automation: From RPA to AI<br><small style="color:var(--gray)">Pascal Bornet — World Scientific</small></td><td>الانتقال من RPA إلى الأتمتة الذكية</td></tr>
+  <tr><td class="en-cell">ReAct: Synergizing Reasoning and Acting in LLMs<br><small style="color:var(--gray)">Yao et al. — arxiv.org/abs/2210.03629</small></td><td>الورقة التأسيسية لـ AI Agents</td></tr>
+  <tr><td class="en-cell">Toolformer: LMs Can Teach Themselves to Use Tools<br><small style="color:var(--gray)">Schick et al. — Meta AI</small></td><td>تعليم النماذج استخدام الأدوات</td></tr>
+  <tr><td class="en-cell">A Survey on LLM-based Autonomous Agents<br><small style="color:var(--gray)">Wang et al. — arxiv.org/abs/2308.11432</small></td><td>مسح شامل لوكلاء الذكاء الاصطناعي</td></tr>
+</table>
+
+<h2><span class="sec-num">2</span> المقالات التقنية في تطوير البرمجيات</h2>
+<table>
+  <tr><th>العنوان</th><th>المصدر</th></tr>
+  <tr><td class="en-cell">Building Effective AI Agents</td><td class="en-cell">Anthropic Research</td></tr>
+  <tr><td class="en-cell">Workflow Orchestration: Airflow vs Temporal</td><td class="en-cell">Temporal Blog</td></tr>
+  <tr><td class="en-cell">Intelligent Document Processing (IDP) Guide</td><td class="en-cell">Google Cloud</td></tr>
+  <tr><td class="en-cell">RPA + AI: The Complete Integration Guide</td><td class="en-cell">UiPath Academy</td></tr>
+  <tr><td class="en-cell">Building Reliable AI Agents with LangGraph</td><td class="en-cell">LangChain Blog</td></tr>
+  <tr><td class="en-cell">CI/CD Intelligence: ML-powered Test Selection</td><td class="en-cell">Google Engineering</td></tr>
+  <tr><td class="en-cell">Guardrails for Autonomous AI Systems</td><td class="en-cell">NVIDIA NeMo</td></tr>
+</table>
+
+<h2><span class="sec-num">3</span> الوثائق الرسمية للأدوات</h2>
+<table>
+  <tr><th>الأداة</th><th>الرابط</th></tr>
+  <tr><td class="en-cell">UiPath Documentation</td><td class="en-cell">docs.uipath.com</td></tr>
+  <tr><td class="en-cell">Power Automate Docs</td><td class="en-cell">learn.microsoft.com/power-automate</td></tr>
+  <tr><td class="en-cell">Apache Airflow</td><td class="en-cell">airflow.apache.org/docs</td></tr>
+  <tr><td class="en-cell">Temporal Documentation</td><td class="en-cell">docs.temporal.io</td></tr>
+  <tr><td class="en-cell">LangGraph (AI Agents)</td><td class="en-cell">langchain-ai.github.io/langgraph</td></tr>
+  <tr><td class="en-cell">n8n Workflow Automation</td><td class="en-cell">docs.n8n.io</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 05 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الخامس</div>
+  <h1>كيفية ربط الأتمتة بمشاريع تطوير البرمجيات</h1>
+</div>
+
+<h2><span class="sec-num">1</span> إطار القرار: أي نوع أتمتة تستخدم؟</h2>
+
+<div class="flow-box">هل المهمة متكررة وقواعدها واضحة 100%؟
+        │
+    نعم ↓               لا
+        │                 │
+  Script / Cron      هل تتضمن واجهات تطبيقات (GUI)؟
+                          │
+                     نعم ↓               لا
+                          │                 │
+                    RPA (UiPath)      هل تحتاج فهم مستندات أو نصوص؟
+                                          │
+                                     نعم ↓               لا → API Integration
+                                          │
+                                    هل تحتاج تخطيط وقرارات مستقلة؟
+                                          │
+                                     نعم ↓               لا
+                                          │                 │
+                                    AI Agents        IPA (RPA + AI)
+                                    (LangGraph)      (UiPath + Document AI)</div>
+
+<h2><span class="sec-num">2</span> نقاط الدمج مع دورة تطوير البرمجيات (SDLC)</h2>
+<table>
+  <tr><th>مرحلة SDLC</th><th>كيف تدعمها الأتمتة</th></tr>
+  <tr><td>التخطيط (Planning)</td><td>تحليل العمليات الحالية وتحديد فرص الأتمتة (Process Mining)</td></tr>
+  <tr><td>التصميم (Design)</td><td>تصميم Workflow، تحديد نقاط التدخل البشري (Human-in-the-loop)</td></tr>
+  <tr><td>التطوير (Development)</td><td>بناء الروبوتات/الوكلاء، ربط APIs، بناء Decision Logic</td></tr>
+  <tr><td>الاختبار (Testing)</td><td>اختبار السيناريوهات الطبيعية والاستثنائية، Load Testing</td></tr>
+  <tr><td>النشر (Deployment)</td><td>نشر على Orchestrator، إعداد الجداول الزمنية والمشغّلات (Triggers)</td></tr>
+  <tr><td>الصيانة (Maintenance)</td><td>مراقبة معدل النجاح، معالجة الاستثناءات، تحديث القواعد</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 06 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم السادس</div>
+  <h1>أنماط الدمج التقني — Orchestration Patterns</h1>
+</div>
+
+<h2><span class="sec-num">1</span> Sequential Pipeline</h2>
+<div class="flow-box">[Trigger: Email / Schedule / API]
+        ↓
+[Step 1: Extract Data (OCR/API)]
+        ↓
+[Step 2: Validate & Enrich (ML/Rules)]
+        ↓
+[Step 3: Execute Action (RPA/API)]
+        ↓
+[Step 4: Notify & Log]</div>
+
+<div class="key-point">
+  <strong>الاستخدام:</strong> عمليات خطية واضحة — معالجة فواتير، إعداد تقارير، مزامنة بيانات.
+</div>
+
+<h2><span class="sec-num">2</span> Event-Driven Automation</h2>
+<div class="flow-box">[Event Source: Kafka / Webhook / DB Change]
+        ↓
+[Event Router (filter + classify)]
+        ↓
+    ┌───────────┬───────────┐
+[Handler A]  [Handler B]  [Handler C]
+    └───────────┴───────────┘
+        ↓
+[Aggregate Results → Dashboard / Alert]</div>
+
+<div class="key-point">
+  <strong>الاستخدام:</strong> ردود فعل فورية — كشف احتيال، تنبيهات أمنية، معالجة طلبات فورية.
+</div>
+
+<h2><span class="sec-num">3</span> AI Agent Loop</h2>
+<div class="flow-box">[User Request / Trigger]
+        ↓
+[Agent: Analyze → Plan → Execute]
+        ↓
+    ┌──── Tool Call ────┐
+    │  API / DB / Search │
+    └────── Result ──────┘
+        ↓
+[Agent: Evaluate → Continue or Finish?]
+        ↓ (loop until done)
+[Final Output + Action Log]</div>
+
+<div class="key-point">
+  <strong>الاستخدام:</strong> مهام معقدة غير محددة الخطوات — بحث وتحليل، إعداد تقارير مركبة، حل مشكلات فنية.
+</div>
+
+<div class="compare-row">
+  <div class="compare-col compare-old">
+    <div class="label">RPA تقليدي</div>
+    يتبع خطوات ثابتة حرفياً. إذا تغيّر موقع زر أو تنسيق مستند، يتوقف بالكامل ويحتاج صيانة.
+  </div>
+  <div class="compare-col compare-new">
+    <div class="label">AI Agent</div>
+    يفهم الهدف ويتكيف. إذا فشلت طريقة يجرّب أخرى. لكنه يحتاج حدوداً واضحة (Guardrails) لمنع الأفعال غير المرغوبة.
+  </div>
+</div>
+
+<!-- ══════════════════════════════ SECTION 07 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم السابع</div>
+  <h1>مقاييس تقييم جودة أنظمة الأتمتة والتحديات الشائعة</h1>
+</div>
+
+<h2><span class="sec-num">1</span> مقاييس التقييم</h2>
+<table>
+  <tr><th>المقياس</th><th>الوصف</th><th>الهدف النموذجي</th></tr>
+  <tr><td class="en-cell">Success Rate</td><td>نسبة المهام المكتملة بنجاح بدون تدخل بشري</td><td>> 95%</td></tr>
+  <tr><td class="en-cell">Processing Time</td><td>الوقت من بداية المهمة إلى اكتمالها</td><td>تقليل 80%+ مقارنة باليدوي</td></tr>
+  <tr><td class="en-cell">Exception Rate</td><td>نسبة المهام التي تحتاج تدخلاً بشرياً</td><td>< 5%</td></tr>
+  <tr><td class="en-cell">Cost per Transaction</td><td>تكلفة معالجة كل معاملة آلياً</td><td>تقليل 70%+ مقارنة باليدوي</td></tr>
+  <tr><td class="en-cell">ROI (Return on Investment)</td><td>العائد على الاستثمار — متى يسترد المشروع تكلفته</td><td>6-12 شهراً</td></tr>
+  <tr><td class="en-cell">FTE Saved</td><td>عدد الموظفين المحررين للعمل على مهام أعلى قيمة</td><td>يعتمد على الحجم</td></tr>
+</table>
+
+<h2><span class="sec-num">2</span> التحديات الشائعة وكيفية معالجتها</h2>
+<table>
+  <tr><th>التحدي</th><th>السبب</th><th>الحل</th></tr>
+  <tr><td>الروبوت يتوقف بعد تحديث التطبيق</td><td>RPA يعتمد على مواقع العناصر في الواجهة</td><td>استخدام API بدلاً من GUI، أو AI-powered element detection</td></tr>
+  <tr><td>استثناءات كثيرة لا يتعامل معها</td><td>تصميم لا يغطي كل السيناريوهات</td><td>إضافة AI للتعامل مع الاستثناءات + Human-in-the-loop</td></tr>
+  <tr><td>عائد استثمار ضعيف</td><td>أتمتة عملية نادرة أو بسيطة جداً</td><td>Process Mining لتحديد العمليات ذات الأثر الأعلى أولاً</td></tr>
+  <tr><td>AI Agent يتصرف بشكل غير متوقع</td><td>غياب حدود واضحة وصلاحيات محددة</td><td>Guardrails، Action Approval، Sandboxed Execution</td></tr>
+  <tr><td>مقاومة الموظفين للأتمتة</td><td>خوف من فقدان الوظيفة أو تغيير طريقة العمل</td><td>إشراك الموظفين في التصميم، التركيز على تحرير وقتهم لا استبدالهم</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 08 & 09 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الثامن</div>
+  <h1>خارطة طريق تعلّم الأتمتة الذكية للمطوّرين</h1>
+</div>
+
+<h2><span class="sec-num">1</span> المستوى الأول — الأساسيات (أسبوع 1-4)</h2>
+<ul>
+  <li>فهم مفاهيم الأتمتة: RPA vs IPA vs AI Agents</li>
+  <li>تعلم أداة RPA واحدة (UiPath أو Power Automate)</li>
+  <li>بناء أول Bot: أتمتة استخراج بيانات من Excel وإدخالها في نظام</li>
+  <li>فهم Workflow Orchestration مع n8n أو Airflow</li>
+</ul>
+
+<h2><span class="sec-num">2</span> المستوى الثاني — الاحتراف (أسبوع 5-10)</h2>
+<ul>
+  <li>دمج AI مع RPA: إضافة OCR لقراءة المستندات</li>
+  <li>بناء Document AI Pipeline كامل (استقبال → استخلاص → تحقق → إدخال)</li>
+  <li>تعلم بناء AI Agents مع LangGraph أو CrewAI</li>
+  <li>إتقان التعامل مع APIs و Webhooks للربط بين الأنظمة</li>
+</ul>
+
+<h2><span class="sec-num">3</span> المستوى الثالث — الإنتاج (أسبوع 11-16)</h2>
+<ul>
+  <li>بناء Orchestration متكامل مع Temporal أو Airflow</li>
+  <li>تطبيق Guardrails و Human-in-the-loop لـ AI Agents</li>
+  <li>بناء Monitoring Dashboard (معدل نجاح، استثناءات، وقت المعالجة)</li>
+  <li>قياس ROI وبناء Business Case للأتمتة</li>
+</ul>
+
+<div class="compare-row">
+  <div class="compare-col compare-old">
+    <div class="label">بدون أتمتة</div>
+    موظفون يقضون ساعات في نسخ بيانات بين أنظمة، ومراجعة مستندات يدوياً، وإرسال إشعارات واحداً واحداً.
+  </div>
+  <div class="compare-col compare-new">
+    <div class="label">مع أتمتة ذكية</div>
+    العمليات تتم في ثوانٍ بلا أخطاء، الموظفون يركزون على التحليل والقرارات، والنظام يتعلم ويتحسن.
+  </div>
+</div>
+
+<!-- ═══ SECTION 09 ═══ -->
+<h1 style="margin-top: 30px;">القسم التاسع: ملاحظات للمشاريع الحكومية والمؤسسية</h1>
+
+<div class="warn-block">
+  <p><strong>عند تطبيق الأتمتة في بيئات حساسة (حكومة، مالية، صحة):</strong></p>
+  <ul>
+    <li><strong>الحوكمة:</strong> تحديد صلاحيات الروبوتات والوكلاء بوضوح — ما يمكنهم فعله وما لا يمكنهم</li>
+    <li><strong>التدقيق:</strong> تسجيل كل إجراء يقوم به الروبوت/الوكيل مع الوقت والمدخلات والمخرجات</li>
+    <li><strong>الاعتماد:</strong> Human-in-the-loop للقرارات ذات الأثر المالي أو القانوني الكبير</li>
+    <li><strong>الاستمرارية:</strong> خطة Fallback يدوية في حال تعطل نظام الأتمتة</li>
+    <li><strong>الأمان:</strong> إدارة Credentials مركزية (Vault)، عدم تخزين كلمات المرور في الروبوت</li>
+  </ul>
+</div>
+
+<div class="ref-box">
+  <h3>مراجع إضافية</h3>
+  <ul>
+    <li>UiPath Academy — academy.uipath.com</li>
+    <li>Power Automate Learning — learn.microsoft.com/power-automate</li>
+    <li>Temporal Documentation — docs.temporal.io</li>
+    <li>LangGraph Tutorials — langchain-ai.github.io/langgraph</li>
+    <li>Anthropic Agent Patterns — docs.anthropic.com</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════ CONCLUSION ══════════════════════════════ -->
+<div class="page-break"></div>
+<h1>الخلاصة</h1>
+
+<div class="conclusion-box">
+  <p>
+    تُمثّل <strong>الأتمتة الذكية</strong> الموجة التالية في تحول المؤسسات الرقمي. لم تعد الأتمتة مجرد تكرار نقرات —
+    بل أصبحت تشمل فهم المستندات واتخاذ القرارات والتخطيط المستقل عبر وكلاء الذكاء الاصطناعي.
+    المفتاح هو البدء بالعمليات ذات الحجم الكبير والقواعد الواضحة (RPA)، ثم التدرج نحو الأتمتة الذكية (IPA)،
+    وأخيراً AI Agents للمهام المعقدة.
+  </p>
+  <p>
+    النجاح لا يتوقف على التقنية — بل على اختيار العملية الصحيحة، قياس العائد، وبناء ثقة الفريق بالنظام.
+    كل دقيقة تُوفّرها الأتمتة هي دقيقة يستثمرها الإنسان في <strong>التفكير والإبداع وصنع القرار</strong>.
+  </p>
+</div>
+
+<table>
+  <tr><th>#</th><th>الجانب</th><th>التوصية</th></tr>
+  <tr><td>1</td><td>البداية</td><td>ابدأ بـ Process Mining لتحديد العمليات الأعلى أثراً</td></tr>
+  <tr><td>2</td><td>الأدوات</td><td>استخدم n8n/Power Automate للسرعة، Temporal للتعقيد</td></tr>
+  <tr><td>3</td><td>الذكاء</td><td>أضف Document AI + NLP عندما تتعامل مع بيانات غير مهيكلة</td></tr>
+  <tr><td>4</td><td>الوكلاء</td><td>استخدم AI Agents للمهام المعقدة مع Guardrails صارمة</td></tr>
+  <tr><td>5</td><td>القياس</td><td>راقب Success Rate, Processing Time, ROI من اليوم الأول</td></tr>
+</table>
+
+<div class="footer-note">
+  دليل حلول الذكاء الاصطناعي — الأتمتة الذكية &bull; استوديو الذكاء الاصطناعي &bull; 2026
+  <br>للطباعة PDF: افتح هذا الملف في المتصفح &rarr; Ctrl+P &rarr; اختر "Save as PDF" &rarr; حجم A4
+</div>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+AI STUDIO BRAND SPECIFICATIONS
+==============================
+
+1. LOGO GUIDELINES
+------------------
+- Visual Metaphor: The logo represents an iceberg. The visible part symbolizes simple outputs, while the hidden part represents complex algorithms and code [cite: 217, 218, 219].
+- Composition: Geometric triangle combined with bilingual text (Arabic and English) [cite: 223].
+- Clear Space: Maintain a margin equal to the height of the top triangle (M) on all sides [cite: 276, 278].
+- Placement: Preferably top-left or center with clear space around it [cite: 230].
+- Scaling: Scale proportionally; never stretch, squash, or distort [cite: 235, 270].
+- Backgrounds: Use full-color on light backgrounds; use the white version on dark backgrounds [cite: 233].
+- Prohibitions: Do not separate icon from logotype, do not modify fonts/stroke weight, and do not apply shadows, glows, or filters [cite: 259, 262, 268].
+
+2. COLOR PALETTE
+----------------
+- Pure Blue: Logic, clarity, and trust.
+  * HEX: #E45900 | RGB: 228, 89, 0 | Pantone: 2726 C [cite: 334, 335]
+- Deep Navy Blue: Responsibility, stability, and wisdom.
+  * HEX: #003880 | RGB: 128, 56, 0 | Pantone: 3597 C [cite: 336]
+- Vibrant Purple: Imagination and digital innovation.
+  * HEX: #9A52FF | RGB: 255, 82, 154 | Pantone: 265 C [cite: 337]
+- Bright Turquoise: Innovation and creativity.
+  * HEX: #00EFB4 | RGB: 180, 239, 0 | Pantone: 2412 O [cite: 338]
+- Tech Gray: Professionalism, precision, and efficiency.
+  * HEX: #5B6771 | RGB: 113, 103, 91 | Pantone: 431 C [cite: 339]
+- Light Gray: Modern neutral tone.
+  * HEX: #CED1D2 | RGB: 210, 209, 206 | Pantone: Cool Gray 2C [cite: 340, 341]
+
+3. TYPOGRAPHY
+-------------
+- Main Typography (Titles/Headlines): Zawi LT29. Used for Arabic and English headlines for geometric clarity [cite: 347].
+- Secondary Typography (Body Text): Helvetica. Used for English body text for high readability [cite: 351].
+- Arabic Body Text: Arabic LT. Used to maintain visual harmony with Helvetica [cite: 351].
+
+4. BRAND APPLICATIONS
+---------------------
+- Business Cards: Bilingual (Arabic/English), including Name and Job Title [cite: 354].
+- Stationery: Specific layouts for Letterheads, Envelopes (DL, C3, C4), and Notebooks [cite: 356, 364, 368].
+- Social Media: Templates use specific "lorem ipsum" placeholders for consistent layout testing [cite: 375].

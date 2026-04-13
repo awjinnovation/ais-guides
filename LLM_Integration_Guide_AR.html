@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل حلول الذكاء الاصطناعي — التشابك مع النماذج الكبيرة</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/helvetica-neue-5" rel="stylesheet">
+
+  <style>
+    @page { size: A4; margin: 2cm 2.5cm; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Cairo', 'Zawi LT29', sans-serif; font-weight: 500; font-size: 12pt; line-height: 2; color: #1a1a2e; background: #fff; direction: rtl; text-align: justify; padding: 2cm 2.5cm; }
+    :root { --navy: #003880; --navy-dark: #002a60; --purple: #9A52FF; --purple-soft: #c49dff; --purple-bg: #f7f5ff; --teal: #00EFB4; --teal-dark: #00886a; --teal-bg: #eefbf5; --gray: #5B6771; --light-gray: #CED1D2; --surface: #f8f9ff; }
+    .cover { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 92vh; text-align: center; page-break-after: always; }
+    .cover-logo { margin-bottom: 30px; } .cover-logo img { height: 48px; }
+    .cover-series { display: inline-block; background: linear-gradient(135deg, var(--navy), var(--purple)); color: #e0d6f5; padding: 6px 28px; border-radius: 20px; font-size: 10pt; font-weight: 600; letter-spacing: 1px; margin-bottom: 24px; }
+    .cover h1 { font-size: 28pt; font-weight: 900; color: var(--navy); margin-bottom: 8px; line-height: 1.4; border: none; padding: 0; }
+    .cover h2 { font-size: 14pt; color: var(--gray); font-weight: 500; margin-bottom: 35px; max-width: 480px; line-height: 1.9; }
+    .cover-line { width: 120px; height: 3px; background: linear-gradient(90deg, var(--teal), var(--navy), var(--purple)); border: none; margin: 18px auto; border-radius: 2px; }
+    .cover-sections { text-align: right; background: var(--surface); padding: 20px 28px; border-radius: 10px; border: 1px solid var(--light-gray); border-right: 4px solid var(--teal); max-width: 460px; width: 100%; margin-top: 10px; }
+    .cover-sections h3 { font-size: 11pt; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .cover-sections ol { font-size: 10.5pt; padding-right: 18px; line-height: 2.1; color: #333; }
+    .cover-meta { margin-top: 40px; font-size: 10pt; color: var(--gray); }
+    h1 { font-size: 20pt; font-weight: 700; color: var(--navy); margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 2.5px solid transparent; border-image: linear-gradient(to left, var(--navy), var(--purple)) 1; }
+    h2 { font-size: 14pt; font-weight: 700; color: var(--navy-dark); margin: 22px 0 10px; padding-right: 12px; border-right: 4px solid transparent; border-image: linear-gradient(to bottom, var(--purple), var(--teal)) 1; }
+    h3 { font-size: 12.5pt; font-weight: 700; color: var(--purple); margin: 16px 0 6px; }
+    .section-header { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); color: #fff; padding: 18px 24px; border-radius: 10px; margin: 0 0 20px; position: relative; overflow: hidden; }
+    .section-header::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(to left, var(--teal), var(--purple)); }
+    .section-header .section-label { font-size: 10pt; font-weight: 600; color: var(--teal); margin-bottom: 4px; }
+    .section-header h1 { color: #fff; border: none; font-size: 18pt; margin: 0; padding-bottom: 0; }
+    .sec-num { display: inline-block; background: linear-gradient(135deg, var(--navy), var(--purple)); color: #fff; width: 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 50%; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 11pt; margin-left: 8px; font-weight: 700; }
+    p { margin-bottom: 10px; } ul, ol { margin: 6px 20px 12px 0; padding-right: 18px; } li { margin-bottom: 4px; }
+    strong { color: var(--navy-dark); font-weight: 700; }
+    .en { direction: ltr; text-align: left; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .intro-block { background: linear-gradient(135deg, var(--surface), var(--purple-bg)); border: 1px solid var(--light-gray); border-right: 4px solid transparent; border-image: linear-gradient(to bottom, var(--navy), var(--purple)) 1; border-radius: 0; padding: 20px 24px; margin: 18px 0; font-size: 11.5pt; line-height: 2.1; }
+    .key-point { background: var(--teal-bg); border-right: 4px solid var(--teal-dark); padding: 12px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 11pt; line-height: 1.9; } .key-point strong { color: var(--teal-dark); }
+    .tech-note { background: var(--purple-bg); border-right: 4px solid var(--purple); padding: 12px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 11pt; line-height: 1.9; } .tech-note strong { color: var(--purple); }
+    .info-block { background: #edf5fc; border-right: 4px solid var(--navy); padding: 12px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 11pt; line-height: 1.9; } .info-block strong { color: var(--navy); }
+    .warn-block { background: #fef5f5; border-right: 4px solid #c0392b; padding: 12px 18px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 11pt; line-height: 1.9; }
+    .tech-box { background: var(--purple-bg); border: 1px solid #e0d6f5; border-right-width: 4px; border-right-color: transparent; border-image: linear-gradient(to bottom, var(--purple), var(--purple-soft)) 1; padding: 14px 20px; margin: 12px 0; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 10.5pt; direction: ltr; text-align: left; line-height: 1.85; }
+    .tech-box .label { font-family: 'Cairo', 'Zawi LT29', sans-serif; font-weight: 700; color: var(--purple); margin-bottom: 4px; font-size: 10pt; text-transform: uppercase; letter-spacing: 1px; padding-bottom: 4px; border-bottom: 1px solid #e0d6f5; display: block; }
+    .flow-box { background: var(--surface); border: 1px solid #e0e4f0; border-left: 4px solid transparent; border-image: linear-gradient(to bottom, var(--purple), var(--teal)) 1; padding: 14px 20px; margin: 14px 0; font-family: 'Consolas', 'Courier New', monospace; font-size: 10.5pt; direction: ltr; text-align: left; line-height: 1.8; white-space: pre; }
+    .ref-box { background: #fafafa; border: 1px solid var(--light-gray); border-right: 3px solid var(--gray); border-radius: 0 8px 8px 0; padding: 14px 20px; margin: 20px 0 0; }
+    .ref-box h3 { font-size: 11pt; font-weight: 600; color: var(--gray); margin-bottom: 6px; } .ref-box ul { list-style: none; padding: 0; margin: 0; font-size: 10pt; color: var(--gray); line-height: 2; } .ref-box ul li::before { content: "📎 "; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 10.5pt; }
+    th { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); color: #fff; font-weight: 600; padding: 10px 14px; text-align: right; }
+    td { padding: 9px 14px; border-bottom: 1px solid var(--light-gray); } td.en-cell { direction: ltr; text-align: left; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; } tr:nth-child(even) td { background: var(--surface); }
+    .compare-row { display: flex; gap: 14px; margin: 14px 0; } .compare-col { flex: 1; padding: 14px; border-radius: 8px; font-size: 10.5pt; line-height: 1.85; }
+    .compare-old { background: var(--purple-bg); border: 1px solid #e0d6f5; border-top: 3px solid var(--purple); } .compare-new { background: var(--teal-bg); border: 1px solid #b8e6c8; border-top: 3px solid var(--teal-dark); }
+    .compare-col .label { font-weight: 700; margin-bottom: 6px; font-size: 11pt; } .compare-old .label { color: var(--purple); } .compare-new .label { color: var(--teal-dark); }
+    .conclusion-box { background: linear-gradient(135deg, var(--surface), var(--teal-bg), var(--purple-bg)); border: 2px solid transparent; border-image: linear-gradient(to left, var(--teal), var(--navy), var(--purple)) 1; padding: 22px 26px; margin: 20px 0; line-height: 2.1; }
+    .tag { display: inline-block; color: #fff; padding: 2px 14px; font-size: 9pt; font-weight: 700; border-radius: 12px; margin-left: 8px; }
+    .tag-teal { background: linear-gradient(135deg, var(--teal-dark), #00a87e); } .tag-navy { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); } .tag-purple { background: linear-gradient(135deg, var(--purple), #7b3adb); }
+    .page-break { page-break-before: always; }
+    .footer-note { margin-top: 40px; padding-top: 14px; border-top: 2px solid transparent; border-image: linear-gradient(to left, var(--teal), var(--navy), var(--purple)) 1; font-size: 9.5pt; color: var(--gray); text-align: center; }
+    @media print { body { padding: 0; } .cover { min-height: 100vh; } }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ COVER ══════════════════════════════ -->
+<div class="cover">
+  <div class="cover-logo">
+    <img src="Branding/MCTIT AIS AWJ logos groupe.png" alt="MCTIT - AI Studio - AWJ">
+  </div>
+  <div class="cover-series">دليل حلول الذكاء الاصطناعي</div>
+  <h1>التشابك مع النماذج الكبيرة<br>LLM Integration &amp; Engineering</h1>
+  <hr class="cover-line">
+  <h2>
+    توثيق أمثلة عملية لأنماط التشابك مع نماذج اللغة الكبيرة (LLMs) مع مراجع أكاديمية وتقنية، لاستخدامها كمرجع في بناء مقترحات وتصاميم مشاريع ذكاء اصطناعي.
+  </h2>
+
+  <div class="cover-sections">
+    <h3>الأقسام التسعة:</h3>
+    <ol>
+      <li>ما هو التشابك مع النماذج الكبيرة؟ — التعريف وطيف الدمج</li>
+      <li>أنماط الدمج — من API Call إلى Self-hosted Fine-tuning</li>
+      <li>أمثلة على مشاريع LLM Integration في تطوير البرمجيات</li>
+      <li>المراجع والمقالات التقنية</li>
+      <li>كيفية ربط LLMs بمشاريع تطوير البرمجيات</li>
+      <li>البنية التحتية — Serving, Caching, Gateway</li>
+      <li>مقاييس تقييم جودة أنظمة LLM</li>
+      <li>خارطة طريق LLM Engineering للمطوّرين</li>
+      <li>ملاحظات للمشاريع الحكومية والمؤسسية</li>
+    </ol>
+  </div>
+
+  <div class="cover-meta">استوديو الذكاء الاصطناعي &bull; 2026</div>
+</div>
+
+<!-- ══════════════════════════════ SECTION 01 ══════════════════════════════ -->
+<div class="section-header">
+  <div class="section-label">القسم الأول</div>
+  <h1>ما هو التشابك مع النماذج الكبيرة؟</h1>
+</div>
+
+<div class="intro-block">
+  <strong>التشابك مع النماذج الكبيرة (LLM Integration)</strong> هو هندسة دمج نماذج اللغة الكبيرة في التطبيقات والأنظمة البرمجية القائمة. ليس مجرد استدعاء API — بل تصميم كيف يتفاعل التطبيق مع النموذج: ماذا يُرسل، كيف يستقبل، كيف يُخزّن، كيف يُراقب، وكيف يُؤمّن. هو الفرق بين «تجربة ممتعة» و«نظام إنتاج موثوق».
+</div>
+
+<div class="key-point">
+  <strong>المشكلة التي يحلها:</strong> LLMs قوية لكنها غير حتمية، مكلفة، بطيئة نسبياً، وقابلة للهلوسة. التطبيقات الإنتاجية تحتاج استجابة ثابتة وسريعة ورخيصة وموثوقة. LLM Engineering هو علم سدّ هذه الفجوة — تحويل نموذج «يعمل أحياناً» إلى نظام «يعمل دائماً».
+</div>
+
+<h2><span class="sec-num">1</span> طيف الدمج: من البسيط إلى العميق</h2>
+
+<div class="flow-box">المستوى 1: API Call المباشر
+    └── استدعاء LLM API مع Prompt ثابت — أبسط شكل
+
+المستوى 2: Prompt Engineering المتقدم
+    └── System Prompts + Few-shot + Output Parsing + Retry Logic
+
+المستوى 3: RAG (Retrieval-Augmented Generation)
+    └── ربط LLM بقاعدة معرفة عبر Vector Search
+
+المستوى 4: Tool Use + Structured Output
+    └── LLM يستدعي APIs ويُنتج JSON مُهيكل
+
+المستوى 5: Fine-tuning + Self-hosting
+    └── تخصيص النموذج على بيانات المؤسسة وتشغيله محلياً
+
+المستوى 6: LLM as Orchestrator (Agents)
+    └── LLM يُخطط ويُنفّذ مهام معقدة متعددة الخطوات</div>
+
+<h2><span class="sec-num">2</span> المكوّنات الرئيسية</h2>
+
+<table>
+  <tr><th>المكوّن</th><th>الوصف</th><th>أمثلة على الأدوات</th></tr>
+  <tr><td class="en-cell">LLM Provider</td><td>مزوّد النموذج — API خارجي أو مستضاف محلياً</td><td class="en-cell">Anthropic Claude, OpenAI, Google Gemini, Ollama</td></tr>
+  <tr><td class="en-cell">LLM Gateway</td><td>طبقة وسيطة لإدارة المفاتيح والحصص والتوجيه</td><td class="en-cell">LiteLLM, Portkey, AWS Bedrock</td></tr>
+  <tr><td class="en-cell">Prompt Management</td><td>إدارة وإصدار وتتبع الـ Prompts</td><td class="en-cell">LangSmith Hub, Humanloop, PromptLayer</td></tr>
+  <tr><td class="en-cell">Output Parsing</td><td>تحويل مخرجات LLM إلى بيانات مُهيكلة</td><td class="en-cell">Structured Output, Instructor, Pydantic</td></tr>
+  <tr><td class="en-cell">Caching Layer</td><td>تخزين الاستجابات المتكررة لتقليل التكلفة والتأخير</td><td class="en-cell">Redis, Prompt Caching (Anthropic), GPTCache</td></tr>
+  <tr><td class="en-cell">Guardrails</td><td>فلترة المدخلات والمخرجات ومنع التجاوزات</td><td class="en-cell">NeMo Guardrails, Guardrails AI, Custom</td></tr>
+  <tr><td class="en-cell">Observability</td><td>تتبع الأداء والتكلفة والجودة لكل استدعاء</td><td class="en-cell">LangSmith, Langfuse, Helicone, Arize</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 02 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الثاني</div>
+  <h1>أنماط الدمج — من API Call إلى Self-hosted</h1>
+</div>
+
+<h2><span class="sec-num">1</span> Managed API (الأسرع والأبسط)</h2>
+<p>استدعاء API مزوّد خارجي (Claude, GPT) مباشرة من التطبيق. لا بنية تحتية لإدارتها.</p>
+<ul>
+  <li><strong>المزايا:</strong> بدء فوري، لا حاجة لـ GPU، تحديثات تلقائية للنموذج</li>
+  <li><strong>القيود:</strong> تبعية لمزوّد خارجي، البيانات تخرج من البنية التحتية، تكلفة متغيرة</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> نماذج أولية، تطبيقات غير حساسة البيانات، فِرَق بدون خبرة ML.</p>
+
+<h2><span class="sec-num">2</span> Managed API + RAG (الأكثر شيوعاً في الإنتاج)</h2>
+<p>LLM API مقترن بقاعدة معرفة عبر Vector Search — يُجيب من بيانات المؤسسة لا من ذاكرته فقط.</p>
+<ul>
+  <li>يحلّ مشكلة الهلوسة بتقييد الإجابة بالمصادر</li>
+  <li>يُحدّث المعرفة بدون إعادة تدريب</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> دعم فني، استعلام وثائق، Chatbots مؤسسية — 70% من حالات الإنتاج.</p>
+
+<h2><span class="sec-num">3</span> Fine-tuning (تخصيص النموذج)</h2>
+<p>تدريب إضافي على بيانات خاصة لتحسين الأداء في مهمة محددة أو أسلوب معين.</p>
+<ul>
+  <li><strong>Full Fine-tune:</strong> تعديل كل أوزان النموذج — مكلف ويحتاج GPU كبير</li>
+  <li><strong>LoRA / QLoRA:</strong> تعديل جزء صغير فقط — أرخص 10x وأسرع</li>
+  <li><strong>متى يتفوق على Prompting:</strong> مهام متخصصة، أسلوب كتابة محدد، تقليل Tokens</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> مهمة متكررة تحتاج دقة عالية جداً أو تقليل تكلفة API.</p>
+
+<h2><span class="sec-num">4</span> Self-hosted LLM (استضافة محلية)</h2>
+<p>تشغيل نموذج مفتوح المصدر (Llama 3, Mistral, Jais) على بنيتك التحتية الخاصة.</p>
+<ul>
+  <li><strong>المزايا:</strong> سيادة كاملة على البيانات، تكلفة ثابتة، لا تبعية خارجية</li>
+  <li><strong>القيود:</strong> يحتاج GPU مكلف، فريق ML للصيانة، نماذج أصغر = أقل ذكاءً</li>
+</ul>
+<p><span class="tag tag-teal">متى تستخدمه</span> بيانات حساسة (حكومة، صحة، مالية)، حجم استدعاءات ضخم، بدون إنترنت.</p>
+
+<h2><span class="sec-num">5</span> Hybrid (أفضل العوالم)</h2>
+<p>نموذج خارجي للمهام العامة + نموذج محلي للبيانات الحساسة + Router يوزّع حسب الحساسية.</p>
+<p><span class="tag tag-teal">متى تستخدمه</span> مؤسسات كبيرة تحتاج مرونة + أمان + تحكم في التكلفة.</p>
+
+<div class="tech-note">
+  <strong>التحول الجوهري:</strong> الخيار ليس ثنائياً (API أو Self-hosted). معظم الأنظمة الناضجة تستخدم مزيجاً: نموذج قوي (Claude/GPT) للمهام المعقدة + نموذج صغير سريع (Haiku/Llama) للمهام البسيطة + نموذج محلي للبيانات الحساسة. LLM Gateway يُدير التوجيه تلقائياً.
+</div>
+
+<!-- ══════════════════════════════ SECTION 03 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الثالث</div>
+  <h1>أمثلة على مشاريع LLM Integration في تطوير البرمجيات</h1>
+</div>
+
+<h2><span class="sec-num">1</span> محرك توليد المحتوى (Content Generation Engine)</h2>
+<p>نظام يولّد محتوى تسويقي (إعلانات، وصف منتجات، منشورات) بأسلوب العلامة التجارية ومعاييرها.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  LLM: Claude 3.5 Sonnet (Arabic + English generation) &bull;
+  Prompt Mgmt: LangSmith Hub (versioned templates per content type) &bull;
+  Brand Context: RAG over brand guidelines + tone-of-voice doc &bull;
+  Output: Structured JSON (headline, body, CTA, hashtags) &bull;
+  Review: Human approval workflow before publishing
+</div>
+
+<p><strong>حالات الاستخدام:</strong></p>
+<ul>
+  <li>توليد 200+ وصف منتج يومياً بدلاً من 20 يدوياً</li>
+  <li>إعادة صياغة المحتوى لكل قناة (Instagram vs LinkedIn vs Email)</li>
+  <li>A/B Testing آلي لعناوين مختلفة مع قياس CTR</li>
+</ul>
+
+<div class="key-point">
+  <strong>الأثر العملي:</strong> تقليل وقت إعداد المحتوى بنسبة 75% مع الحفاظ على اتساق صوت العلامة التجارية عبر جميع القنوات.
+</div>
+
+<h2><span class="sec-num">2</span> نظام استخلاص البيانات المُهيكلة (Structured Data Extraction)</h2>
+<p>تحويل نصوص حرة (إيميلات، تقارير، عقود) إلى بيانات مُهيكلة (JSON) تدخل قواعد البيانات مباشرة.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  LLM: Claude 3.5 Sonnet (Structured Output mode) &bull;
+  Schema: Pydantic models defining expected output structure &bull;
+  Pipeline: FastAPI + Celery (async batch processing) &bull;
+  Validation: Schema validation + Business rules check &bull;
+  Output: Validated JSON → PostgreSQL / ERP
+</div>
+
+<ul>
+  <li>استخلاص 15 حقلاً من كل فاتورة إيميل تلقائياً (مورّد، مبلغ، تاريخ، بنود)</li>
+  <li>تحويل تقارير حوادث نصية إلى سجلات مُهيكلة في قاعدة البيانات</li>
+  <li>دقة استخلاص 96% مع تقليل وقت المعالجة من 10 دقائق إلى 15 ثانية</li>
+</ul>
+
+<h2><span class="sec-num">3</span> مساعد البرمجة الداخلي (Internal Coding Assistant)</h2>
+<p>LLM مخصص يفهم كود المؤسسة ومعاييرها ويساعد المطوّرين في الكتابة والمراجعة وحل المشكلات.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  LLM: Claude Sonnet (via Claude Code / API) &bull;
+  RAG: Codebase + Architecture docs + Internal wiki (Pinecone) &bull;
+  Integration: VS Code Extension + Slack Bot &bull;
+  Context: Auto-inject relevant code files + Git history &bull;
+  Guardrails: No external data sharing, Code-only scope
+</div>
+
+<div class="key-point">
+  <strong>ميزة خاصة:</strong> يفهم معمارية المشروع المحددة — عندما يسأل المطوّر «كيف أضيف endpoint جديد؟» يُجيب بناءً على الأنماط المُستخدمة فعلاً في الكود لا بمعرفة عامة.
+</div>
+
+<h2><span class="sec-num">4</span> نظام ترجمة وتوطين ذكي (Intelligent Localization)</h2>
+<p>ترجمة محتوى التطبيق مع مراعاة السياق التقني والثقافة المحلية واصطلاحات المجال.</p>
+
+<div class="tech-box">
+  <span class="label">Tech Stack</span>
+  LLM: Claude 3.5 (Arabic linguistic quality) &bull;
+  Glossary: RAG over domain-specific terminology database &bull;
+  Pipeline: GitHub Action triggers on i18n file changes &bull;
+  Output: JSON locale files (ar.json, en.json) &bull;
+  Review: Native speaker review for first batch, then auto for similar
+</div>
+
+<div class="info-block">
+  <strong>مثال:</strong> ترجمة 3,000 عبارة واجهة مستخدم من الإنجليزية للعربية خلال ساعتين مع مراعاة اصطلاحات المجال — «Dashboard» تصبح «لوحة المعلومات» وليس «لوحة القيادة» في سياق برمجي.
+</div>
+
+<!-- ══════════════════════════════ SECTION 04 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الرابع</div>
+  <h1>المراجع والمقالات التقنية</h1>
+</div>
+
+<h2><span class="sec-num">1</span> الكتب والأوراق البحثية الأساسية</h2>
+<table>
+  <tr><th>العنوان</th><th>الأهمية</th></tr>
+  <tr><td class="en-cell">Building LLM Applications for Production<br><small style="color:var(--gray)">Chip Huyen — huyenchip.com</small></td><td>المرجع العملي الأشمل لهندسة LLM</td></tr>
+  <tr><td class="en-cell">Prompt Engineering Guide<br><small style="color:var(--gray)">DAIR.AI — promptingguide.ai</small></td><td>أشمل دليل لتقنيات Prompt Engineering</td></tr>
+  <tr><td class="en-cell">LoRA: Low-Rank Adaptation of Large Language Models (2021)<br><small style="color:var(--gray)">Hu et al. — Microsoft</small></td><td>Fine-tuning فعّال بتكلفة منخفضة</td></tr>
+  <tr><td class="en-cell">Scaling Data-Constrained Language Models (2023)<br><small style="color:var(--gray)">Muennighoff et al.</small></td><td>كيف تُحقق أقصى أداء من بيانات محدودة</td></tr>
+  <tr><td class="en-cell">Anthropic Prompt Engineering Documentation (2025)<br><small style="color:var(--gray)">Anthropic — docs.anthropic.com</small></td><td>أفضل ممارسات من مطوّري Claude</td></tr>
+</table>
+
+<h2><span class="sec-num">2</span> المقالات التقنية في تطوير البرمجيات</h2>
+<table>
+  <tr><th>العنوان</th><th>المصدر</th></tr>
+  <tr><td class="en-cell">LLM Engineering: Patterns for Production</td><td class="en-cell">Chip Huyen</td></tr>
+  <tr><td class="en-cell">Structured Outputs: Getting JSON from LLMs</td><td class="en-cell">Anthropic / OpenAI Docs</td></tr>
+  <tr><td class="en-cell">Prompt Caching: Cut Costs by 90%</td><td class="en-cell">Anthropic Blog</td></tr>
+  <tr><td class="en-cell">LLM Gateway: Why You Need One</td><td class="en-cell">Portkey / LiteLLM</td></tr>
+  <tr><td class="en-cell">Fine-tuning vs RAG vs Prompt Engineering</td><td class="en-cell">Anyscale Blog</td></tr>
+  <tr><td class="en-cell">LLM Observability: What to Track and Why</td><td class="en-cell">Langfuse / Helicone</td></tr>
+  <tr><td class="en-cell">Self-hosting LLMs: A Practical Guide</td><td class="en-cell">Ollama / vLLM Docs</td></tr>
+</table>
+
+<h2><span class="sec-num">3</span> الوثائق الرسمية للأدوات</h2>
+<table>
+  <tr><th>الأداة</th><th>الرابط</th></tr>
+  <tr><td class="en-cell">Anthropic Claude API</td><td class="en-cell">docs.anthropic.com</td></tr>
+  <tr><td class="en-cell">LangChain Framework</td><td class="en-cell">python.langchain.com/docs</td></tr>
+  <tr><td class="en-cell">LiteLLM (Gateway)</td><td class="en-cell">docs.litellm.ai</td></tr>
+  <tr><td class="en-cell">vLLM (Self-hosting)</td><td class="en-cell">docs.vllm.ai</td></tr>
+  <tr><td class="en-cell">Ollama (Local LLMs)</td><td class="en-cell">ollama.com</td></tr>
+  <tr><td class="en-cell">Langfuse (Observability)</td><td class="en-cell">langfuse.com/docs</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 05 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الخامس</div>
+  <h1>كيفية ربط LLMs بمشاريع تطوير البرمجيات</h1>
+</div>
+
+<h2><span class="sec-num">1</span> إطار القرار: أي نمط دمج تختار؟</h2>
+
+<div class="flow-box">هل المهمة عامة (تلخيص، ترجمة، توليد)؟
+        │
+    نعم ↓               لا — مهمة متخصصة جداً
+        │                 │
+  API + Prompt       هل لديك بيانات تدريب كافية (&gt;1000 مثال)؟
+  Engineering              │
+                      نعم ↓               لا
+                           │                 │
+                     Fine-tuning         هل تحتاج معرفة محدّثة خاصة بالمؤسسة؟
+                     (LoRA/QLoRA)              │
+                                          نعم ↓               لا → Prompt Engineering كافٍ
+                                               │
+                                          ══ RAG ══
+
+هل البيانات حساسة ولا يمكن إرسالها خارجياً؟
+        │
+    نعم ↓               لا → Managed API
+        │
+  Self-hosted أو Hybrid</div>
+
+<h2><span class="sec-num">2</span> نقاط الدمج مع دورة تطوير البرمجيات (SDLC)</h2>
+<table>
+  <tr><th>مرحلة SDLC</th><th>كيف يدعمها LLM Integration</th></tr>
+  <tr><td>التخطيط (Planning)</td><td>تحديد نمط الدمج، تقدير التكلفة الشهرية، اختيار النموذج</td></tr>
+  <tr><td>التصميم (Design)</td><td>تصميم Prompt Templates، Output Schema، Error Handling، Fallback</td></tr>
+  <tr><td>التطوير (Development)</td><td>بناء API Integration، Prompt Engineering، RAG Pipeline، Caching</td></tr>
+  <tr><td>الاختبار (Testing)</td><td>Prompt Testing (regression)، Hallucination Detection، Cost Testing</td></tr>
+  <tr><td>النشر (Deployment)</td><td>Gateway Setup، Rate Limiting، Prompt Versioning، Monitoring</td></tr>
+  <tr><td>الصيانة (Maintenance)</td><td>تحسين Prompts، مراقبة التكلفة والجودة، تحديث النموذج</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 06 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم السادس</div>
+  <h1>البنية التحتية — Serving, Caching, Gateway</h1>
+</div>
+
+<h2><span class="sec-num">1</span> Direct API Integration (بدون طبقة وسيطة)</h2>
+<div class="flow-box">[Application] → [LLM Provider API (Claude / GPT)]
+                         ↓
+               [Response → Parse → Use]</div>
+
+<div class="key-point">
+  <strong>الاستخدام:</strong> نموذج أولي سريع، تطبيق بسيط، مطوّر واحد. لا يصلح للإنتاج الجاد.
+</div>
+
+<h2><span class="sec-num">2</span> LLM Gateway Pattern (الموصى به للإنتاج)</h2>
+<div class="flow-box">[Application] → [LLM Gateway (LiteLLM / Portkey)]
+                         ↓
+              ┌──────────────────────────┐
+              │  • API Key Management    │
+              │  • Rate Limiting         │
+              │  • Model Routing         │
+              │  • Cost Tracking         │
+              │  • Fallback (if API down)│
+              │  • Logging & Analytics   │
+              └───────────┬──────────────┘
+                          ↓
+         ┌────────────────┼────────────────┐
+    [Claude API]    [GPT API]    [Local Llama]</div>
+
+<div class="key-point">
+  <strong>الاستخدام:</strong> أي نظام إنتاج. يُمكّنك من تبديل النموذج بدون تعديل الكود، ومراقبة التكلفة مركزياً.
+</div>
+
+<h2><span class="sec-num">3</span> Caching + Semantic Cache</h2>
+<div class="flow-box">[User Request] → [Cache Check]
+                         │
+              ┌──── Hit ──┴── Miss ────┐
+              ↓                        ↓
+    [Return Cached Response]    [Call LLM → Cache → Return]
+
+Types:
+  • Exact Cache: نفس الطلب بالحرف → نفس الإجابة
+  • Semantic Cache: طلب مشابه دلالياً → إجابة مخزّنة
+  • Prompt Cache: Anthropic's native caching (90% cost reduction)</div>
+
+<div class="key-point">
+  <strong>الأثر:</strong> تقليل تكلفة API بنسبة 40-90% وتسريع الاستجابة من 3 ثوانٍ إلى 50 مللي ثانية للطلبات المتكررة.
+</div>
+
+<div class="compare-row">
+  <div class="compare-col compare-old">
+    <div class="label">بدون Gateway + Cache</div>
+    كل طلب يذهب مباشرة لـ API. لا مراقبة مركزية. لا Fallback. تكلفة غير متوقعة. نقطة فشل واحدة.
+  </div>
+  <div class="compare-col compare-new">
+    <div class="label">مع Gateway + Cache</div>
+    توجيه ذكي بين نماذج. تكلفة محسوبة. Fallback تلقائي. Cache يوفّر 60%+. تبديل النموذج بسطر واحد.
+  </div>
+</div>
+
+<!-- ══════════════════════════════ SECTION 07 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم السابع</div>
+  <h1>مقاييس تقييم جودة أنظمة LLM والتحديات الشائعة</h1>
+</div>
+
+<h2><span class="sec-num">1</span> مقاييس التقييم</h2>
+<table>
+  <tr><th>المقياس</th><th>الوصف</th><th>الهدف النموذجي</th></tr>
+  <tr><td class="en-cell">Output Quality</td><td>هل المخرجات صحيحة ومفيدة وملائمة؟</td><td>تقييم بشري + BERTScore + LLM-as-Judge</td></tr>
+  <tr><td class="en-cell">Latency (TTFT + Total)</td><td>Time to First Token + إجمالي وقت الاستجابة</td><td>TTFT &lt; 500ms, Total &lt; 5s</td></tr>
+  <tr><td class="en-cell">Cost per Request</td><td>تكلفة Tokens (input + output) لكل طلب</td><td>تقليل مستمر عبر Caching + Model Routing</td></tr>
+  <tr><td class="en-cell">Hallucination Rate</td><td>نسبة المخرجات التي تحتوي معلومات خاطئة</td><td>&lt; 2% (مع RAG)</td></tr>
+  <tr><td class="en-cell">Structured Output Success</td><td>نسبة المخرجات التي تُطابق Schema المطلوب</td><td>> 99%</td></tr>
+  <tr><td class="en-cell">Error Rate (API)</td><td>نسبة الاستدعاءات الفاشلة (timeout, rate limit, 500)</td><td>&lt; 0.5%</td></tr>
+</table>
+
+<h2><span class="sec-num">2</span> التحديات الشائعة وكيفية معالجتها</h2>
+<table>
+  <tr><th>التحدي</th><th>السبب</th><th>الحل</th></tr>
+  <tr><td>تكلفة مرتفعة وغير متوقعة</td><td>طلبات كثيرة + Prompts طويلة + لا Caching</td><td>Prompt Caching + Semantic Cache + Model Routing (نموذج أرخص للمهام البسيطة)</td></tr>
+  <tr><td>استجابة بطيئة (> 5 ثوانٍ)</td><td>نموذج ثقيل + Context Window كبير</td><td>Streaming + نموذج أصغر + Prompt Compression + Caching</td></tr>
+  <tr><td>مخرجات غير مُهيكلة رغم الطلب</td><td>LLM لا يلتزم بالـ Schema المطلوب</td><td>Structured Output mode + Pydantic validation + Retry with correction</td></tr>
+  <tr><td>Prompt Injection من المستخدمين</td><td>مدخلات المستخدم تحاول تجاوز System Prompt</td><td>Input Sanitization + Guardrails + System Prompt Hardening</td></tr>
+  <tr><td>تبعية كاملة لمزوّد واحد (Vendor Lock-in)</td><td>الكود مكتوب مباشرة على API مزوّد واحد</td><td>LLM Gateway + Abstraction Layer → تبديل النموذج بسطر واحد</td></tr>
+</table>
+
+<!-- ══════════════════════════════ SECTION 08 & 09 ══════════════════════════════ -->
+<div class="page-break"></div>
+<div class="section-header">
+  <div class="section-label">القسم الثامن</div>
+  <h1>خارطة طريق LLM Engineering للمطوّرين</h1>
+</div>
+
+<h2><span class="sec-num">1</span> المستوى الأول — الأساسيات (أسبوع 1-3)</h2>
+<ul>
+  <li>فهم كيف تعمل LLMs: Tokens, Context Window, Temperature, Top-p</li>
+  <li>إتقان Prompt Engineering: System Prompt, Few-shot, Chain-of-Thought</li>
+  <li>بناء أول تطبيق: Claude/GPT API + Python + Streamlit</li>
+  <li>فهم Structured Output: JSON mode, Pydantic, Schema validation</li>
+</ul>
+
+<h2><span class="sec-num">2</span> المستوى الثاني — الاحتراف (أسبوع 4-8)</h2>
+<ul>
+  <li>بناء RAG Pipeline كامل: Embeddings + Vector DB + LangChain</li>
+  <li>تطبيق Tool Use / Function Calling مع Claude أو GPT</li>
+  <li>إعداد LLM Gateway (LiteLLM) مع Model Routing و Cost Tracking</li>
+  <li>تطبيق Caching: Redis + Prompt Caching + Semantic Cache</li>
+</ul>
+
+<h2><span class="sec-num">3</span> المستوى الثالث — الإنتاج (أسبوع 9-14)</h2>
+<ul>
+  <li>Fine-tuning مع LoRA/QLoRA على بيانات مخصصة</li>
+  <li>Self-hosting مع vLLM أو Ollama (Llama 3, Jais)</li>
+  <li>بناء Observability Pipeline: Langfuse/LangSmith لتتبع كل استدعاء</li>
+  <li>بناء Evaluation Pipeline: LLM-as-Judge + Regression Tests + Cost Alerts</li>
+</ul>
+
+<div class="compare-row">
+  <div class="compare-col compare-old">
+    <div class="label">API Call مباشر (2023)</div>
+    prompt + API key = إجابة. لا Caching، لا Monitoring، لا Fallback. يعمل في Demo لكنه يفشل في الإنتاج.
+  </div>
+  <div class="compare-col compare-new">
+    <div class="label">LLM Engineering (2026)</div>
+    Gateway + Routing + Caching + Guardrails + Observability + Eval. نظام إنتاج موثوق بتكلفة محسوبة وجودة مُراقبة.
+  </div>
+</div>
+
+<!-- ═══ SECTION 09 ═══ -->
+<h1 style="margin-top: 30px;">القسم التاسع: ملاحظات للمشاريع الحكومية والمؤسسية</h1>
+
+<div class="warn-block">
+  <p><strong>عند دمج LLMs في بيئات حساسة (حكومة، مالية، صحة):</strong></p>
+  <ul>
+    <li><strong>سيادة البيانات:</strong> استخدام Self-hosted (Llama 3, Jais) أو API مع Data Residency مضمون (Azure OpenAI بمنطقة محددة)</li>
+    <li><strong>عدم تسريب البيانات:</strong> PII Detection قبل إرسال أي Prompt — لا أسماء أو أرقام هوية تمر للـ API</li>
+    <li><strong>التدقيق:</strong> تسجيل كل Prompt + Response + Model Version + Cost لأغراض المراجعة الكاملة</li>
+    <li><strong>الموثوقية:</strong> Fallback Strategy — ماذا يحدث إذا توقف API المزوّد؟ خطة بديلة دائماً</li>
+    <li><strong>التكلفة:</strong> وضع سقف يومي/شهري + تنبيهات عند اقتراب الحد — فاتورة LLM يمكن أن تتضخم بلا حدود</li>
+  </ul>
+</div>
+
+<div class="ref-box">
+  <h3>مراجع إضافية</h3>
+  <ul>
+    <li>Anthropic Claude Documentation — docs.anthropic.com</li>
+    <li>LangChain Documentation — python.langchain.com</li>
+    <li>LiteLLM Gateway — docs.litellm.ai</li>
+    <li>Langfuse Observability — langfuse.com/docs</li>
+    <li>Prompt Engineering Guide — promptingguide.ai</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════ CONCLUSION ══════════════════════════════ -->
+<div class="page-break"></div>
+<h1>الخلاصة</h1>
+
+<div class="conclusion-box">
+  <p>
+    <strong>التشابك مع النماذج الكبيرة</strong> ليس مجرد استدعاء API — بل هندسة كاملة تشمل اختيار النموذج المناسب،
+    تصميم Prompts محكمة، بناء طبقات Caching و Gateway و Guardrails، ومراقبة الجودة والتكلفة باستمرار.
+    الفارق بين تطبيق «يعمل في العرض» وآخر «يعمل في الإنتاج» هو هذه الطبقات الهندسية بالتحديد.
+  </p>
+  <p>
+    المفتاح: <strong>ابدأ بـ Managed API + Prompt Engineering</strong> لإثبات القيمة، ثم أضف RAG للمعرفة المؤسسية،
+    Gateway للتحكم، Cache للتكلفة، وObservability للجودة. Fine-tuning و Self-hosting فقط عندما تُثبت الحاجة الفعلية.
+    <strong>كل طبقة تُضاف يجب أن تحلّ مشكلة حقيقية لا مشكلة متخيّلة.</strong>
+  </p>
+</div>
+
+<table>
+  <tr><th>#</th><th>الجانب</th><th>التوصية</th></tr>
+  <tr><td>1</td><td>البداية</td><td>API + Prompt Engineering — أثبت القيمة قبل بناء بنية تحتية</td></tr>
+  <tr><td>2</td><td>المعرفة</td><td>أضف RAG عندما يحتاج LLM بيانات خاصة بالمؤسسة</td></tr>
+  <tr><td>3</td><td>التحكم</td><td>LLM Gateway من اليوم الأول — لا تربط نفسك بمزوّد واحد</td></tr>
+  <tr><td>4</td><td>التكلفة</td><td>Prompt Caching + Model Routing يوفّران 50-90% من التكلفة</td></tr>
+  <tr><td>5</td><td>المراقبة</td><td>Observability ليست رفاهية — بدونها أنت أعمى عن الجودة والتكلفة</td></tr>
+</table>
+
+<div class="footer-note">
+  دليل حلول الذكاء الاصطناعي — التشابك مع النماذج الكبيرة &bull; استوديو الذكاء الاصطناعي &bull; 2026
+  <br>للطباعة PDF: افتح هذا الملف في المتصفح &rarr; Ctrl+P &rarr; اختر "Save as PDF" &rarr; حجم A4
+</div>
+
+</body>
+</html>
