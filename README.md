@@ -231,32 +231,6 @@ gen another doc about [اسم الموضوع بالعربية]
 - **حدّث المراجع** — تأكد من أن الروابط والأوراق البحثية لا تزال متاحة
 - **إذا أردت تعديل التصميم** — عدّل على دليل واحد أولاً ثم اطلب تعميم التغيير
 
-### مثال على محادثة كاملة لإنشاء سلسلة أدلة
-
-```
-المستخدم: gen a pdf file of this content [محتوى الدليل الأول]
-Claude:   [يُنشئ أول HTML مع CSS كامل]
-
-المستخدم: make the design like this [يُرفق ملف مرجعي]
-Claude:   [يُعيد التصميم ليطابق المرجع]
-
-المستخدم: use the brand fonts online
-Claude:   [يُضيف Google Fonts + CDNFonts]
-
-المستخدم: never use orange shades
-Claude:   [يُزيل كل الألوان البرتقالية]
-
-المستخدم: remain consistent with the font zawi with its different weights
-Claude:   [يوحّد الخط ويُنشئ هرمية بالأوزان]
-
-المستخدم: the colors are still not used in a good enough way
-Claude:   [يقترح 4 أفكار ويُنفّذ المختار]
-
-المستخدم: gen another doc about [موضوع جديد]
-Claude:   [يُنتج دليلاً جديداً بنفس التصميم والهيكل بالضبط]
-          [يُكرَّر لكل موضوع إضافي]
-```
-
 ### القاعدة الذهبية
 
 > **صمّم الأول بعناية. الباقي يُستنسخ تلقائياً.**
